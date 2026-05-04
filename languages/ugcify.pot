@@ -1,0 +1,4236 @@
+# Copyright (C) 2026 RexTheme
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: UGC Commerce 1.0.2-alpha\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ugcify\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-02-27T04:27:38+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.11.0\n"
+"X-Domain: ugcify\n"
+
+#. Plugin Name of the plugin
+#: ugcify.php
+#: includes/Admin/Menu.php:36
+#: includes/Admin/Menu.php:37
+#: assets/admin/app.js:27809
+#: src/admin/pages/SetupWizard/SetupSidebar.jsx:47
+#: assets/admin/app.js:21940
+msgid "UGC Commerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: ugcify.php
+msgid "https://rextheme.com/"
+msgstr ""
+
+#. Description of the plugin
+#: ugcify.php
+msgid "A powerful WordPress plugin for managing User-Generated Content (UGC) with advanced review management, social media integration, automation, and commerce features."
+msgstr ""
+
+#. Author of the plugin
+#: ugcify.php
+msgid "RexTheme"
+msgstr ""
+
+#. Author URI of the plugin
+#: ugcify.php
+msgid "https://rextheme.com"
+msgstr ""
+
+#: includes/Admin/API/DashboardAPI.php:88
+#: includes/Admin/API/EmailSettingsAPI.php:128
+#: includes/Admin/API/ReviewMigrationAPI.php:121
+#: includes/Admin/API/RewardSettingsAPI.php:85
+#: includes/Admin/API/SettingsAPI.php:160
+#: includes/Admin/API/SetupWizardAPI.php:70
+#: includes/Admin/API/SpamSettingsAPI.php:79
+msgid "Sorry, you are not allowed to access this resource."
+msgstr ""
+
+#: includes/Admin/API/DashboardAPI.php:511
+msgid "Product #%d"
+msgstr ""
+
+#: includes/Admin/API/EmailSettingsAPI.php:173
+#: includes/Admin/API/RewardSettingsAPI.php:126
+#: includes/Admin/API/SpamSettingsAPI.php:115
+msgid "Invalid data."
+msgstr ""
+
+#: includes/Admin/API/EmailSettingsAPI.php:183
+#: includes/Admin/API/EmailSettingsAPI.php:227
+msgid "Invalid email type."
+msgstr ""
+
+#: includes/Admin/API/EmailSettingsAPI.php:193
+msgid "Failed to update email settings."
+msgstr ""
+
+#: includes/Admin/API/EmailSettingsAPI.php:205
+msgid "Email settings saved."
+msgstr ""
+
+#: includes/Admin/API/EmailSettingsAPI.php:238
+msgid "Email enabled."
+msgstr ""
+
+#: includes/Admin/API/EmailSettingsAPI.php:239
+msgid "Email disabled."
+msgstr ""
+
+#: includes/Admin/API/EmailSettingsAPI.php:277
+#: includes/Admin/API/SettingsAPI.php:197
+#: includes/Admin/API/SettingsAPI.php:340
+#: includes/Admin/API/SettingsAPI.php:521
+msgid "Invalid settings data."
+msgstr ""
+
+#: includes/Admin/API/EmailSettingsAPI.php:287
+#: assets/admin/app.js:18906
+#: src/admin/pages/Settings/Email/EmailGlobalModal.jsx:69
+#: assets/admin/app.js:16241
+msgid "Failed to save global settings."
+msgstr ""
+
+#: includes/Admin/API/EmailSettingsAPI.php:295
+msgid "Global email settings saved."
+msgstr ""
+
+#: includes/Admin/API/ReviewAPI.php:92
+#: includes/Admin/API/ReviewAPI.php:102
+msgid "You must be logged in to submit a review."
+msgstr ""
+
+#: includes/Admin/API/ReviewAPI.php:112
+msgid "You are not allowed to submit reviews."
+msgstr ""
+
+#: includes/Admin/API/ReviewAPI.php:140
+msgid "No file uploaded."
+msgstr ""
+
+#: includes/Admin/API/ReviewAPI.php:152
+msgid "File size must be less than 5MB."
+msgstr ""
+
+#: includes/Admin/API/ReviewAPI.php:173
+msgid "Invalid file type. Allowed types: JPEG, PNG, GIF, WebP, MP4, MOV, AVI, MKV."
+msgstr ""
+
+#. translators: %s: field name
+#: includes/Admin/API/ReviewAPI.php:260
+msgid "Missing required field: %s"
+msgstr ""
+
+#: includes/Admin/API/ReviewAPI.php:273
+#: includes/Review/ReviewValidator.php:93
+#: includes/Review/ReviewValidator.php:146
+msgid "Rating must be between 1 and 5."
+msgstr ""
+
+#: includes/Admin/API/ReviewAPI.php:283
+msgid "Invalid email address."
+msgstr ""
+
+#: includes/Admin/API/ReviewAPI.php:297
+msgid "Only verified buyers can submit reviews for this product."
+msgstr ""
+
+#: includes/Admin/API/ReviewAPI.php:312
+#: includes/SEO/Schema.php:97
+#: includes/SEO/Schema.php:186
+#: templates/reviews-listing.php:250
+msgid "Anonymous"
+msgstr ""
+
+#: includes/Admin/API/ReviewAPI.php:324
+msgid "Failed to save review."
+msgstr ""
+
+#: includes/Admin/API/ReviewAPI.php:375
+msgid "Review submitted successfully!"
+msgstr ""
+
+#: includes/Admin/API/ReviewAPI.php:394
+msgid "Product ID"
+msgstr ""
+
+#: includes/Admin/API/ReviewAPI.php:401
+msgid "Rating (1-5)"
+msgstr ""
+
+#: includes/Admin/API/ReviewAPI.php:407
+msgid "Email address"
+msgstr ""
+
+#: includes/Admin/API/ReviewAPI.php:412
+msgid "Display name"
+msgstr ""
+
+#: includes/Admin/API/ReviewAPI.php:417
+msgid "Review message"
+msgstr ""
+
+#: includes/Admin/API/ReviewAPI.php:422
+msgid "Post as anonymous"
+msgstr ""
+
+#: includes/Admin/API/ReviewAPI.php:427
+msgid "Uploaded images"
+msgstr ""
+
+#: includes/Admin/API/ReviewAPI.php:432
+msgid "Uploaded videos"
+msgstr ""
+
+#: includes/Admin/API/ReviewMigrationAPI.php:168
+#: includes/Admin/API/ReviewMigrationAPI.php:198
+#: includes/Admin/API/ReviewMigrationAPI.php:229
+#: includes/Admin/API/ReviewMigrationAPI.php:260
+msgid "Invalid job ID."
+msgstr ""
+
+#: includes/Admin/API/ReviewsAPI.php:321
+#: includes/Admin/API/ReviewsAPI.php:512
+#: includes/Admin/API/ReviewsAPI.php:610
+#: includes/Admin/API/ReviewsAPI.php:649
+#: includes/Admin/API/ReviewsBulkAPI.php:140
+#: includes/Admin/API/ReviewsBulkAPI.php:214
+#: assets/admin/app.js:16029
+#: src/admin/pages/Reviews/ReviewDetails.jsx:526
+#: assets/admin/app.js:14422
+msgid "Review not found."
+msgstr ""
+
+#: includes/Admin/API/ReviewsAPI.php:419
+#: includes/Admin/API/ReviewsAPI.php:502
+#: includes/Admin/API/ReviewsBulkAPI.php:97
+#: includes/Admin/API/ReviewsBulkAPI.php:190
+msgid "Invalid JSON data."
+msgstr ""
+
+#: includes/Admin/API/ReviewsAPI.php:660
+#: includes/Plugin.php:238
+#: assets/admin/app.js:12742
+#: assets/admin/app.js:15581
+#: assets/admin/app.js:17561
+#: src/admin/components/ReplyToReviewModal/ReplyToReviewModalBody.jsx:7
+#: src/admin/pages/Reviews/ReviewDetails.jsx:184
+#: src/admin/pages/Reviews/Reviews.jsx:704
+#: assets/admin/app.js:12070
+#: assets/admin/app.js:14080
+#: assets/admin/app.js:15376
+msgid "Guest"
+msgstr ""
+
+#: includes/Admin/API/ReviewsAPI.php:672
+msgid "Reviewer email not found."
+msgstr ""
+
+#: includes/Admin/API/ReviewsAPI.php:679
+#: includes/Email/EmailPlaceholders.php:117
+#: includes/Email/EmailPlaceholders.php:125
+#: includes/Email/EmailPlaceholders.php:126
+#: assets/admin/app.js:15029
+#: src/admin/pages/Dashboard/Dashboard.jsx:789
+#: assets/admin/app.js:13741
+msgid "Product"
+msgstr ""
+
+#: includes/Admin/API/ReviewsAPI.php:697
+msgid "Failed to send email."
+msgstr ""
+
+#: includes/Admin/API/ReviewsAPI.php:705
+#: assets/admin/app.js:17391
+#: src/admin/pages/Reviews/Reviews.jsx:558
+#: assets/admin/app.js:15230
+msgid "Reply sent successfully."
+msgstr ""
+
+#: includes/Admin/API/ReviewsBulkAPI.php:106
+#: includes/Admin/API/ReviewsBulkAPI.php:199
+msgid "Review IDs are required and must be an array."
+msgstr ""
+
+#: includes/Admin/API/ReviewsBulkAPI.php:114
+msgid "Status is required."
+msgstr ""
+
+#: includes/Admin/API/RewardSettingsAPI.php:145
+msgid "Failed to update reward settings."
+msgstr ""
+
+#: includes/Admin/API/RewardSettingsAPI.php:153
+msgid "Reward settings updated successfully."
+msgstr ""
+
+#: includes/Admin/API/SettingsAPI.php:224
+#: includes/Admin/API/SettingsAPI.php:364
+#: includes/Admin/API/SettingsAPI.php:540
+msgid "Failed to update settings."
+msgstr ""
+
+#: includes/Admin/API/SettingsAPI.php:237
+#: includes/Admin/API/SettingsAPI.php:372
+msgid "Settings updated successfully."
+msgstr ""
+
+#: includes/Admin/API/SettingsAPI.php:268
+msgid "Invalid form type. Must be \"step-by-step\" or \"single-page\"."
+msgstr ""
+
+#: includes/Admin/API/SettingsAPI.php:276
+msgid "Invalid form visibility. Must be \"anyone\", \"logged-in\", or \"verified-buyers\"."
+msgstr ""
+
+#: includes/Admin/API/SettingsAPI.php:294
+msgid "The type of form to display."
+msgstr ""
+
+#: includes/Admin/API/SettingsAPI.php:300
+msgid "Who can submit reviews."
+msgstr ""
+
+#: includes/Admin/API/SettingsAPI.php:442
+msgid "Invalid active template id."
+msgstr ""
+
+#: includes/Admin/API/SettingsAPI.php:453
+msgid "Active template must be enabled."
+msgstr ""
+
+#: includes/Admin/API/SettingsAPI.php:471
+msgid "Settings schema version."
+msgstr ""
+
+#: includes/Admin/API/SettingsAPI.php:476
+msgid "Current active review template id."
+msgstr ""
+
+#: includes/Admin/API/SettingsAPI.php:481
+msgid "Review template settings map."
+msgstr ""
+
+#: includes/Admin/API/SettingsAPI.php:548
+msgid "Template customization saved successfully."
+msgstr ""
+
+#. translators: %s is review form tab option key.
+#: includes/Admin/API/SettingsAPI.php:730
+msgid "Failed to update %s settings."
+msgstr ""
+
+#: includes/Admin/API/SetupWizardAPI.php:92
+msgid "Invalid wizard data."
+msgstr ""
+
+#: includes/Admin/API/SetupWizardAPI.php:122
+msgid "Setup wizard completed successfully."
+msgstr ""
+
+#: includes/Admin/API/SpamSettingsAPI.php:132
+msgid "Failed to update spam settings."
+msgstr ""
+
+#: includes/Admin/API/SpamSettingsAPI.php:140
+msgid "Spam settings updated successfully."
+msgstr ""
+
+#: includes/Admin/Menu.php:48
+#: includes/Admin/Menu.php:49
+msgid "Dashboard"
+msgstr ""
+
+#: includes/Admin/Menu.php:58
+#: includes/Admin/Menu.php:59
+msgid "Reviews"
+msgstr ""
+
+#: includes/Admin/Menu.php:68
+#: includes/Admin/Menu.php:69
+#: assets/admin/app.js:25868
+#: src/admin/pages/Settings/Settings.jsx:37
+#: assets/admin/app.js:20864
+msgid "Settings"
+msgstr ""
+
+#: includes/Admin/Menu.php:77
+#: includes/Admin/Menu.php:78
+msgid "Help & Feedback"
+msgstr ""
+
+#: includes/Database/ReviewRepository.php:66
+msgid "Failed to create review."
+msgstr ""
+
+#: includes/Database/ReviewRepository.php:131
+#: assets/admin/app.js:15880
+#: assets/admin/app.js:17127
+#: assets/admin/app.js:17251
+#: src/admin/pages/Reviews/ReviewDetails.jsx:387
+#: src/admin/pages/Reviews/Reviews.jsx:299
+#: src/admin/pages/Reviews/Reviews.jsx:411
+#: assets/admin/app.js:14283
+#: assets/admin/app.js:14971
+#: assets/admin/app.js:15083
+msgid "Failed to update review."
+msgstr ""
+
+#: includes/Database/ReviewRepository.php:156
+#: assets/admin/app.js:15780
+#: assets/admin/app.js:17037
+#: src/admin/pages/Reviews/ReviewDetails.jsx:300
+#: src/admin/pages/Reviews/Reviews.jsx:243
+#: assets/admin/app.js:14196
+#: assets/admin/app.js:14915
+msgid "Failed to delete review."
+msgstr ""
+
+#: includes/Email/EmailPlaceholders.php:108
+#: includes/Migration/ReviewMigrationService.php:998
+#: assets/admin/app.js:17547
+#: src/admin/pages/Reviews/Reviews.jsx:691
+#: assets/admin/app.js:15363
+msgid "Customer"
+msgstr ""
+
+#: includes/Email/EmailPlaceholders.php:132
+msgid "View Review"
+msgstr ""
+
+#. translators: %s: site name
+#: includes/Email/EmailSettings.php:54
+msgid "&copy; %1$s %2$s. All rights reserved."
+msgstr ""
+
+#: includes/Email/EmailSettings.php:104
+msgid "Email On Order Complete"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:107
+msgid "Your order #{order_id} is complete!"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:111
+msgid "Email On Review Submit"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:114
+msgid "New review submitted on {site_name}"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:118
+msgid "Email On Review Approve"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:121
+msgid "Your review has been approved!"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:125
+msgid "Email On Review Reject"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:128
+msgid "Update on your review submission"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:132
+msgid "Email On Review Reply"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:135
+msgid "Reply to your review on {site_name}"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:240
+msgid "Your website name"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:241
+msgid "Recipient name"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:242
+msgid "Recipient email"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:247
+msgid "WooCommerce order ID"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:248
+#: includes/Email/EmailSettings.php:254
+#: includes/Email/EmailSettings.php:261
+#: includes/Email/EmailSettings.php:268
+msgid "Product name"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:249
+#: includes/Email/EmailSettings.php:255
+#: includes/Email/EmailSettings.php:262
+#: includes/Email/EmailSettings.php:269
+msgid "Product name with link"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:252
+#: includes/Email/EmailSettings.php:259
+#: includes/Email/EmailSettings.php:266
+msgid "Review text content"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:253
+#: includes/Email/EmailSettings.php:260
+#: includes/Email/EmailSettings.php:267
+msgid "Review star rating"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:256
+msgid "Link to review in admin"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:263
+msgid "Reward coupon message (shown if rewards are enabled)"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:288
+msgid "Thank you for your order!"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:289
+#: includes/Email/EmailSettings.php:319
+#: includes/Email/EmailSettings.php:334
+#: includes/Email/EmailSettings.php:347
+msgid "Hi {user_name},"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:290
+msgid "Your order <strong>#{order_id}</strong> has been completed. We hope you enjoy your purchase of {product_link}."
+msgstr ""
+
+#: includes/Email/EmailSettings.php:291
+msgid "We would love to hear your feedback! Please consider leaving a review."
+msgstr ""
+
+#: includes/Email/EmailSettings.php:292
+msgid "Thank you for shopping with us!"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:301
+msgid "New Review Submitted"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:302
+msgid "A new review has been submitted on your site."
+msgstr ""
+
+#: includes/Email/EmailSettings.php:303
+#: assets/admin/app.js:16244
+#: src/admin/pages/Reviews/ReviewDetails.jsx:680
+#: assets/admin/app.js:14576
+msgid "Product:"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:304
+msgid "Rating:"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:305
+msgid "Reviewer:"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:306
+msgid "Review:"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:309
+msgid "Log in to your admin panel to approve or reject this review."
+msgstr ""
+
+#: includes/Email/EmailSettings.php:318
+msgid "Your Review Has Been Approved!"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:320
+msgid "Great news! Your review for {product_link} has been approved and is now visible on our website."
+msgstr ""
+
+#: includes/Email/EmailSettings.php:321
+msgid "Your review:"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:324
+msgid "Thank you for sharing your experience!"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:333
+msgid "Update on Your Review"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:335
+msgid "We appreciate you taking the time to review <strong>{product_name}</strong>. Unfortunately, your review could not be published at this time."
+msgstr ""
+
+#: includes/Email/EmailSettings.php:336
+msgid "If you believe this was a mistake, please feel free to contact us."
+msgstr ""
+
+#: includes/Email/EmailSettings.php:337
+msgid "Thank you for your understanding."
+msgstr ""
+
+#: includes/Email/EmailSettings.php:346
+msgid "Reply to Your Review"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:348
+msgid "Thank you for your review on {product_link}. We wanted to respond to your feedback:"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:350
+msgid "We appreciate your feedback and hope you continue to enjoy our products!"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:351
+msgid "Best regards,"
+msgstr ""
+
+#: includes/Email/EmailSettings.php:351
+msgid "Team"
+msgstr ""
+
+#: includes/Email/EmailTriggers.php:251
+msgid "As a thank you, enjoy a discount on your next purchase!"
+msgstr ""
+
+#. translators: %s: discount amount description (e.g. "$10 off" or "10% off")
+#: includes/Email/EmailTriggers.php:255
+msgid "You have received a %s coupon that will be automatically applied at checkout."
+msgstr ""
+
+#: includes/Form/FormRenderer.php:184
+msgid "Only customers who have purchased this product can write a review. Please purchase the product to submit your review."
+msgstr ""
+
+#: includes/Form/FormRenderer.php:214
+#: templates/form/single-page-form.php:16
+#: templates/reviews-listing.php:149
+#: assets/admin/app.js:24103
+#: src/admin/pages/Settings/ReviewTemplate/MinimalGrid/Preview.jsx:306
+#: assets/admin/app.js:19595
+msgid "Write a review"
+msgstr ""
+
+#. translators: %1$s: login URL, %2$s: register URL
+#: includes/Form/FormRenderer.php:284
+msgid "Please <a href=\"%1$s\">log in</a> or <a href=\"%2$s\">register</a> to write a review."
+msgstr ""
+
+#: includes/Form/FormRenderer.php:291
+msgid "Only verified buyers can write a review."
+msgstr ""
+
+#: includes/Form/FormRenderer.php:295
+msgid "You cannot submit a review at this time."
+msgstr ""
+
+#. translators: %s: number of reviews
+#: includes/Integrations/WooCommerce/Hooks.php:326
+#: templates/product-rating.php:41
+msgid "(%s review)"
+msgid_plural "(%s reviews)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Migration/ReviewMigrationService.php:100
+msgid "Another migration job is already running."
+msgstr ""
+
+#: includes/Migration/ReviewMigrationService.php:159
+msgid "Failed to start migration job."
+msgstr ""
+
+#: includes/Migration/ReviewMigrationService.php:178
+#: includes/Migration/ReviewMigrationService.php:274
+#: includes/Migration/ReviewMigrationService.php:356
+msgid "Migration job not found."
+msgstr ""
+
+#: includes/Migration/ReviewMigrationService.php:191
+msgid "Invalid migration payload."
+msgstr ""
+
+#: includes/Migration/ReviewMigrationService.php:307
+msgid "There are no failed items to retry."
+msgstr ""
+
+#: includes/Migration/ReviewMigrationService.php:331
+msgid "There are no retryable failed items."
+msgstr ""
+
+#: includes/Migration/ReviewMigrationService.php:422
+msgid "Skipped import to avoid overriding local UGC edits."
+msgstr ""
+
+#: includes/Migration/ReviewMigrationService.php:441
+msgid "Failed to update mapped UGC review."
+msgstr ""
+
+#: includes/Migration/ReviewMigrationService.php:477
+msgid "Failed to insert migrated UGC review."
+msgstr ""
+
+#: includes/Migration/ReviewMigrationService.php:1094
+msgid "Invalid migration direction."
+msgstr ""
+
+#: includes/Plugin.php:239
+msgid "Review Media"
+msgstr ""
+
+#: includes/Plugin.php:240
+msgid "Error loading review. Please try again."
+msgstr ""
+
+#: includes/Plugin.php:241
+msgid "Failed to fetch review"
+msgstr ""
+
+#: includes/Plugin.php:242
+msgid "Failed to fetch review ids"
+msgstr ""
+
+#: includes/Plugin.php:243
+msgid "Adding..."
+msgstr ""
+
+#: includes/Plugin.php:244
+msgid "Added"
+msgstr ""
+
+#: includes/Plugin.php:245
+msgid "Try Again"
+msgstr ""
+
+#: includes/Plugin.php:246
+#: templates/reviews-listing.php:380
+#: assets/admin/app.js:16202
+#: assets/admin/app.js:24005
+#: src/admin/pages/Reviews/ReviewDetails.jsx:655
+#: src/admin/pages/Settings/ReviewTemplate/MinimalGrid/Preview.jsx:223
+#: assets/admin/app.js:14551
+#: assets/admin/app.js:19512
+msgid "Read More"
+msgstr ""
+
+#: includes/Plugin.php:247
+msgid "Read less"
+msgstr ""
+
+#: includes/Review/ReviewValidator.php:41
+msgid "Product ID is required and must be numeric."
+msgstr ""
+
+#: includes/Review/ReviewValidator.php:48
+msgid "Product ID must be a positive number."
+msgstr ""
+
+#: includes/Review/ReviewValidator.php:60
+msgid "Guest name is required for non-logged-in users."
+msgstr ""
+
+#: includes/Review/ReviewValidator.php:67
+msgid "Guest email is required for non-logged-in users."
+msgstr ""
+
+#: includes/Review/ReviewValidator.php:75
+msgid "Please provide a valid email address."
+msgstr ""
+
+#: includes/Review/ReviewValidator.php:85
+#: includes/Review/ReviewValidator.php:138
+msgid "Rating must be numeric."
+msgstr ""
+
+#. translators: %s: valid status values
+#: includes/Review/ReviewValidator.php:104
+#: includes/Review/ReviewValidator.php:165
+msgid "Status must be one of: %s."
+msgstr ""
+
+#. translators: %s: valid type values
+#: includes/Review/ReviewValidator.php:116
+msgid "Type must be one of: %s."
+msgstr ""
+
+#. translators: %d: review ID
+#: includes/Rewards/RewardCoupon.php:80
+msgid "Reward coupon for review #%d"
+msgstr ""
+
+#. translators: %s: percentage amount
+#: includes/Rewards/RewardCoupon.php:210
+msgid "%s%% off"
+msgstr ""
+
+#: includes/Rewards/RewardCoupon.php:213
+msgid "%s off"
+msgstr ""
+
+#: templates/form/modal.php:5
+#: templates/list/review-details-modal.php:16
+#: assets/admin/app.js:11661
+#: assets/admin/app.js:18948
+#: src/admin/components/ConfirmModal/ConfirmModal.jsx:102
+#: src/admin/pages/Settings/Email/EmailGlobalModal.jsx:96
+#: assets/admin/app.js:11422
+#: assets/admin/app.js:16268
+msgid "Close"
+msgstr ""
+
+#: templates/form/single-page-form.php:15
+msgid "Review submission form"
+msgstr ""
+
+#: templates/form/single-page-form.php:20
+#: assets/admin/app.js:17670
+#: assets/admin/app.js:21288
+#: src/admin/pages/Reviews/Reviews.jsx:766
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreview.jsx:11
+#: assets/admin/app.js:15438
+#: assets/admin/app.js:17676
+msgid "Rating"
+msgstr ""
+
+#: templates/form/single-page-form.php:37
+msgid "Upload your image or video get 10% off"
+msgstr ""
+
+#: templates/form/single-page-form.php:46
+#: templates/form/steps/step-upload.php:79
+#: assets/admin/app.js:21676
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewMedia.jsx:75
+#: assets/admin/app.js:17940
+msgid "Click to upload"
+msgstr ""
+
+#: templates/form/single-page-form.php:48
+#: templates/form/steps/step-upload.php:81
+#: assets/admin/app.js:21679
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewMedia.jsx:77
+#: assets/admin/app.js:17942
+msgid "File must be less than 5MB"
+msgstr ""
+
+#: templates/form/single-page-form.php:49
+msgid "Supported files: JPEG, PNG, GIF, WebP, MP4, MOV"
+msgstr ""
+
+#: templates/form/single-page-form.php:60
+msgid "Your Email"
+msgstr ""
+
+#: templates/form/single-page-form.php:68
+msgid "Your Display Name"
+msgstr ""
+
+#: templates/form/single-page-form.php:73
+#: templates/form/steps/step-user-info.php:108
+#: assets/admin/app.js:21473
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewAboutYou.jsx:97
+#: assets/admin/app.js:17826
+msgid "Post review as anonymous"
+msgstr ""
+
+#: templates/form/single-page-form.php:81
+#: assets/admin/app.js:21960
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewReview.jsx:36
+#: assets/admin/app.js:18123
+msgid "Your Message"
+msgstr ""
+
+#: templates/form/single-page-form.php:83
+#: templates/form/steps/step-review-text.php:31
+#: assets/admin/app.js:21961
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewReview.jsx:37
+#: assets/admin/app.js:18124
+msgid "Write here"
+msgstr ""
+
+#: templates/form/single-page-form.php:85
+#: assets/admin/app.js:21464
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewAboutYou.jsx:91
+#: assets/admin/app.js:17820
+msgid "Name will not appear on the review"
+msgstr ""
+
+#: templates/form/single-page-form.php:91
+#: templates/form/steps/step-review-text.php:36
+msgid "Submit Review"
+msgstr ""
+
+#: templates/form/steps/step-rating.php:9
+#: assets/admin/app.js:21815
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewRating.jsx:40
+#: assets/admin/app.js:18027
+msgid "How would you rate this item?"
+msgstr ""
+
+#: templates/form/steps/step-rating.php:69
+#: templates/form/steps/step-thank-you.php:14
+#: assets/admin/app.js:19877
+#: assets/admin/app.js:20398
+#: assets/admin/app.js:21899
+#: assets/admin/app.js:22172
+#: assets/admin/app.js:27702
+#: assets/admin/app.js:28080
+#: src/admin/pages/Settings/ReviewForm/AboutTextButtonSettings.jsx:18
+#: src/admin/pages/Settings/ReviewForm/MediaTextButtonSettings.jsx:18
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewRating.jsx:91
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewThankYou.jsx:41
+#: src/admin/pages/SetupWizard/SetupContent.jsx:85
+#: src/admin/pages/SetupWizard/Welcome.jsx:77
+#: assets/admin/app.js:16852
+#: assets/admin/app.js:17160
+#: assets/admin/app.js:18078
+#: assets/admin/app.js:18246
+#: assets/admin/app.js:21883
+#: assets/admin/app.js:22123
+msgid "Continue"
+msgstr ""
+
+#: templates/form/steps/step-review-text.php:10
+msgid "Share your experience"
+msgstr ""
+
+#: templates/form/steps/step-review-text.php:29
+msgid "Your review"
+msgstr ""
+
+#: templates/form/steps/step-review-text.php:35
+#: templates/form/steps/step-upload.php:33
+#: templates/form/steps/step-user-info.php:44
+#: assets/admin/app.js:21388
+#: assets/admin/app.js:21615
+#: assets/admin/app.js:21962
+#: assets/admin/app.js:27697
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewAboutYou.jsx:38
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewMedia.jsx:43
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewReview.jsx:39
+#: src/admin/pages/SetupWizard/SetupContent.jsx:78
+#: assets/admin/app.js:17767
+#: assets/admin/app.js:17908
+#: assets/admin/app.js:18126
+#: assets/admin/app.js:21876
+msgid "Back"
+msgstr ""
+
+#: templates/form/steps/step-thank-you.php:12
+#: assets/admin/app.js:22170
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewThankYou.jsx:39
+#: assets/admin/app.js:18244
+msgid "Thank you!"
+msgstr ""
+
+#: templates/form/steps/step-thank-you.php:13
+#: assets/admin/app.js:22171
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewThankYou.jsx:40
+#: assets/admin/app.js:18245
+msgid "You have submitted your review."
+msgstr ""
+
+#: templates/form/steps/step-upload.php:10
+#: assets/admin/app.js:21613
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewMedia.jsx:41
+#: assets/admin/app.js:17906
+msgid "Upload your image or video"
+msgstr ""
+
+#: templates/form/steps/step-upload.php:32
+#: templates/form/steps/step-user-info.php:43
+#: templates/list/review-details-modal.php:41
+#: assets/admin/app.js:19874
+#: assets/admin/app.js:20395
+#: assets/admin/app.js:21387
+#: assets/admin/app.js:21614
+#: src/admin/pages/Settings/ReviewForm/AboutTextButtonSettings.jsx:17
+#: src/admin/pages/Settings/ReviewForm/MediaTextButtonSettings.jsx:17
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewAboutYou.jsx:37
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewMedia.jsx:42
+#: assets/admin/app.js:16851
+#: assets/admin/app.js:17159
+#: assets/admin/app.js:17766
+#: assets/admin/app.js:17907
+msgid "Next"
+msgstr ""
+
+#: templates/form/steps/step-upload.php:34
+#: assets/admin/app.js:21616
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewMedia.jsx:44
+#: assets/admin/app.js:17909
+msgid "Skip"
+msgstr ""
+
+#: templates/form/steps/step-upload.php:82
+msgid "Supported files: JPEG, PNG, GIF, WebP, MP4, MOV, MKV"
+msgstr ""
+
+#: templates/form/steps/step-upload.php:108
+msgid "By submitting, I acknowledge the Terms of Service and Privacy Policy and that my review will be publicly posted and shared online"
+msgstr ""
+
+#: templates/form/steps/step-user-info.php:22
+#: assets/admin/app.js:21383
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewAboutYou.jsx:32
+#: assets/admin/app.js:17761
+msgid "Tell us about you"
+msgstr ""
+
+#: templates/form/steps/step-user-info.php:79
+#: assets/admin/app.js:19180
+#: assets/admin/app.js:19372
+#: assets/admin/app.js:21441
+#: assets/admin/app.js:21448
+#: assets/admin/app.js:25992
+#: src/admin/pages/Settings/Email/EmailList.jsx:41
+#: src/admin/pages/Settings/Email/EmailSettings.jsx:67
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewAboutYou.jsx:71
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewAboutYou.jsx:77
+#: src/admin/pages/Settings/SidebarMenus.js:19
+#: assets/admin/app.js:16427
+#: assets/admin/app.js:16548
+#: assets/admin/app.js:17800
+#: assets/admin/app.js:17806
+#: assets/admin/app.js:20892
+msgid "Email"
+msgstr ""
+
+#: templates/form/steps/step-user-info.php:89
+#: assets/admin/app.js:21454
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewAboutYou.jsx:83
+#: assets/admin/app.js:17812
+msgid "Display Name"
+msgstr ""
+
+#: templates/form/steps/step-user-info.php:96
+msgid "Name will not appear on the review if you choose to post anonymously."
+msgstr ""
+
+#: templates/list/review-details-modal.php:29
+msgid "Review details"
+msgstr ""
+
+#: templates/list/review-details-modal.php:33
+msgid "Previous"
+msgstr ""
+
+#: templates/list/review-details-modal.php:84
+msgid "About Product"
+msgstr ""
+
+#: templates/list/review-details-modal.php:92
+msgid "Price:"
+msgstr ""
+
+#: templates/list/review-details-modal.php:99
+msgid "Decrease quantity"
+msgstr ""
+
+#: templates/list/review-details-modal.php:106
+msgid "Quantity"
+msgstr ""
+
+#: templates/list/review-details-modal.php:108
+msgid "Increase quantity"
+msgstr ""
+
+#: templates/list/review-details-modal.php:110
+msgid "Add To Cart"
+msgstr ""
+
+#: templates/list/review-details-modal.php:126
+#: assets/admin/app.js:16533
+#: src/admin/pages/Reviews/ReviewDetails.jsx:753
+#: assets/admin/app.js:14649
+msgid "Previous Review"
+msgstr ""
+
+#: templates/list/review-details-modal.php:129
+#: assets/admin/app.js:16543
+#: src/admin/pages/Reviews/ReviewDetails.jsx:762
+#: assets/admin/app.js:14658
+msgid "Next Review"
+msgstr ""
+
+#: templates/product-rating.php:22
+msgid "Rated %s out of 5"
+msgstr ""
+
+#: templates/reviews-listing.php:78
+#: assets/admin/app.js:25019
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:200
+#: assets/admin/app.js:20166
+msgid "Customers are saying"
+msgstr ""
+
+#: templates/reviews-listing.php:83
+#: assets/admin/app.js:24065
+#: src/admin/pages/Settings/ReviewTemplate/MinimalGrid/Preview.jsx:284
+#: assets/admin/app.js:19573
+msgid "Ratings:"
+msgstr ""
+
+#: templates/reviews-listing.php:98
+#: templates/reviews-listing.php:123
+msgid "%d reviews"
+msgstr ""
+
+#: templates/reviews-listing.php:154
+msgid "Sort and Filter"
+msgstr ""
+
+#: templates/reviews-listing.php:165
+msgid "Sort By"
+msgstr ""
+
+#: templates/reviews-listing.php:168
+msgid "Oldest"
+msgstr ""
+
+#: templates/reviews-listing.php:172
+msgid "Newest"
+msgstr ""
+
+#: templates/reviews-listing.php:178
+msgid "High to low"
+msgstr ""
+
+#: templates/reviews-listing.php:182
+msgid "Low to high"
+msgstr ""
+
+#: templates/reviews-listing.php:188
+msgid "Text Only"
+msgstr ""
+
+#: templates/reviews-listing.php:192
+msgid "Image Only"
+msgstr ""
+
+#: templates/reviews-listing.php:196
+msgid "Video Only"
+msgstr ""
+
+#: templates/reviews-listing.php:216
+#: assets/admin/app.js:25059
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:240
+#: assets/admin/app.js:20206
+msgid "No customer review yet. Be the first to review!"
+msgstr ""
+
+#: templates/reviews-listing.php:253
+msgid "Review image for %1$s by %2$s (%3$s/5)"
+msgstr ""
+
+#: templates/reviews-listing.php:254
+msgid "Review image by %1$s (%2$s/5)"
+msgstr ""
+
+#: templates/reviews-listing.php:283
+#: templates/reviews-listing.php:302
+msgid "Pinned review"
+msgstr ""
+
+#: templates/reviews-listing.php:290
+#: templates/reviews-listing.php:299
+msgid "Featured"
+msgstr ""
+
+#: templates/reviews-listing.php:338
+msgid "Verified Purchase"
+msgstr ""
+
+#: templates/reviews-listing.php:396
+msgid "%d items"
+msgstr ""
+
+#: templates/reviews-listing.php:410
+msgid "%d of %d"
+msgstr ""
+
+#: assets/admin/app.js:11435
+#: src/admin/components/BulkActions/BulkActions.jsx:30
+#: assets/admin/app.js:11295
+msgid "Bulk actions"
+msgstr ""
+
+#: assets/admin/app.js:11450
+#: assets/admin/app.js:14951
+#: src/admin/components/BulkActions/BulkActions.jsx:48
+#: src/admin/pages/Dashboard/Dashboard.jsx:739
+#: assets/admin/app.js:11313
+#: assets/admin/app.js:13691
+msgid "Apply"
+msgstr ""
+
+#: assets/admin/app.js:11586
+#: assets/admin/app.js:28250
+#: src/admin/components/ConfirmModal/ConfirmModal.jsx:34
+#: src/admin/store/app/reducer.js:10
+#: assets/admin/app.js:11354
+#: assets/admin/app.js:22202
+msgid "\"Confirm Action\""
+msgstr ""
+
+#: assets/admin/app.js:11588
+#: assets/admin/app.js:28251
+#: src/admin/components/ConfirmModal/ConfirmModal.jsx:35
+#: src/admin/store/app/reducer.js:11
+#: assets/admin/app.js:11355
+#: assets/admin/app.js:22203
+msgid "Are you sure you want to proceed?"
+msgstr ""
+
+#: assets/admin/app.js:11590
+#: assets/admin/app.js:28252
+#: src/admin/components/ConfirmModal/ConfirmModal.jsx:36
+#: src/admin/store/app/reducer.js:12
+#: assets/admin/app.js:11356
+#: assets/admin/app.js:22204
+msgid "Confirm"
+msgstr ""
+
+#: assets/admin/app.js:11592
+#: assets/admin/app.js:15804
+#: assets/admin/app.js:15901
+#: assets/admin/app.js:16885
+#: assets/admin/app.js:16915
+#: assets/admin/app.js:16998
+#: assets/admin/app.js:17079
+#: assets/admin/app.js:17271
+#: assets/admin/app.js:17428
+#: assets/admin/app.js:18158
+#: assets/admin/app.js:19080
+#: assets/admin/app.js:28253
+#: src/admin/components/ConfirmModal/ConfirmModal.jsx:37
+#: src/admin/pages/Reviews/ReviewDetails.jsx:314
+#: src/admin/pages/Reviews/ReviewDetails.jsx:401
+#: src/admin/pages/Reviews/Reviews.jsx:163
+#: src/admin/pages/Reviews/Reviews.jsx:182
+#: src/admin/pages/Reviews/Reviews.jsx:223
+#: src/admin/pages/Reviews/Reviews.jsx:261
+#: src/admin/pages/Reviews/Reviews.jsx:426
+#: src/admin/pages/Reviews/Reviews.jsx:585
+#: src/admin/pages/Reviews/Reviews.jsx:1052
+#: src/admin/pages/Settings/Email/EmailGlobalModal.jsx:195
+#: src/admin/store/app/reducer.js:13
+#: assets/admin/app.js:11357
+#: assets/admin/app.js:14210
+#: assets/admin/app.js:14297
+#: assets/admin/app.js:14835
+#: assets/admin/app.js:14854
+#: assets/admin/app.js:14895
+#: assets/admin/app.js:14933
+#: assets/admin/app.js:15098
+#: assets/admin/app.js:15257
+#: assets/admin/app.js:15724
+#: assets/admin/app.js:16367
+#: assets/admin/app.js:22205
+msgid "Cancel"
+msgstr ""
+
+#: assets/admin/app.js:11774
+#: src/admin/components/EditReviewModal/EditReviewModalBody.jsx:21
+#: assets/admin/app.js:11487
+msgid "Only edit a review to:"
+msgstr ""
+
+#: assets/admin/app.js:11779
+#: src/admin/components/EditReviewModal/EditReviewModalBody.jsx:24
+#: assets/admin/app.js:11490
+msgid "Correct minor grammar errors and types"
+msgstr ""
+
+#: assets/admin/app.js:11781
+#: src/admin/components/EditReviewModal/EditReviewModalBody.jsx:25
+#: assets/admin/app.js:11491
+msgid "Improve translation for clarity"
+msgstr ""
+
+#: assets/admin/app.js:11783
+#: src/admin/components/EditReviewModal/EditReviewModalBody.jsx:26
+#: assets/admin/app.js:11492
+msgid "Star ratings can’t be changed (Keep it accurate)"
+msgstr ""
+
+#: assets/admin/app.js:11785
+#: src/admin/components/EditReviewModal/EditReviewModalBody.jsx:28
+#: assets/admin/app.js:11494
+msgid "You can also request for a review update from the reviewer."
+msgstr ""
+
+#: assets/admin/app.js:11790
+#: src/admin/components/EditReviewModal/EditReviewModalBody.jsx:30
+#: assets/admin/app.js:11496
+msgid "Request Now"
+msgstr ""
+
+#: assets/admin/app.js:11799
+#: src/admin/components/EditReviewModal/EditReviewModalBody.jsx:36
+#: assets/admin/app.js:11502
+msgid "Review Content"
+msgstr ""
+
+#: assets/admin/app.js:11813
+#: src/admin/components/EditReviewModal/EditReviewModalBody.jsx:47
+#: assets/admin/app.js:11513
+msgid "Attachments"
+msgstr ""
+
+#: assets/admin/app.js:11854
+#: assets/admin/app.js:16099
+#: assets/admin/app.js:16129
+#: assets/admin/app.js:17755
+#: src/admin/components/EditReviewModal/EditReviewModalBody.jsx:69
+#: src/admin/pages/Reviews/ReviewDetails.jsx:583
+#: src/admin/pages/Reviews/ReviewDetails.jsx:607
+#: src/admin/pages/Reviews/Reviews.jsx:811
+#: assets/admin/app.js:11535
+#: assets/admin/app.js:14479
+#: assets/admin/app.js:14503
+#: assets/admin/app.js:15483
+msgid "Review attachment"
+msgstr ""
+
+#: assets/admin/app.js:11858
+#: src/admin/components/EditReviewModal/EditReviewModalBody.jsx:75
+#: assets/admin/app.js:11541
+msgid "Remove attachment"
+msgstr ""
+
+#: assets/admin/app.js:11877
+#: src/admin/components/EditReviewModal/EditReviewModalBody.jsx:86
+#: assets/admin/app.js:11552
+msgid "Restore attachment"
+msgstr ""
+
+#: assets/admin/app.js:11914
+#: src/admin/components/EditReviewModal/EditReviewModalBody.jsx:103
+#: assets/admin/app.js:11569
+msgid "Add attachment"
+msgstr ""
+
+#: assets/admin/app.js:12000
+#: src/admin/components/Filter/Filter.jsx:27
+#: assets/admin/app.js:11611
+msgid "Show all types"
+msgstr ""
+
+#: assets/admin/app.js:12013
+#: src/admin/components/Filter/Filter.jsx:40
+#: assets/admin/app.js:11624
+msgid "Filter"
+msgstr ""
+
+#: assets/admin/app.js:12642
+#: src/admin/components/Pagination/Pagination.jsx:50
+#: assets/admin/app.js:11989
+msgid "Per Page"
+msgstr ""
+
+#: assets/admin/app.js:12650
+#: src/admin/components/Pagination/Pagination.jsx:58
+#: assets/admin/app.js:11997
+msgid "All"
+msgstr ""
+
+#. translators: 1: start index, 2: end index, 3: total items
+#: assets/admin/app.js:12660
+#: src/admin/components/Pagination/Pagination.jsx:69
+#: assets/admin/app.js:12008
+msgid "%1$d items"
+msgstr ""
+
+#: assets/admin/app.js:12668
+#: src/admin/components/Pagination/Pagination.jsx:78
+#: assets/admin/app.js:12017
+msgid "First page"
+msgstr ""
+
+#: assets/admin/app.js:12679
+#: src/admin/components/Pagination/Pagination.jsx:87
+#: assets/admin/app.js:12026
+msgid "Previous page"
+msgstr ""
+
+#. translators: 1: current page, 2: total pages
+#: assets/admin/app.js:12686
+#: src/admin/components/Pagination/Pagination.jsx:94
+#: assets/admin/app.js:12033
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: assets/admin/app.js:12694
+#: src/admin/components/Pagination/Pagination.jsx:104
+#: assets/admin/app.js:12043
+msgid "Next page"
+msgstr ""
+
+#: assets/admin/app.js:12705
+#: src/admin/components/Pagination/Pagination.jsx:113
+#: assets/admin/app.js:12052
+msgid "Last page"
+msgstr ""
+
+#: assets/admin/app.js:12787
+#: src/admin/components/ReplyToReviewModal/ReplyToReviewModalBody.jsx:37
+#: assets/admin/app.js:12100
+msgid "Your reply"
+msgstr ""
+
+#: assets/admin/app.js:12795
+#: src/admin/components/ReplyToReviewModal/ReplyToReviewModalBody.jsx:44
+#: assets/admin/app.js:12107
+msgid "Write reply to the review"
+msgstr ""
+
+#: assets/admin/app.js:12799
+#: src/admin/components/ReplyToReviewModal/ReplyToReviewModalBody.jsx:48
+#: assets/admin/app.js:12111
+msgid "We will notify the reviewer via email"
+msgstr ""
+
+#: assets/admin/app.js:12930
+#: src/admin/components/SearchBox/SearchBox.jsx:34
+#: assets/admin/app.js:12183
+msgid "Search here"
+msgstr ""
+
+#: assets/admin/app.js:13055
+#: src/admin/components/Sidebar/Sidebar.jsx:33
+#: assets/admin/app.js:12272
+msgid "Expand sidebar"
+msgstr ""
+
+#: assets/admin/app.js:13055
+#: src/admin/components/Sidebar/Sidebar.jsx:33
+#: assets/admin/app.js:12272
+msgid "Collapse sidebar"
+msgstr ""
+
+#: assets/admin/app.js:13269
+#: src/admin/components/Table/Table.jsx:46
+#: assets/admin/app.js:12391
+msgid "No data available"
+msgstr ""
+
+#: assets/admin/app.js:13754
+#: assets/admin/app.js:17822
+#: src/admin/components/Table/TableHeader.jsx:60
+#: src/admin/pages/Reviews/Reviews.jsx:877
+#: assets/admin/app.js:12760
+#: assets/admin/app.js:15549
+msgid "Action"
+msgstr ""
+
+#: assets/admin/app.js:14189
+#: src/admin/pages/Dashboard/Dashboard.jsx:98
+#: assets/admin/app.js:13050
+msgid "Total Reviews"
+msgstr ""
+
+#: assets/admin/app.js:14196
+#: src/admin/pages/Dashboard/Dashboard.jsx:106
+#: assets/admin/app.js:13058
+msgid "Average Rating"
+msgstr ""
+
+#: assets/admin/app.js:14203
+#: src/admin/pages/Dashboard/Dashboard.jsx:114
+#: assets/admin/app.js:13066
+msgid "Revenue from UGC Commerce"
+msgstr ""
+
+#: assets/admin/app.js:14210
+#: src/admin/pages/Dashboard/Dashboard.jsx:122
+#: assets/admin/app.js:13074
+msgid "Review Request Sent"
+msgstr ""
+
+#: assets/admin/app.js:14376
+#: src/admin/pages/Dashboard/Dashboard.jsx:308
+#: assets/admin/app.js:13260
+msgid "Yesterday"
+msgstr ""
+
+#: assets/admin/app.js:14379
+#: assets/admin/app.js:14485
+#: src/admin/pages/Dashboard/Dashboard.jsx:309
+#: src/admin/pages/Dashboard/Dashboard.jsx:373
+#: assets/admin/app.js:13261
+#: assets/admin/app.js:13325
+msgid "Today"
+msgstr ""
+
+#: assets/admin/app.js:14382
+#: src/admin/pages/Dashboard/Dashboard.jsx:310
+#: assets/admin/app.js:13262
+msgid "Last week"
+msgstr ""
+
+#: assets/admin/app.js:14385
+#: src/admin/pages/Dashboard/Dashboard.jsx:311
+#: assets/admin/app.js:13263
+msgid "Last month"
+msgstr ""
+
+#: assets/admin/app.js:14388
+#: src/admin/pages/Dashboard/Dashboard.jsx:312
+#: assets/admin/app.js:13264
+msgid "Last year"
+msgstr ""
+
+#: assets/admin/app.js:14391
+#: src/admin/pages/Dashboard/Dashboard.jsx:313
+#: assets/admin/app.js:13265
+msgid "All time"
+msgstr ""
+
+#: assets/admin/app.js:14394
+#: assets/admin/app.js:14899
+#: src/admin/pages/Dashboard/Dashboard.jsx:314
+#: src/admin/pages/Dashboard/Dashboard.jsx:695
+#: assets/admin/app.js:13266
+#: assets/admin/app.js:13647
+msgid "Custom"
+msgstr ""
+
+#: assets/admin/app.js:14540
+#: src/admin/pages/Dashboard/Dashboard.jsx:431
+#: assets/admin/app.js:13383
+msgid "Start and End date are required for custom range."
+msgstr ""
+
+#: assets/admin/app.js:14544
+#: src/admin/pages/Dashboard/Dashboard.jsx:436
+#: assets/admin/app.js:13388
+msgid "Start date must be before End date."
+msgstr ""
+
+#: assets/admin/app.js:14621
+#: src/admin/pages/Dashboard/Dashboard.jsx:507
+#: assets/admin/app.js:13459
+msgid "Failed to load dashboard metrics."
+msgstr ""
+
+#: assets/admin/app.js:14789
+#: assets/admin/app.js:28021
+#: src/admin/pages/Dashboard/Dashboard.jsx:630
+#: src/admin/pages/SetupWizard/Welcome.jsx:27
+#: assets/admin/app.js:13582
+#: assets/admin/app.js:22073
+msgid "Welcome to UGC Commerce"
+msgstr ""
+
+#: assets/admin/app.js:14796
+#: src/admin/pages/Dashboard/Dashboard.jsx:636
+#: assets/admin/app.js:13588
+msgid "Review insights"
+msgstr ""
+
+#: assets/admin/app.js:14860
+#: src/admin/pages/Dashboard/Dashboard.jsx:660
+#: assets/admin/app.js:13612
+msgid "Date range filter"
+msgstr ""
+
+#: assets/admin/app.js:14906
+#: src/admin/pages/Dashboard/Dashboard.jsx:700
+#: assets/admin/app.js:13652
+msgid "Start"
+msgstr ""
+
+#: assets/admin/app.js:14924
+#: src/admin/pages/Dashboard/Dashboard.jsx:717
+#: assets/admin/app.js:13669
+msgid "End"
+msgstr ""
+
+#: assets/admin/app.js:14946
+#: src/admin/pages/Dashboard/Dashboard.jsx:736
+#: assets/admin/app.js:13688
+msgid "Clear"
+msgstr ""
+
+#: assets/admin/app.js:14960
+#: src/admin/pages/Dashboard/Dashboard.jsx:748
+#: assets/admin/app.js:13700
+msgid "Review insight metrics"
+msgstr ""
+
+#: assets/admin/app.js:15018
+#: src/admin/pages/Dashboard/Dashboard.jsx:782
+#: assets/admin/app.js:13734
+msgid "Top Products"
+msgstr ""
+
+#: assets/admin/app.js:15031
+#: assets/admin/app.js:21288
+#: src/admin/pages/Dashboard/Dashboard.jsx:790
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreview.jsx:14
+#: assets/admin/app.js:13742
+#: assets/admin/app.js:17679
+msgid "Review"
+msgstr ""
+
+#: assets/admin/app.js:15033
+#: src/admin/pages/Dashboard/Dashboard.jsx:791
+#: assets/admin/app.js:13743
+msgid "Avg Rating"
+msgstr ""
+
+#: assets/admin/app.js:15035
+#: src/admin/pages/Dashboard/Dashboard.jsx:792
+#: assets/admin/app.js:13744
+msgid "Revenue"
+msgstr ""
+
+#: assets/admin/app.js:15042
+#: src/admin/pages/Dashboard/Dashboard.jsx:798
+#: assets/admin/app.js:13750
+msgid "Loading products..."
+msgstr ""
+
+#: assets/admin/app.js:15047
+#: src/admin/pages/Dashboard/Dashboard.jsx:803
+#: assets/admin/app.js:13755
+msgid "No products found."
+msgstr ""
+
+#: assets/admin/app.js:15075
+#: src/admin/pages/Dashboard/Dashboard.jsx:829
+#: assets/admin/app.js:13781
+msgid "Recent Reviews"
+msgstr ""
+
+#: assets/admin/app.js:15088
+#: src/admin/pages/Dashboard/Dashboard.jsx:836
+#: assets/admin/app.js:13788
+msgid "Loading Review"
+msgstr ""
+
+#: assets/admin/app.js:15094
+#: src/admin/pages/Dashboard/Dashboard.jsx:841
+#: assets/admin/app.js:13793
+msgid "No reviews found."
+msgstr ""
+
+#: assets/admin/app.js:15103
+#: src/admin/pages/Dashboard/Dashboard.jsx:847
+#: assets/admin/app.js:13799
+msgid "out of 5 stars"
+msgstr ""
+
+#: assets/admin/app.js:15134
+#: src/admin/pages/Dashboard/Dashboard.jsx:861
+#: assets/admin/app.js:13813
+msgid "View All"
+msgstr ""
+
+#: assets/admin/app.js:15329
+#: assets/admin/app.js:15577
+#: assets/admin/app.js:16643
+#: src/admin/pages/Reviews/ReviewDetails.jsx:12
+#: src/admin/pages/Reviews/ReviewDetails.jsx:179
+#: src/admin/pages/Reviews/Reviews.jsx:20
+#: assets/admin/app.js:13908
+#: assets/admin/app.js:14075
+#: assets/admin/app.js:14692
+msgid "Published"
+msgstr ""
+
+#: assets/admin/app.js:15332
+#: assets/admin/app.js:15578
+#: assets/admin/app.js:16646
+#: assets/admin/app.js:18063
+#: assets/admin/app.js:18088
+#: src/admin/pages/Reviews/ProductCard.jsx:44
+#: src/admin/pages/Reviews/ReviewDetails.jsx:13
+#: src/admin/pages/Reviews/ReviewDetails.jsx:180
+#: src/admin/pages/Reviews/Reviews.jsx:21
+#: src/admin/pages/Reviews/Reviews.jsx:975
+#: src/admin/pages/Reviews/Reviews.jsx:996
+#: assets/admin/app.js:13909
+#: assets/admin/app.js:14076
+#: assets/admin/app.js:14693
+#: assets/admin/app.js:15647
+#: assets/admin/app.js:15668
+msgid "Pending"
+msgstr ""
+
+#: assets/admin/app.js:15335
+#: assets/admin/app.js:15579
+#: assets/admin/app.js:16649
+#: assets/admin/app.js:18085
+#: src/admin/pages/Reviews/ReviewDetails.jsx:14
+#: src/admin/pages/Reviews/ReviewDetails.jsx:181
+#: src/admin/pages/Reviews/Reviews.jsx:22
+#: src/admin/pages/Reviews/Reviews.jsx:995
+#: assets/admin/app.js:13910
+#: assets/admin/app.js:14077
+#: assets/admin/app.js:14694
+#: assets/admin/app.js:15667
+msgid "Rejected"
+msgstr ""
+
+#: assets/admin/app.js:15338
+#: assets/admin/app.js:16652
+#: assets/admin/app.js:18091
+#: src/admin/pages/Reviews/ReviewDetails.jsx:15
+#: src/admin/pages/Reviews/Reviews.jsx:23
+#: src/admin/pages/Reviews/Reviews.jsx:997
+#: assets/admin/app.js:13911
+#: assets/admin/app.js:14695
+#: assets/admin/app.js:15669
+msgid "Spam"
+msgstr ""
+
+#: assets/admin/app.js:15580
+#: src/admin/pages/Reviews/ReviewDetails.jsx:182
+#: assets/admin/app.js:14078
+msgid "Unknown"
+msgstr ""
+
+#: assets/admin/app.js:15589
+#: assets/admin/app.js:16215
+#: assets/admin/app.js:16253
+#: assets/admin/app.js:17568
+#: src/admin/pages/Reviews/ReviewDetails.jsx:198
+#: src/admin/pages/Reviews/ReviewDetails.jsx:664
+#: src/admin/pages/Reviews/ReviewDetails.jsx:686
+#: src/admin/pages/Reviews/Reviews.jsx:710
+#: assets/admin/app.js:14094
+#: assets/admin/app.js:14560
+#: assets/admin/app.js:14582
+#: assets/admin/app.js:15382
+msgid "N/A"
+msgstr ""
+
+#: assets/admin/app.js:15719
+#: assets/admin/app.js:17496
+#: src/admin/pages/Reviews/ReviewDetails.jsx:271
+#: src/admin/pages/Reviews/Reviews.jsx:650
+#: assets/admin/app.js:14167
+#: assets/admin/app.js:15322
+msgid "Review status updated to"
+msgstr ""
+
+#: assets/admin/app.js:15729
+#: assets/admin/app.js:17506
+#: src/admin/pages/Reviews/ReviewDetails.jsx:277
+#: src/admin/pages/Reviews/Reviews.jsx:656
+#: assets/admin/app.js:14173
+#: assets/admin/app.js:15328
+msgid "Failed to update review status."
+msgstr ""
+
+#: assets/admin/app.js:15765
+#: assets/admin/app.js:17027
+#: src/admin/pages/Reviews/ReviewDetails.jsx:291
+#: src/admin/pages/Reviews/Reviews.jsx:237
+#: assets/admin/app.js:14187
+#: assets/admin/app.js:14909
+msgid "Review deleted successfully."
+msgstr ""
+
+#: assets/admin/app.js:15801
+#: assets/admin/app.js:17076
+#: src/admin/pages/Reviews/ReviewDetails.jsx:311
+#: src/admin/pages/Reviews/Reviews.jsx:258
+#: assets/admin/app.js:14207
+#: assets/admin/app.js:14930
+msgid "Delete review"
+msgstr ""
+
+#: assets/admin/app.js:15802
+#: assets/admin/app.js:17077
+#: src/admin/pages/Reviews/ReviewDetails.jsx:312
+#: src/admin/pages/Reviews/Reviews.jsx:259
+#: assets/admin/app.js:14208
+#: assets/admin/app.js:14931
+msgid "Deleting a review must comply with your local laws and regulations. Are you sure you want to delete this review?"
+msgstr ""
+
+#: assets/admin/app.js:15803
+#: assets/admin/app.js:16453
+#: assets/admin/app.js:17078
+#: assets/admin/app.js:17994
+#: assets/admin/app.js:17995
+#: assets/admin/app.js:18075
+#: src/admin/pages/Reviews/ReviewDetails.jsx:313
+#: src/admin/pages/Reviews/ReviewDetails.jsx:735
+#: src/admin/pages/Reviews/Reviews.jsx:260
+#: src/admin/pages/Reviews/Reviews.jsx:940
+#: src/admin/pages/Reviews/Reviews.jsx:941
+#: src/admin/pages/Reviews/Reviews.jsx:985
+#: assets/admin/app.js:14209
+#: assets/admin/app.js:14631
+#: assets/admin/app.js:14932
+#: assets/admin/app.js:15612
+#: assets/admin/app.js:15613
+#: assets/admin/app.js:15657
+msgid "Delete"
+msgstr ""
+
+#: assets/admin/app.js:15869
+#: assets/admin/app.js:17240
+#: src/admin/pages/Reviews/ReviewDetails.jsx:380
+#: src/admin/pages/Reviews/Reviews.jsx:404
+#: assets/admin/app.js:14276
+#: assets/admin/app.js:15076
+msgid "Review updated successfully."
+msgstr ""
+
+#: assets/admin/app.js:15898
+#: assets/admin/app.js:16373
+#: assets/admin/app.js:17268
+#: assets/admin/app.js:17880
+#: assets/admin/app.js:17881
+#: src/admin/pages/Reviews/ReviewDetails.jsx:398
+#: src/admin/pages/Reviews/ReviewDetails.jsx:733
+#: src/admin/pages/Reviews/Reviews.jsx:423
+#: src/admin/pages/Reviews/Reviews.jsx:900
+#: src/admin/pages/Reviews/Reviews.jsx:901
+#: assets/admin/app.js:14294
+#: assets/admin/app.js:14629
+#: assets/admin/app.js:15095
+#: assets/admin/app.js:15572
+#: assets/admin/app.js:15573
+msgid "Edit Review"
+msgstr ""
+
+#: assets/admin/app.js:15900
+#: assets/admin/app.js:17270
+#: assets/admin/app.js:25340
+#: src/admin/pages/Reviews/ReviewDetails.jsx:400
+#: src/admin/pages/Reviews/Reviews.jsx:425
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:536
+#: assets/admin/app.js:14296
+#: assets/admin/app.js:15097
+#: assets/admin/app.js:20502
+msgid "Save"
+msgstr ""
+
+#: assets/admin/app.js:15940
+#: assets/admin/app.js:17310
+#: src/admin/pages/Reviews/ReviewDetails.jsx:444
+#: src/admin/pages/Reviews/Reviews.jsx:469
+#: assets/admin/app.js:14340
+#: assets/admin/app.js:15141
+msgid "Media uploader is not available."
+msgstr ""
+
+#: assets/admin/app.js:15947
+#: assets/admin/app.js:17317
+#: src/admin/pages/Reviews/ReviewDetails.jsx:452
+#: src/admin/pages/Reviews/Reviews.jsx:477
+#: assets/admin/app.js:14348
+#: assets/admin/app.js:15149
+msgid "Select Attachments"
+msgstr ""
+
+#: assets/admin/app.js:15949
+#: assets/admin/app.js:17319
+#: src/admin/pages/Reviews/ReviewDetails.jsx:454
+#: src/admin/pages/Reviews/Reviews.jsx:479
+#: assets/admin/app.js:14350
+#: assets/admin/app.js:15151
+msgid "Use Attachments"
+msgstr ""
+
+#: assets/admin/app.js:16021
+#: src/admin/pages/Reviews/ReviewDetails.jsx:517
+#: assets/admin/app.js:14413
+msgid "Back to list"
+msgstr ""
+
+#: assets/admin/app.js:16026
+#: src/admin/pages/Reviews/ReviewDetails.jsx:521
+#: assets/admin/app.js:14417
+msgid "Review Details"
+msgstr ""
+
+#: assets/admin/app.js:16042
+#: src/admin/pages/Reviews/ReviewDetails.jsx:538
+#: assets/admin/app.js:14434
+msgid "Previous attachment"
+msgstr ""
+
+#: assets/admin/app.js:16061
+#: src/admin/pages/Reviews/ReviewDetails.jsx:548
+#: assets/admin/app.js:14444
+msgid "Next attachment"
+msgstr ""
+
+#: assets/admin/app.js:16152
+#: src/admin/pages/Reviews/ReviewDetails.jsx:628
+#: assets/admin/app.js:14524
+msgid "Verified author"
+msgstr ""
+
+#: assets/admin/app.js:16195
+#: src/admin/pages/Reviews/ReviewDetails.jsx:648
+#: assets/admin/app.js:14544
+msgid "No review content available."
+msgstr ""
+
+#: assets/admin/app.js:16210
+#: src/admin/pages/Reviews/ReviewDetails.jsx:662
+#: assets/admin/app.js:14558
+msgid "Review ID:"
+msgstr ""
+
+#: assets/admin/app.js:16220
+#: src/admin/pages/Reviews/ReviewDetails.jsx:669
+#: assets/admin/app.js:14565
+msgid "Copy review ID"
+msgstr ""
+
+#: assets/admin/app.js:16237
+#: src/admin/pages/Reviews/ReviewDetails.jsx:676
+#: assets/admin/app.js:14572
+msgid "Copied"
+msgstr ""
+
+#: assets/admin/app.js:16250
+#: src/admin/pages/Reviews/ReviewDetails.jsx:683
+#: assets/admin/app.js:14579
+msgid "Unknown product"
+msgstr ""
+
+#: assets/admin/app.js:16259
+#: src/admin/pages/Reviews/ReviewDetails.jsx:690
+#: assets/admin/app.js:14586
+msgid "Date:"
+msgstr ""
+
+#: assets/admin/app.js:16269
+#: assets/admin/app.js:19189
+#: src/admin/pages/Reviews/ReviewDetails.jsx:696
+#: src/admin/pages/Settings/Email/EmailList.jsx:50
+#: assets/admin/app.js:14592
+#: assets/admin/app.js:16436
+msgid "Actions"
+msgstr ""
+
+#: assets/admin/app.js:16277
+#: assets/admin/app.js:17768
+#: assets/admin/app.js:18225
+#: assets/admin/app.js:19186
+#: src/admin/pages/Reviews/ReviewDetails.jsx:700
+#: src/admin/pages/Reviews/Reviews.jsx:829
+#: src/admin/pages/Reviews/Reviews.jsx:1115
+#: src/admin/pages/Settings/Email/EmailList.jsx:47
+#: assets/admin/app.js:14596
+#: assets/admin/app.js:15501
+#: assets/admin/app.js:15787
+#: assets/admin/app.js:16433
+msgid "Status"
+msgstr ""
+
+#: assets/admin/app.js:16315
+#: assets/admin/app.js:17827
+#: assets/admin/app.js:17828
+#: src/admin/pages/Reviews/ReviewDetails.jsx:728
+#: src/admin/pages/Reviews/Reviews.jsx:883
+#: src/admin/pages/Reviews/Reviews.jsx:884
+#: assets/admin/app.js:14624
+#: assets/admin/app.js:15555
+#: assets/admin/app.js:15556
+msgid "Share on social media"
+msgstr ""
+
+#: assets/admin/app.js:16318
+#: src/admin/pages/Reviews/ReviewDetails.jsx:729
+#: assets/admin/app.js:14625
+msgid "Share on social media is coming soon."
+msgstr ""
+
+#: assets/admin/app.js:16408
+#: assets/admin/app.js:17425
+#: assets/admin/app.js:17917
+#: assets/admin/app.js:17918
+#: src/admin/pages/Reviews/ReviewDetails.jsx:734
+#: src/admin/pages/Reviews/Reviews.jsx:582
+#: src/admin/pages/Reviews/Reviews.jsx:913
+#: src/admin/pages/Reviews/Reviews.jsx:914
+#: assets/admin/app.js:14630
+#: assets/admin/app.js:15254
+#: assets/admin/app.js:15585
+#: assets/admin/app.js:15586
+msgid "Reply to review"
+msgstr ""
+
+#: assets/admin/app.js:16411
+#: src/admin/pages/Reviews/ReviewDetails.jsx:734
+#: assets/admin/app.js:14630
+msgid "Reply to review is coming soon."
+msgstr ""
+
+#: assets/admin/app.js:16690
+#: assets/admin/app.js:18186
+#: src/admin/pages/Reviews/Reviews.jsx:37
+#: src/admin/pages/Reviews/Reviews.jsx:1075
+#: assets/admin/app.js:14709
+#: assets/admin/app.js:15747
+msgid "No Reviews Yet!"
+msgstr ""
+
+#: assets/admin/app.js:16845
+#: src/admin/pages/Reviews/Reviews.jsx:141
+#: assets/admin/app.js:14813
+msgid "Reviews updated successfully."
+msgstr ""
+
+#: assets/admin/app.js:16855
+#: src/admin/pages/Reviews/Reviews.jsx:147
+#: assets/admin/app.js:14819
+msgid "Failed to update reviews."
+msgstr ""
+
+#: assets/admin/app.js:16882
+#: src/admin/pages/Reviews/Reviews.jsx:160
+#: assets/admin/app.js:14832
+msgid "No Rows Selected"
+msgstr ""
+
+#: assets/admin/app.js:16883
+#: src/admin/pages/Reviews/Reviews.jsx:161
+#: assets/admin/app.js:14833
+msgid "Please select at least one review to perform this action."
+msgstr ""
+
+#: assets/admin/app.js:16884
+#: src/admin/pages/Reviews/Reviews.jsx:162
+#: assets/admin/app.js:14834
+msgid "OK"
+msgstr ""
+
+#: assets/admin/app.js:16912
+#: src/admin/pages/Reviews/Reviews.jsx:179
+#: assets/admin/app.js:14851
+msgid "Confirm Bulk Status Update"
+msgstr ""
+
+#: assets/admin/app.js:16914
+#: src/admin/pages/Reviews/Reviews.jsx:181
+#: assets/admin/app.js:14853
+msgid "Yes, Update Status"
+msgstr ""
+
+#: assets/admin/app.js:16944
+#: src/admin/pages/Reviews/Reviews.jsx:196
+#: assets/admin/app.js:14868
+msgid "Selected reviews deleted."
+msgstr ""
+
+#: assets/admin/app.js:16954
+#: src/admin/pages/Reviews/Reviews.jsx:202
+#: assets/admin/app.js:14874
+msgid "Failed to delete selected reviews."
+msgstr ""
+
+#: assets/admin/app.js:16995
+#: src/admin/pages/Reviews/Reviews.jsx:220
+#: assets/admin/app.js:14892
+msgid "Confirm Bulk Delete"
+msgstr ""
+
+#: assets/admin/app.js:16997
+#: src/admin/pages/Reviews/Reviews.jsx:222
+#: assets/admin/app.js:14894
+msgid "Yes, Delete"
+msgstr ""
+
+#: assets/admin/app.js:17117
+#: src/admin/pages/Reviews/Reviews.jsx:292
+#: assets/admin/app.js:14964
+msgid "Review marked as featured."
+msgstr ""
+
+#: assets/admin/app.js:17117
+#: src/admin/pages/Reviews/Reviews.jsx:292
+#: assets/admin/app.js:14964
+msgid "Review unmarked as featured."
+msgstr ""
+
+#: assets/admin/app.js:17117
+#: src/admin/pages/Reviews/Reviews.jsx:293
+#: assets/admin/app.js:14965
+msgid "Review pinned successfully."
+msgstr ""
+
+#: assets/admin/app.js:17117
+#: src/admin/pages/Reviews/Reviews.jsx:293
+#: assets/admin/app.js:14965
+msgid "Review unpinned successfully."
+msgstr ""
+
+#: assets/admin/app.js:17376
+#: src/admin/pages/Reviews/Reviews.jsx:548
+#: assets/admin/app.js:15220
+msgid "Please enter a reply message."
+msgstr ""
+
+#: assets/admin/app.js:17409
+#: src/admin/pages/Reviews/Reviews.jsx:572
+#: assets/admin/app.js:15244
+msgid "Failed to send reply."
+msgstr ""
+
+#: assets/admin/app.js:17427
+#: src/admin/pages/Reviews/Reviews.jsx:584
+#: assets/admin/app.js:15256
+msgid "Send Reply"
+msgstr ""
+
+#: assets/admin/app.js:17528
+#: src/admin/pages/Reviews/Reviews.jsx:671
+#: assets/admin/app.js:15343
+msgid "Thumbnail"
+msgstr ""
+
+#: assets/admin/app.js:17538
+#: src/admin/pages/Reviews/Reviews.jsx:680
+#: assets/admin/app.js:15352
+msgid "Product thumbnail"
+msgstr ""
+
+#: assets/admin/app.js:17572
+#: assets/admin/app.js:17576
+#: src/admin/pages/Reviews/Reviews.jsx:713
+#: src/admin/pages/Reviews/Reviews.jsx:717
+#: assets/admin/app.js:15385
+#: assets/admin/app.js:15389
+msgid "Unmark as featured"
+msgstr ""
+
+#: assets/admin/app.js:17572
+#: assets/admin/app.js:17576
+#: src/admin/pages/Reviews/Reviews.jsx:713
+#: src/admin/pages/Reviews/Reviews.jsx:717
+#: assets/admin/app.js:15385
+#: assets/admin/app.js:15389
+msgid "Mark as Featured"
+msgstr ""
+
+#: assets/admin/app.js:17619
+#: assets/admin/app.js:17623
+#: src/admin/pages/Reviews/Reviews.jsx:736
+#: src/admin/pages/Reviews/Reviews.jsx:740
+#: assets/admin/app.js:15408
+#: assets/admin/app.js:15412
+msgid "Unpin this review"
+msgstr ""
+
+#: assets/admin/app.js:17619
+#: assets/admin/app.js:17623
+#: src/admin/pages/Reviews/Reviews.jsx:736
+#: src/admin/pages/Reviews/Reviews.jsx:740
+#: assets/admin/app.js:15408
+#: assets/admin/app.js:15412
+msgid "Pin this Review"
+msgstr ""
+
+#: assets/admin/app.js:17808
+#: src/admin/pages/Reviews/Reviews.jsx:861
+#: assets/admin/app.js:15533
+msgid "Created"
+msgstr ""
+
+#: assets/admin/app.js:17959
+#: assets/admin/app.js:17960
+#: src/admin/pages/Reviews/Reviews.jsx:927
+#: src/admin/pages/Reviews/Reviews.jsx:928
+#: assets/admin/app.js:15599
+#: assets/admin/app.js:15600
+msgid "View Details"
+msgstr ""
+
+#: assets/admin/app.js:18051
+#: src/admin/pages/Reviews/ProductCard.jsx:40
+#: src/admin/pages/Reviews/Reviews.jsx:965
+#: assets/admin/app.js:15637
+msgid "Approve"
+msgstr ""
+
+#: assets/admin/app.js:18057
+#: src/admin/pages/Reviews/ProductCard.jsx:34
+#: src/admin/pages/Reviews/Reviews.jsx:970
+#: assets/admin/app.js:15642
+msgid "Reject"
+msgstr ""
+
+#: assets/admin/app.js:18069
+#: src/admin/pages/Reviews/Reviews.jsx:980
+#: assets/admin/app.js:15652
+msgid "Mark as Spam"
+msgstr ""
+
+#: assets/admin/app.js:18082
+#: src/admin/pages/Reviews/Reviews.jsx:994
+#: assets/admin/app.js:15666
+msgid "Approved"
+msgstr ""
+
+#: assets/admin/app.js:18094
+#: src/admin/pages/Reviews/Reviews.jsx:998
+#: assets/admin/app.js:15670
+msgid "5 Stars"
+msgstr ""
+
+#: assets/admin/app.js:18097
+#: src/admin/pages/Reviews/Reviews.jsx:999
+#: assets/admin/app.js:15671
+msgid "4 Stars"
+msgstr ""
+
+#: assets/admin/app.js:18100
+#: src/admin/pages/Reviews/Reviews.jsx:1000
+#: assets/admin/app.js:15672
+msgid "3 Stars"
+msgstr ""
+
+#: assets/admin/app.js:18103
+#: src/admin/pages/Reviews/Reviews.jsx:1001
+#: assets/admin/app.js:15673
+msgid "2 Stars"
+msgstr ""
+
+#: assets/admin/app.js:18106
+#: src/admin/pages/Reviews/Reviews.jsx:1002
+#: assets/admin/app.js:15674
+msgid "1 Star"
+msgstr ""
+
+#: assets/admin/app.js:18155
+#: src/admin/pages/Reviews/Reviews.jsx:1049
+#: assets/admin/app.js:15721
+msgid "Load All Reviews?"
+msgstr ""
+
+#: assets/admin/app.js:18156
+#: src/admin/pages/Reviews/Reviews.jsx:1050
+#: assets/admin/app.js:15722
+msgid "Fetching all records may take longer and can affect system performance. Do you want to continue?"
+msgstr ""
+
+#: assets/admin/app.js:18157
+#: src/admin/pages/Reviews/Reviews.jsx:1051
+#: assets/admin/app.js:15723
+msgid "Query Anyway"
+msgstr ""
+
+#: assets/admin/app.js:18207
+#: src/admin/pages/Reviews/Reviews.jsx:1096
+#: assets/admin/app.js:15768
+msgid "All Contents"
+msgstr ""
+
+#: assets/admin/app.js:18335
+#: src/admin/pages/Settings/Email/EmailEditPage.jsx:37
+#: assets/admin/app.js:15837
+msgid "Email type not found."
+msgstr ""
+
+#: assets/admin/app.js:18347
+#: assets/admin/app.js:19334
+#: src/admin/pages/Settings/Email/EmailEditPage.jsx:45
+#: src/admin/pages/Settings/Email/EmailSettings.jsx:33
+#: assets/admin/app.js:15845
+#: assets/admin/app.js:16514
+msgid "Failed to load email settings."
+msgstr ""
+
+#: assets/admin/app.js:18447
+#: src/admin/pages/Settings/Email/EmailEditPage.jsx:124
+#: assets/admin/app.js:15924
+msgid "Failed to save email settings."
+msgstr ""
+
+#: assets/admin/app.js:18475
+#: src/admin/pages/Settings/Email/EmailEditPage.jsx:144
+#: assets/admin/app.js:15944
+msgid "copied!"
+msgstr ""
+
+#: assets/admin/app.js:18512
+#: src/admin/pages/Settings/Email/EmailEditPage.jsx:173
+#: assets/admin/app.js:15973
+msgid "Back to Email List"
+msgstr ""
+
+#: assets/admin/app.js:18518
+#: src/admin/pages/Settings/Email/EmailEditPage.jsx:177
+#: assets/admin/app.js:15977
+msgid "Recipient:"
+msgstr ""
+
+#: assets/admin/app.js:18520
+#: assets/admin/app.js:19206
+#: src/admin/pages/Settings/Email/EmailEditPage.jsx:180
+#: src/admin/pages/Settings/Email/EmailList.jsx:63
+#: assets/admin/app.js:15980
+#: assets/admin/app.js:16449
+msgid "Admin"
+msgstr ""
+
+#: assets/admin/app.js:18520
+#: assets/admin/app.js:19206
+#: src/admin/pages/Settings/Email/EmailEditPage.jsx:181
+#: src/admin/pages/Settings/Email/EmailList.jsx:64
+#: assets/admin/app.js:15981
+#: assets/admin/app.js:16450
+msgid "User"
+msgstr ""
+
+#: assets/admin/app.js:18533
+#: src/admin/pages/Settings/Email/EmailEditPage.jsx:191
+#: assets/admin/app.js:15991
+msgid "Subject"
+msgstr ""
+
+#: assets/admin/app.js:18542
+#: src/admin/pages/Settings/Email/EmailEditPage.jsx:199
+#: assets/admin/app.js:15999
+msgid "Email subject line..."
+msgstr ""
+
+#: assets/admin/app.js:18548
+#: src/admin/pages/Settings/Email/EmailEditPage.jsx:205
+#: assets/admin/app.js:16005
+msgid "Email Body"
+msgstr ""
+
+#: assets/admin/app.js:18563
+#: src/admin/pages/Settings/Email/EmailEditPage.jsx:220
+#: assets/admin/app.js:16020
+msgid "Available Placeholders"
+msgstr ""
+
+#: assets/admin/app.js:18585
+#: assets/admin/app.js:19086
+#: assets/admin/app.js:22473
+#: assets/admin/app.js:25340
+#: assets/admin/app.js:25795
+#: assets/admin/app.js:26398
+#: src/admin/pages/Settings/Email/EmailEditPage.jsx:242
+#: src/admin/pages/Settings/Email/EmailGlobalModal.jsx:204
+#: src/admin/pages/Settings/ReviewForm/ReviewFormSettings.jsx:152
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:536
+#: src/admin/pages/Settings/Rewards/Rewards.jsx:279
+#: src/admin/pages/Settings/SpamManagement/SpamManagement.jsx:168
+#: assets/admin/app.js:16042
+#: assets/admin/app.js:16376
+#: assets/admin/app.js:18460
+#: assets/admin/app.js:20502
+#: assets/admin/app.js:20817
+#: assets/admin/app.js:21092
+msgid "Saving..."
+msgstr ""
+
+#: assets/admin/app.js:18585
+#: assets/admin/app.js:22473
+#: src/admin/pages/Settings/Email/EmailEditPage.jsx:243
+#: src/admin/pages/Settings/ReviewForm/ReviewFormSettings.jsx:152
+#: assets/admin/app.js:16043
+#: assets/admin/app.js:18460
+msgid "Save Changes"
+msgstr ""
+
+#: assets/admin/app.js:18866
+#: src/admin/pages/Settings/Email/EmailGlobalModal.jsx:42
+#: assets/admin/app.js:16214
+msgid "Select Logo Image"
+msgstr ""
+
+#: assets/admin/app.js:18868
+#: src/admin/pages/Settings/Email/EmailGlobalModal.jsx:43
+#: assets/admin/app.js:16215
+msgid "Use this image"
+msgstr ""
+
+#: assets/admin/app.js:18943
+#: src/admin/pages/Settings/Email/EmailGlobalModal.jsx:91
+#: assets/admin/app.js:16263
+msgid "Global Email Settings"
+msgstr ""
+
+#: assets/admin/app.js:18969
+#: src/admin/pages/Settings/Email/EmailGlobalModal.jsx:105
+#: assets/admin/app.js:16277
+msgid "Sender Information"
+msgstr ""
+
+#: assets/admin/app.js:18973
+#: src/admin/pages/Settings/Email/EmailGlobalModal.jsx:107
+#: assets/admin/app.js:16279
+msgid "From Name"
+msgstr ""
+
+#: assets/admin/app.js:18985
+#: src/admin/pages/Settings/Email/EmailGlobalModal.jsx:116
+#: assets/admin/app.js:16288
+msgid "From Email"
+msgstr ""
+
+#: assets/admin/app.js:18997
+#: src/admin/pages/Settings/Email/EmailGlobalModal.jsx:125
+#: assets/admin/app.js:16297
+msgid "Reply-To Email"
+msgstr ""
+
+#: assets/admin/app.js:19010
+#: src/admin/pages/Settings/Email/EmailGlobalModal.jsx:137
+#: assets/admin/app.js:16309
+msgid "Header & Footer"
+msgstr ""
+
+#: assets/admin/app.js:19014
+#: src/admin/pages/Settings/Email/EmailGlobalModal.jsx:140
+#: assets/admin/app.js:16312
+msgid "Header Logo"
+msgstr ""
+
+#: assets/admin/app.js:19030
+#: src/admin/pages/Settings/Email/EmailGlobalModal.jsx:153
+#: assets/admin/app.js:16325
+msgid "Replace Logo"
+msgstr ""
+
+#: assets/admin/app.js:19037
+#: src/admin/pages/Settings/Email/EmailGlobalModal.jsx:160
+#: assets/admin/app.js:16332
+msgid "Remove"
+msgstr ""
+
+#: assets/admin/app.js:19057
+#: src/admin/pages/Settings/Email/EmailGlobalModal.jsx:171
+#: assets/admin/app.js:16343
+msgid "Upload Logo"
+msgstr ""
+
+#: assets/admin/app.js:19063
+#: src/admin/pages/Settings/Email/EmailGlobalModal.jsx:178
+#: assets/admin/app.js:16350
+msgid "Footer Text"
+msgstr ""
+
+#: assets/admin/app.js:19086
+#: assets/admin/app.js:25795
+#: assets/admin/app.js:26398
+#: src/admin/pages/Settings/Email/EmailGlobalModal.jsx:205
+#: src/admin/pages/Settings/Rewards/Rewards.jsx:279
+#: src/admin/pages/Settings/SpamManagement/SpamManagement.jsx:168
+#: assets/admin/app.js:16377
+#: assets/admin/app.js:20817
+#: assets/admin/app.js:21092
+msgid "Save Settings"
+msgstr ""
+
+#: assets/admin/app.js:19162
+#: src/admin/pages/Settings/Email/EmailList.jsx:31
+#: assets/admin/app.js:16417
+msgid "Failed to update email status."
+msgstr ""
+
+#: assets/admin/app.js:19183
+#: src/admin/pages/Settings/Email/EmailList.jsx:44
+#: assets/admin/app.js:16430
+msgid "Recipient"
+msgstr ""
+
+#: assets/admin/app.js:19231
+#: src/admin/pages/Reviews/ProductCard.jsx:31
+#: src/admin/pages/Settings/Email/EmailList.jsx:85
+#: assets/admin/app.js:16471
+msgid "Edit"
+msgstr ""
+
+#: assets/admin/app.js:19375
+#: src/admin/pages/Settings/Email/EmailSettings.jsx:70
+#: assets/admin/app.js:16551
+msgid "Manage your automated email notifications."
+msgstr ""
+
+#: assets/admin/app.js:19395
+#: src/admin/pages/Settings/Email/EmailSettings.jsx:80
+#: assets/admin/app.js:16561
+msgid "Global Settings"
+msgstr ""
+
+#: assets/admin/app.js:19637
+#: assets/admin/app.js:20253
+#: assets/admin/app.js:20667
+#: assets/admin/app.js:21026
+#: assets/admin/app.js:23000
+#: src/admin/pages/Settings/ReviewForm/AboutColorSettings.jsx:43
+#: src/admin/pages/Settings/ReviewForm/MediaColorSettings.jsx:48
+#: src/admin/pages/Settings/ReviewForm/RatingColorSettings.jsx:53
+#: src/admin/pages/Settings/ReviewForm/ReviewColorSettings.jsx:43
+#: src/admin/pages/Settings/ReviewForm/ThankYouColorSettings.jsx:43
+#: assets/admin/app.js:16724
+#: assets/admin/app.js:17079
+#: assets/admin/app.js:17328
+#: assets/admin/app.js:17529
+#: assets/admin/app.js:18842
+msgid "Color"
+msgstr ""
+
+#: assets/admin/app.js:19659
+#: assets/admin/app.js:20275
+#: assets/admin/app.js:20689
+#: assets/admin/app.js:21048
+#: assets/admin/app.js:23022
+#: assets/admin/app.js:25070
+#: assets/admin/app.js:26567
+#: src/admin/pages/Settings/ReviewForm/AboutColorSettings.jsx:53
+#: src/admin/pages/Settings/ReviewForm/MediaColorSettings.jsx:58
+#: src/admin/pages/Settings/ReviewForm/RatingColorSettings.jsx:63
+#: src/admin/pages/Settings/ReviewForm/ReviewColorSettings.jsx:53
+#: src/admin/pages/Settings/ReviewForm/ThankYouColorSettings.jsx:53
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:254
+#: src/admin/pages/SetupWizard/BrandingSetup.jsx:94
+#: assets/admin/app.js:16734
+#: assets/admin/app.js:17089
+#: assets/admin/app.js:17338
+#: assets/admin/app.js:17539
+#: assets/admin/app.js:18852
+#: assets/admin/app.js:20220
+#: assets/admin/app.js:21196
+msgid "Title color:"
+msgstr ""
+
+#: assets/admin/app.js:19668
+#: assets/admin/app.js:20284
+#: src/admin/pages/Settings/ReviewForm/AboutColorSettings.jsx:59
+#: src/admin/pages/Settings/ReviewForm/MediaColorSettings.jsx:64
+#: assets/admin/app.js:16740
+#: assets/admin/app.js:17095
+msgid "Next button fill color:"
+msgstr ""
+
+#: assets/admin/app.js:19677
+#: assets/admin/app.js:20293
+#: src/admin/pages/Settings/ReviewForm/AboutColorSettings.jsx:65
+#: src/admin/pages/Settings/ReviewForm/MediaColorSettings.jsx:70
+#: assets/admin/app.js:16746
+#: assets/admin/app.js:17101
+msgid "Next button stroke color:"
+msgstr ""
+
+#: assets/admin/app.js:19686
+#: assets/admin/app.js:20302
+#: src/admin/pages/Settings/ReviewForm/AboutColorSettings.jsx:71
+#: src/admin/pages/Settings/ReviewForm/MediaColorSettings.jsx:76
+#: assets/admin/app.js:16752
+#: assets/admin/app.js:17107
+msgid "Next button font color:"
+msgstr ""
+
+#: assets/admin/app.js:19695
+#: assets/admin/app.js:20311
+#: assets/admin/app.js:21111
+#: src/admin/pages/Settings/ReviewForm/AboutColorSettings.jsx:77
+#: src/admin/pages/Settings/ReviewForm/MediaColorSettings.jsx:82
+#: src/admin/pages/Settings/ReviewForm/ReviewColorSettings.jsx:95
+#: assets/admin/app.js:16758
+#: assets/admin/app.js:17113
+#: assets/admin/app.js:17581
+msgid "Back button fill color:"
+msgstr ""
+
+#: assets/admin/app.js:19704
+#: assets/admin/app.js:20320
+#: assets/admin/app.js:21120
+#: src/admin/pages/Settings/ReviewForm/AboutColorSettings.jsx:83
+#: src/admin/pages/Settings/ReviewForm/MediaColorSettings.jsx:88
+#: src/admin/pages/Settings/ReviewForm/ReviewColorSettings.jsx:101
+#: assets/admin/app.js:16764
+#: assets/admin/app.js:17119
+#: assets/admin/app.js:17587
+msgid "Back button stroke color:"
+msgstr ""
+
+#: assets/admin/app.js:19713
+#: assets/admin/app.js:20329
+#: assets/admin/app.js:21129
+#: src/admin/pages/Settings/ReviewForm/AboutColorSettings.jsx:89
+#: src/admin/pages/Settings/ReviewForm/MediaColorSettings.jsx:94
+#: src/admin/pages/Settings/ReviewForm/ReviewColorSettings.jsx:107
+#: assets/admin/app.js:16770
+#: assets/admin/app.js:17125
+#: assets/admin/app.js:17593
+msgid "Back button font color:"
+msgstr ""
+
+#: assets/admin/app.js:19762
+#: src/admin/pages/Settings/ReviewForm/AboutInputSettings.jsx:9
+#: assets/admin/app.js:16790
+msgid "Input settings"
+msgstr ""
+
+#: assets/admin/app.js:19795
+#: src/admin/pages/Settings/ReviewForm/AboutInputSettings.jsx:25
+#: assets/admin/app.js:16806
+msgid "Require email input"
+msgstr ""
+
+#: assets/admin/app.js:19809
+#: src/admin/pages/Settings/ReviewForm/AboutInputSettings.jsx:35
+#: assets/admin/app.js:16816
+msgid "Require display name input"
+msgstr ""
+
+#: assets/admin/app.js:19823
+#: src/admin/pages/Settings/ReviewForm/AboutInputSettings.jsx:45
+#: assets/admin/app.js:16826
+msgid "Show anonymous checkbox"
+msgstr ""
+
+#: assets/admin/app.js:19854
+#: assets/admin/app.js:20375
+#: assets/admin/app.js:20744
+#: assets/admin/app.js:22504
+#: assets/admin/app.js:23095
+#: assets/admin/app.js:24834
+#: assets/admin/app.js:24870
+#: src/admin/pages/Settings/ReviewForm/AboutTextButtonSettings.jsx:5
+#: src/admin/pages/Settings/ReviewForm/MediaTextButtonSettings.jsx:5
+#: src/admin/pages/Settings/ReviewForm/RatingTextReviewSettings.jsx:5
+#: src/admin/pages/Settings/ReviewForm/ReviewTextButtonSettings.jsx:5
+#: src/admin/pages/Settings/ReviewForm/ThankYouTextButtonSettings.jsx:5
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:56
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:76
+#: assets/admin/app.js:16839
+#: assets/admin/app.js:17147
+#: assets/admin/app.js:17368
+#: assets/admin/app.js:18474
+#: assets/admin/app.js:18892
+#: assets/admin/app.js:20022
+#: assets/admin/app.js:20042
+msgid "Small"
+msgstr ""
+
+#: assets/admin/app.js:19857
+#: assets/admin/app.js:20378
+#: assets/admin/app.js:20747
+#: assets/admin/app.js:22507
+#: assets/admin/app.js:23098
+#: assets/admin/app.js:24824
+#: assets/admin/app.js:24837
+#: assets/admin/app.js:24873
+#: src/admin/pages/Settings/ReviewForm/AboutTextButtonSettings.jsx:6
+#: src/admin/pages/Settings/ReviewForm/MediaTextButtonSettings.jsx:6
+#: src/admin/pages/Settings/ReviewForm/RatingTextReviewSettings.jsx:6
+#: src/admin/pages/Settings/ReviewForm/ReviewTextButtonSettings.jsx:6
+#: src/admin/pages/Settings/ReviewForm/ThankYouTextButtonSettings.jsx:6
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:50
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:57
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:77
+#: assets/admin/app.js:16840
+#: assets/admin/app.js:17148
+#: assets/admin/app.js:17369
+#: assets/admin/app.js:18475
+#: assets/admin/app.js:18893
+#: assets/admin/app.js:20016
+#: assets/admin/app.js:20023
+#: assets/admin/app.js:20043
+msgid "Medium"
+msgstr ""
+
+#: assets/admin/app.js:19860
+#: assets/admin/app.js:20381
+#: assets/admin/app.js:20750
+#: assets/admin/app.js:22510
+#: assets/admin/app.js:23101
+#: assets/admin/app.js:24840
+#: assets/admin/app.js:24876
+#: src/admin/pages/Settings/ReviewForm/AboutTextButtonSettings.jsx:7
+#: src/admin/pages/Settings/ReviewForm/MediaTextButtonSettings.jsx:7
+#: src/admin/pages/Settings/ReviewForm/RatingTextReviewSettings.jsx:7
+#: src/admin/pages/Settings/ReviewForm/ReviewTextButtonSettings.jsx:7
+#: src/admin/pages/Settings/ReviewForm/ThankYouTextButtonSettings.jsx:7
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:58
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:78
+#: assets/admin/app.js:16841
+#: assets/admin/app.js:17149
+#: assets/admin/app.js:17370
+#: assets/admin/app.js:18476
+#: assets/admin/app.js:18894
+#: assets/admin/app.js:20024
+#: assets/admin/app.js:20044
+msgid "Large"
+msgstr ""
+
+#: assets/admin/app.js:19864
+#: assets/admin/app.js:20385
+#: assets/admin/app.js:20754
+#: assets/admin/app.js:22514
+#: assets/admin/app.js:23105
+#: src/admin/pages/Settings/ReviewForm/AboutTextButtonSettings.jsx:11
+#: src/admin/pages/Settings/ReviewForm/MediaTextButtonSettings.jsx:11
+#: src/admin/pages/Settings/ReviewForm/RatingTextReviewSettings.jsx:11
+#: src/admin/pages/Settings/ReviewForm/ReviewTextButtonSettings.jsx:11
+#: src/admin/pages/Settings/ReviewForm/ThankYouTextButtonSettings.jsx:11
+#: assets/admin/app.js:16845
+#: assets/admin/app.js:17153
+#: assets/admin/app.js:17374
+#: assets/admin/app.js:18480
+#: assets/admin/app.js:18898
+msgid "Regular"
+msgstr ""
+
+#: assets/admin/app.js:19867
+#: assets/admin/app.js:20388
+#: assets/admin/app.js:20757
+#: assets/admin/app.js:22517
+#: assets/admin/app.js:23108
+#: assets/admin/app.js:24827
+#: src/admin/pages/Settings/ReviewForm/AboutTextButtonSettings.jsx:12
+#: src/admin/pages/Settings/ReviewForm/MediaTextButtonSettings.jsx:12
+#: src/admin/pages/Settings/ReviewForm/RatingTextReviewSettings.jsx:12
+#: src/admin/pages/Settings/ReviewForm/ReviewTextButtonSettings.jsx:12
+#: src/admin/pages/Settings/ReviewForm/ThankYouTextButtonSettings.jsx:12
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:51
+#: assets/admin/app.js:16846
+#: assets/admin/app.js:17154
+#: assets/admin/app.js:17375
+#: assets/admin/app.js:18481
+#: assets/admin/app.js:18899
+#: assets/admin/app.js:20017
+msgid "Semi-bold"
+msgstr ""
+
+#: assets/admin/app.js:19870
+#: assets/admin/app.js:20391
+#: assets/admin/app.js:20760
+#: assets/admin/app.js:22520
+#: assets/admin/app.js:23111
+#: assets/admin/app.js:24830
+#: src/admin/pages/Settings/ReviewForm/AboutTextButtonSettings.jsx:13
+#: src/admin/pages/Settings/ReviewForm/MediaTextButtonSettings.jsx:13
+#: src/admin/pages/Settings/ReviewForm/RatingTextReviewSettings.jsx:13
+#: src/admin/pages/Settings/ReviewForm/ReviewTextButtonSettings.jsx:13
+#: src/admin/pages/Settings/ReviewForm/ThankYouTextButtonSettings.jsx:13
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:52
+#: assets/admin/app.js:16847
+#: assets/admin/app.js:17155
+#: assets/admin/app.js:17376
+#: assets/admin/app.js:18482
+#: assets/admin/app.js:18900
+#: assets/admin/app.js:20018
+msgid "Bold"
+msgstr ""
+
+#: assets/admin/app.js:19931
+#: assets/admin/app.js:20455
+#: assets/admin/app.js:22574
+#: assets/admin/app.js:23165
+#: src/admin/pages/Settings/ReviewForm/AboutTextButtonSettings.jsx:41
+#: src/admin/pages/Settings/ReviewForm/MediaTextButtonSettings.jsx:47
+#: src/admin/pages/Settings/ReviewForm/ReviewTextButtonSettings.jsx:36
+#: src/admin/pages/Settings/ReviewForm/ThankYouTextButtonSettings.jsx:36
+#: assets/admin/app.js:16875
+#: assets/admin/app.js:17189
+#: assets/admin/app.js:18505
+#: assets/admin/app.js:18923
+msgid "Text and button"
+msgstr ""
+
+#: assets/admin/app.js:19963
+#: assets/admin/app.js:23197
+#: src/admin/pages/Settings/ReviewForm/AboutTextButtonSettings.jsx:56
+#: src/admin/pages/Settings/ReviewForm/ThankYouTextButtonSettings.jsx:51
+#: assets/admin/app.js:16890
+#: assets/admin/app.js:18938
+msgid "Show title"
+msgstr ""
+
+#: assets/admin/app.js:19969
+#: assets/admin/app.js:20493
+#: assets/admin/app.js:20869
+#: assets/admin/app.js:22612
+#: assets/admin/app.js:23203
+#: assets/admin/app.js:25011
+#: src/admin/pages/Settings/ReviewForm/AboutTextButtonSettings.jsx:60
+#: src/admin/pages/Settings/ReviewForm/MediaTextButtonSettings.jsx:66
+#: src/admin/pages/Settings/ReviewForm/RatingTextReviewSettings.jsx:68
+#: src/admin/pages/Settings/ReviewForm/ReviewTextButtonSettings.jsx:55
+#: src/admin/pages/Settings/ReviewForm/ThankYouTextButtonSettings.jsx:55
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:193
+#: assets/admin/app.js:16894
+#: assets/admin/app.js:17208
+#: assets/admin/app.js:17431
+#: assets/admin/app.js:18524
+#: assets/admin/app.js:18942
+#: assets/admin/app.js:20159
+msgid "Title"
+msgstr ""
+
+#: assets/admin/app.js:19985
+#: assets/admin/app.js:20509
+#: assets/admin/app.js:20885
+#: assets/admin/app.js:22628
+#: assets/admin/app.js:23219
+#: src/admin/pages/Settings/ReviewForm/AboutTextButtonSettings.jsx:71
+#: src/admin/pages/Settings/ReviewForm/MediaTextButtonSettings.jsx:77
+#: src/admin/pages/Settings/ReviewForm/RatingTextReviewSettings.jsx:79
+#: src/admin/pages/Settings/ReviewForm/ReviewTextButtonSettings.jsx:66
+#: src/admin/pages/Settings/ReviewForm/ThankYouTextButtonSettings.jsx:66
+#: assets/admin/app.js:16905
+#: assets/admin/app.js:17219
+#: assets/admin/app.js:17442
+#: assets/admin/app.js:18535
+#: assets/admin/app.js:18953
+msgid "Title font-size"
+msgstr ""
+
+#: assets/admin/app.js:20000
+#: assets/admin/app.js:20524
+#: assets/admin/app.js:20900
+#: assets/admin/app.js:22643
+#: assets/admin/app.js:23234
+#: src/admin/pages/Settings/ReviewForm/AboutTextButtonSettings.jsx:81
+#: src/admin/pages/Settings/ReviewForm/MediaTextButtonSettings.jsx:87
+#: src/admin/pages/Settings/ReviewForm/RatingTextReviewSettings.jsx:89
+#: src/admin/pages/Settings/ReviewForm/ReviewTextButtonSettings.jsx:76
+#: src/admin/pages/Settings/ReviewForm/ThankYouTextButtonSettings.jsx:76
+#: assets/admin/app.js:16915
+#: assets/admin/app.js:17229
+#: assets/admin/app.js:17452
+#: assets/admin/app.js:18545
+#: assets/admin/app.js:18963
+msgid "Title font-weight"
+msgstr ""
+
+#: assets/admin/app.js:20015
+#: assets/admin/app.js:20539
+#: src/admin/pages/Settings/ReviewForm/AboutTextButtonSettings.jsx:91
+#: src/admin/pages/Settings/ReviewForm/MediaTextButtonSettings.jsx:97
+#: assets/admin/app.js:16925
+#: assets/admin/app.js:17239
+msgid "Next button text"
+msgstr ""
+
+#: assets/admin/app.js:20030
+#: assets/admin/app.js:20554
+#: assets/admin/app.js:22690
+#: src/admin/pages/Settings/ReviewForm/AboutTextButtonSettings.jsx:101
+#: src/admin/pages/Settings/ReviewForm/MediaTextButtonSettings.jsx:107
+#: src/admin/pages/Settings/ReviewForm/ReviewTextButtonSettings.jsx:108
+#: assets/admin/app.js:16935
+#: assets/admin/app.js:17249
+#: assets/admin/app.js:18577
+msgid "Back button text"
+msgstr ""
+
+#: assets/admin/app.js:20095
+#: src/admin/pages/Settings/ReviewForm/FromVisibility.jsx:17
+#: assets/admin/app.js:16967
+msgid "Anyone"
+msgstr ""
+
+#: assets/admin/app.js:20098
+#: src/admin/pages/Settings/ReviewForm/FromVisibility.jsx:21
+#: assets/admin/app.js:16971
+msgid "Only logged in user"
+msgstr ""
+
+#: assets/admin/app.js:20101
+#: src/admin/pages/Settings/ReviewForm/FromVisibility.jsx:25
+#: assets/admin/app.js:16975
+msgid "Only customer"
+msgstr ""
+
+#: assets/admin/app.js:20119
+#: src/admin/pages/Settings/ReviewForm/FromVisibility.jsx:41
+#: assets/admin/app.js:16991
+msgid "General Settings"
+msgstr ""
+
+#: assets/admin/app.js:20145
+#: src/admin/pages/Settings/ReviewForm/FromVisibility.jsx:53
+#: assets/admin/app.js:17003
+msgid "Who can review"
+msgstr ""
+
+#: assets/admin/app.js:20338
+#: src/admin/pages/Settings/ReviewForm/MediaColorSettings.jsx:100
+#: assets/admin/app.js:17131
+msgid "Skip button font color:"
+msgstr ""
+
+#: assets/admin/app.js:20401
+#: src/admin/pages/Settings/ReviewForm/MediaTextButtonSettings.jsx:19
+#: assets/admin/app.js:17161
+msgid "Submit"
+msgstr ""
+
+#: assets/admin/app.js:20487
+#: src/admin/pages/Settings/ReviewForm/MediaTextButtonSettings.jsx:62
+#: assets/admin/app.js:17204
+msgid "Show media title"
+msgstr ""
+
+#: assets/admin/app.js:20570
+#: src/admin/pages/Settings/ReviewForm/MediaTextButtonSettings.jsx:118
+#: assets/admin/app.js:17260
+msgid "Skip button text"
+msgstr ""
+
+#: assets/admin/app.js:20698
+#: src/admin/pages/Settings/ReviewForm/RatingColorSettings.jsx:70
+#: assets/admin/app.js:17345
+msgid "Star fill color:"
+msgstr ""
+
+#: assets/admin/app.js:20707
+#: src/admin/pages/Settings/ReviewForm/RatingColorSettings.jsx:77
+#: assets/admin/app.js:17352
+msgid "Star border color:"
+msgstr ""
+
+#: assets/admin/app.js:20831
+#: src/admin/pages/Settings/ReviewForm/RatingTextReviewSettings.jsx:49
+#: assets/admin/app.js:17412
+msgid "Text and review"
+msgstr ""
+
+#: assets/admin/app.js:20863
+#: src/admin/pages/Settings/ReviewForm/RatingTextReviewSettings.jsx:64
+#: assets/admin/app.js:17427
+msgid "Show rating title"
+msgstr ""
+
+#: assets/admin/app.js:20915
+#: src/admin/pages/Settings/ReviewForm/RatingTextReviewSettings.jsx:99
+#: assets/admin/app.js:17462
+msgid "Star size"
+msgstr ""
+
+#: assets/admin/app.js:20930
+#: src/admin/pages/Settings/ReviewForm/RatingTextReviewSettings.jsx:109
+#: assets/admin/app.js:17472
+msgid "Star border radius"
+msgstr ""
+
+#: assets/admin/app.js:21057
+#: src/admin/pages/Settings/ReviewForm/ReviewColorSettings.jsx:59
+#: assets/admin/app.js:17545
+msgid "Message label color:"
+msgstr ""
+
+#: assets/admin/app.js:21066
+#: src/admin/pages/Settings/ReviewForm/ReviewColorSettings.jsx:65
+#: assets/admin/app.js:17551
+msgid "Textarea border color:"
+msgstr ""
+
+#: assets/admin/app.js:21075
+#: src/admin/pages/Settings/ReviewForm/ReviewColorSettings.jsx:71
+#: assets/admin/app.js:17557
+msgid "Textarea placeholder color:"
+msgstr ""
+
+#: assets/admin/app.js:21084
+#: assets/admin/app.js:23040
+#: src/admin/pages/Settings/ReviewForm/ReviewColorSettings.jsx:77
+#: src/admin/pages/Settings/ReviewForm/ThankYouColorSettings.jsx:65
+#: assets/admin/app.js:17563
+#: assets/admin/app.js:18864
+msgid "Primary button fill color:"
+msgstr ""
+
+#: assets/admin/app.js:21093
+#: assets/admin/app.js:23049
+#: src/admin/pages/Settings/ReviewForm/ReviewColorSettings.jsx:83
+#: src/admin/pages/Settings/ReviewForm/ThankYouColorSettings.jsx:71
+#: assets/admin/app.js:17569
+#: assets/admin/app.js:18870
+msgid "Primary button stroke color:"
+msgstr ""
+
+#: assets/admin/app.js:21102
+#: assets/admin/app.js:23058
+#: src/admin/pages/Settings/ReviewForm/ReviewColorSettings.jsx:89
+#: src/admin/pages/Settings/ReviewForm/ThankYouColorSettings.jsx:77
+#: assets/admin/app.js:17575
+#: assets/admin/app.js:18876
+msgid "Primary button font color:"
+msgstr ""
+
+#: assets/admin/app.js:21288
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreview.jsx:12
+#: assets/admin/app.js:17677
+msgid "Media"
+msgstr ""
+
+#: assets/admin/app.js:21288
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreview.jsx:13
+#: assets/admin/app.js:17678
+msgid "About You"
+msgstr ""
+
+#: assets/admin/app.js:21288
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreview.jsx:15
+#: assets/admin/app.js:17680
+msgid "Thank you"
+msgstr ""
+
+#: assets/admin/app.js:21405
+#: assets/admin/app.js:21624
+#: assets/admin/app.js:21829
+#: assets/admin/app.js:21981
+#: assets/admin/app.js:22189
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewAboutYou.jsx:54
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewMedia.jsx:49
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewRating.jsx:51
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewReview.jsx:57
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewThankYou.jsx:57
+#: assets/admin/app.js:17783
+#: assets/admin/app.js:17914
+#: assets/admin/app.js:18038
+#: assets/admin/app.js:18144
+#: assets/admin/app.js:18262
+msgid "Close preview"
+msgstr ""
+
+#: assets/admin/app.js:21461
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewAboutYou.jsx:89
+#: assets/admin/app.js:17818
+msgid "Your name"
+msgstr ""
+
+#: assets/admin/app.js:21682
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewMedia.jsx:80
+#: assets/admin/app.js:17945
+msgid "Supported files: JPEG, PNG, WebP, GIF, MP4, MKV"
+msgstr ""
+
+#: assets/admin/app.js:21872
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewRating.jsx:76
+#: assets/admin/app.js:18063
+msgid "star"
+msgstr ""
+
+#: assets/admin/app.js:21957
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewReview.jsx:32
+#: assets/admin/app.js:18119
+msgid "Share your product experiences"
+msgstr ""
+
+#: assets/admin/app.js:21963
+#: src/admin/pages/Settings/ReviewForm/ReviewFormPreviewReview.jsx:40
+#: assets/admin/app.js:18127
+msgid "You’re done!"
+msgstr ""
+
+#: assets/admin/app.js:22376
+#: src/admin/pages/Settings/ReviewForm/ReviewFormSettings.jsx:52
+#: assets/admin/app.js:18360
+msgid "Review form customization"
+msgstr ""
+
+#: assets/admin/app.js:22606
+#: src/admin/pages/Settings/ReviewForm/ReviewTextButtonSettings.jsx:51
+#: assets/admin/app.js:18520
+msgid "Show review title"
+msgstr ""
+
+#: assets/admin/app.js:22658
+#: src/admin/pages/Settings/ReviewForm/ReviewTextButtonSettings.jsx:86
+#: assets/admin/app.js:18555
+msgid "Message label"
+msgstr ""
+
+#: assets/admin/app.js:22674
+#: src/admin/pages/Settings/ReviewForm/ReviewTextButtonSettings.jsx:97
+#: assets/admin/app.js:18566
+msgid "Message placeholder"
+msgstr ""
+
+#: assets/admin/app.js:22706
+#: assets/admin/app.js:23308
+#: src/admin/pages/Settings/ReviewForm/ReviewTextButtonSettings.jsx:119
+#: src/admin/pages/Settings/ReviewForm/ThankYouTextButtonSettings.jsx:126
+#: assets/admin/app.js:18588
+#: assets/admin/app.js:19013
+msgid "Primary button text"
+msgstr ""
+
+#: assets/admin/app.js:23031
+#: src/admin/pages/Settings/ReviewForm/ThankYouColorSettings.jsx:59
+#: assets/admin/app.js:18858
+msgid "Subtitle color:"
+msgstr ""
+
+#: assets/admin/app.js:23256
+#: src/admin/pages/Settings/ReviewForm/ThankYouTextButtonSettings.jsx:91
+#: assets/admin/app.js:18978
+msgid "Show subtitle"
+msgstr ""
+
+#: assets/admin/app.js:23262
+#: src/admin/pages/Settings/ReviewForm/ThankYouTextButtonSettings.jsx:95
+#: assets/admin/app.js:18982
+msgid "Subtitle"
+msgstr ""
+
+#: assets/admin/app.js:23278
+#: src/admin/pages/Settings/ReviewForm/ThankYouTextButtonSettings.jsx:106
+#: assets/admin/app.js:18993
+msgid "Subtitle font-size"
+msgstr ""
+
+#: assets/admin/app.js:23293
+#: src/admin/pages/Settings/ReviewForm/ThankYouTextButtonSettings.jsx:116
+#: assets/admin/app.js:19003
+msgid "Subtitle font-weight"
+msgstr ""
+
+#: assets/admin/app.js:23422
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:51
+#: assets/admin/app.js:19079
+msgid "Failed to process migration batch."
+msgstr ""
+
+#: assets/admin/app.js:23461
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:73
+#: assets/admin/app.js:19101
+msgid "Failed to start migration."
+msgstr ""
+
+#: assets/admin/app.js:23499
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:91
+#: assets/admin/app.js:19119
+msgid "Failed to cancel migration."
+msgstr ""
+
+#: assets/admin/app.js:23538
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:110
+#: assets/admin/app.js:19138
+msgid "Failed to retry failed items."
+msgstr ""
+
+#: assets/admin/app.js:23556
+#: assets/admin/app.js:23562
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:119
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:126
+#: assets/admin/app.js:19147
+#: assets/admin/app.js:19154
+msgid "Not Started"
+msgstr ""
+
+#: assets/admin/app.js:23557
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:120
+#: assets/admin/app.js:19148
+msgid "In Progress"
+msgstr ""
+
+#: assets/admin/app.js:23558
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:121
+#: assets/admin/app.js:19149
+msgid "Completed"
+msgstr ""
+
+#: assets/admin/app.js:23559
+#: assets/admin/app.js:23657
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:122
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:212
+#: assets/admin/app.js:19150
+#: assets/admin/app.js:19240
+msgid "Failed"
+msgstr ""
+
+#: assets/admin/app.js:23560
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:123
+#: assets/admin/app.js:19151
+msgid "Cancelled"
+msgstr ""
+
+#: assets/admin/app.js:23567
+#: assets/admin/app.js:26143
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:131
+#: src/admin/pages/Settings/SidebarMenus.js:47
+#: assets/admin/app.js:19159
+#: assets/admin/app.js:20920
+msgid "Review Migration"
+msgstr ""
+
+#: assets/admin/app.js:23570
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:135
+#: assets/admin/app.js:19163
+msgid "Move reviews between WooCommerce and UGC while preserving ratings, authors, and timestamps."
+msgstr ""
+
+#: assets/admin/app.js:23577
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:141
+#: assets/admin/app.js:19169
+msgid "Migration Direction"
+msgstr ""
+
+#: assets/admin/app.js:23584
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:147
+#: assets/admin/app.js:19175
+msgid "WooCommerce ➔ UGC"
+msgstr ""
+
+#: assets/admin/app.js:23587
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:150
+#: assets/admin/app.js:19178
+msgid "Import WooCommerce Reviews"
+msgstr ""
+
+#: assets/admin/app.js:23590
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:153
+#: assets/admin/app.js:19181
+msgid "Pull published product reviews from WooCommerce into UGC review records."
+msgstr ""
+
+#: assets/admin/app.js:23598
+#: assets/admin/app.js:23618
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:161
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:181
+#: assets/admin/app.js:19189
+#: assets/admin/app.js:19209
+msgid "Running..."
+msgstr ""
+
+#: assets/admin/app.js:23598
+#: assets/admin/app.js:23618
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:161
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:181
+#: assets/admin/app.js:19189
+#: assets/admin/app.js:19209
+msgid "Start Migration"
+msgstr ""
+
+#: assets/admin/app.js:23604
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:167
+#: assets/admin/app.js:19195
+msgid "UGC ➔ WooCommerce"
+msgstr ""
+
+#: assets/admin/app.js:23607
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:170
+#: assets/admin/app.js:19198
+msgid "Export UGC Reviews"
+msgstr ""
+
+#: assets/admin/app.js:23610
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:173
+#: assets/admin/app.js:19201
+msgid "Push selected UGC reviews back to WooCommerce for storefront compatibility."
+msgstr ""
+
+#: assets/admin/app.js:23626
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:189
+#: assets/admin/app.js:19217
+msgid "Migration Progress"
+msgstr ""
+
+#: assets/admin/app.js:23643
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:204
+#: assets/admin/app.js:19232
+msgid "Total"
+msgstr ""
+
+#: assets/admin/app.js:23650
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:208
+#: assets/admin/app.js:19236
+msgid "Migrated"
+msgstr ""
+
+#: assets/admin/app.js:23667
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:219
+#: assets/admin/app.js:19247
+msgid "Inserted"
+msgstr ""
+
+#: assets/admin/app.js:23674
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:223
+#: assets/admin/app.js:19251
+msgid "Updated"
+msgstr ""
+
+#: assets/admin/app.js:23681
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:227
+#: assets/admin/app.js:19255
+msgid "Skipped"
+msgstr ""
+
+#: assets/admin/app.js:23692
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:235
+#: assets/admin/app.js:19263
+msgid "Cancel Migration"
+msgstr ""
+
+#: assets/admin/app.js:23700
+#: src/admin/pages/Settings/ReviewMigration/ReviewMigration.jsx:243
+#: assets/admin/app.js:19271
+msgid "Retry Failed"
+msgstr ""
+
+#: assets/admin/app.js:24079
+#: src/admin/pages/Settings/ReviewTemplate/MinimalGrid/Preview.jsx:292
+#: assets/admin/app.js:19581
+msgid "reviews"
+msgstr ""
+
+#: assets/admin/app.js:24179
+#: src/admin/pages/Settings/ReviewTemplate/MinimalGrid/Preview.jsx:335
+#: assets/admin/app.js:19624
+msgid "items"
+msgstr ""
+
+#: assets/admin/app.js:24227
+#: src/admin/pages/Settings/ReviewTemplate/MinimalGrid/Preview.jsx:360
+#: assets/admin/app.js:19649
+msgid "of"
+msgstr ""
+
+#: assets/admin/app.js:24278
+#: assets/admin/app.js:24899
+#: src/admin/pages/Settings/ReviewTemplate/MinimalGrid/Preview.jsx:393
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:91
+#: assets/admin/app.js:19682
+#: assets/admin/app.js:20057
+msgid "Load more"
+msgstr ""
+
+#: assets/admin/app.js:24429
+#: assets/admin/app.js:25922
+#: src/admin/pages/Settings/ReviewTemplate/ReviewTemplate.jsx:80
+#: src/admin/pages/Settings/SidebarMenus.js:7
+#: assets/admin/app.js:19771
+#: assets/admin/app.js:20880
+msgid "Review Templates"
+msgstr ""
+
+#: assets/admin/app.js:24438
+#: src/admin/pages/Settings/ReviewTemplate/ReviewTemplate.jsx:88
+#: assets/admin/app.js:19779
+msgid "Minimal Review Template Preview"
+msgstr ""
+
+#: assets/admin/app.js:24443
+#: src/admin/pages/Settings/ReviewTemplate/ReviewTemplate.jsx:94
+#: assets/admin/app.js:19785
+msgid "Minimal Review Template"
+msgstr ""
+
+#: assets/admin/app.js:24446
+#: assets/admin/app.js:27375
+#: src/admin/pages/Settings/ReviewTemplate/ReviewTemplate.jsx:97
+#: src/admin/pages/SetupWizard/ReviewSetup.jsx:101
+#: assets/admin/app.js:19788
+#: assets/admin/app.js:21667
+msgid "A clean, distraction-free review layout focused on star rating and short text."
+msgstr ""
+
+#: assets/admin/app.js:24454
+#: src/admin/pages/Settings/ReviewTemplate/ReviewTemplate.jsx:106
+#: assets/admin/app.js:19797
+msgid "Enabled"
+msgstr ""
+
+#: assets/admin/app.js:24454
+#: src/admin/pages/Settings/ReviewTemplate/ReviewTemplate.jsx:106
+#: assets/admin/app.js:19797
+msgid "Enable"
+msgstr ""
+
+#: assets/admin/app.js:24461
+#: src/admin/pages/Settings/ReviewTemplate/ReviewTemplate.jsx:113
+#: assets/admin/app.js:19804
+msgid "Customize"
+msgstr ""
+
+#: assets/admin/app.js:24598
+#: src/admin/pages/Settings/ReviewTemplate/ReviewTemplateCustomize.jsx:72
+#: assets/admin/app.js:19886
+msgid "Failed to load template settings."
+msgstr ""
+
+#: assets/admin/app.js:24645
+#: src/admin/pages/Settings/ReviewTemplate/ReviewTemplateCustomize.jsx:105
+#: assets/admin/app.js:19919
+msgid "Settings saved successfully."
+msgstr ""
+
+#: assets/admin/app.js:24660
+#: assets/admin/app.js:27652
+#: src/admin/pages/Settings/ReviewTemplate/ReviewTemplateCustomize.jsx:114
+#: src/admin/pages/SetupWizard/SetupContent.jsx:33
+#: assets/admin/app.js:19928
+#: assets/admin/app.js:21831
+msgid "Failed to save settings."
+msgstr ""
+
+#: assets/admin/app.js:24793
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:36
+#: assets/admin/app.js:20002
+msgid "General"
+msgstr ""
+
+#: assets/admin/app.js:24797
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:37
+#: assets/admin/app.js:20003
+msgid "Header Area"
+msgstr ""
+
+#: assets/admin/app.js:24801
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:38
+#: assets/admin/app.js:20004
+msgid "Colors and Styles"
+msgstr ""
+
+#: assets/admin/app.js:24805
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:39
+#: assets/admin/app.js:20005
+msgid "Review section"
+msgstr ""
+
+#: assets/admin/app.js:24809
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:40
+#: assets/admin/app.js:20006
+msgid "Advanced"
+msgstr ""
+
+#: assets/admin/app.js:24814
+#: assets/admin/app.js:26802
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:44
+#: src/admin/pages/SetupWizard/BrandingSetup.jsx:236
+#: assets/admin/app.js:20010
+#: assets/admin/app.js:21338
+msgid "Grid"
+msgstr ""
+
+#: assets/admin/app.js:24817
+#: assets/admin/app.js:26724
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:45
+#: src/admin/pages/SetupWizard/BrandingSetup.jsx:186
+#: assets/admin/app.js:20011
+#: assets/admin/app.js:21288
+msgid "Masonry"
+msgstr ""
+
+#: assets/admin/app.js:24821
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:49
+#: assets/admin/app.js:20015
+msgid "Normal"
+msgstr ""
+
+#: assets/admin/app.js:24844
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:62
+#: assets/admin/app.js:20028
+msgid "Show full name"
+msgstr ""
+
+#: assets/admin/app.js:24847
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:63
+#: assets/admin/app.js:20029
+msgid "First name + Last initial"
+msgstr ""
+
+#: assets/admin/app.js:24850
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:64
+#: assets/admin/app.js:20030
+msgid "First name only"
+msgstr ""
+
+#: assets/admin/app.js:24853
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:65
+#: assets/admin/app.js:20031
+msgid "Initials only"
+msgstr ""
+
+#: assets/admin/app.js:24857
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:69
+#: assets/admin/app.js:20035
+msgid "12 Dec, 2025"
+msgstr ""
+
+#: assets/admin/app.js:24860
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:70
+#: assets/admin/app.js:20036
+msgid "Dec 12, 2025"
+msgstr ""
+
+#: assets/admin/app.js:24863
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:71
+#: assets/admin/app.js:20037
+msgid "12/12/2025"
+msgstr ""
+
+#: assets/admin/app.js:24866
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:72
+#: assets/admin/app.js:20038
+msgid "2025-12-12"
+msgstr ""
+
+#: assets/admin/app.js:24879
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:79
+#: assets/admin/app.js:20045
+msgid "Full"
+msgstr ""
+
+#: assets/admin/app.js:24883
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:83
+#: assets/admin/app.js:20049
+msgid "1"
+msgstr ""
+
+#: assets/admin/app.js:24886
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:84
+#: assets/admin/app.js:20050
+msgid "2"
+msgstr ""
+
+#: assets/admin/app.js:24889
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:85
+#: assets/admin/app.js:20051
+msgid "3"
+msgstr ""
+
+#: assets/admin/app.js:24892
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:86
+#: assets/admin/app.js:20052
+msgid "4"
+msgstr ""
+
+#: assets/admin/app.js:24896
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:90
+#: assets/admin/app.js:20056
+msgid "Page number"
+msgstr ""
+
+#: assets/admin/app.js:24917
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:111
+#: assets/admin/app.js:20077
+msgid "Go back"
+msgstr ""
+
+#: assets/admin/app.js:24931
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:116
+#: assets/admin/app.js:20082
+msgid "Review Template"
+msgstr ""
+
+#: assets/admin/app.js:24977
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:156
+#: assets/admin/app.js:20122
+msgid "Enable Widget"
+msgstr ""
+
+#: assets/admin/app.js:24983
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:163
+#: assets/admin/app.js:20129
+msgid "Widget type"
+msgstr ""
+
+#: assets/admin/app.js:25005
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:186
+#: assets/admin/app.js:20152
+msgid "Show header title"
+msgstr ""
+
+#: assets/admin/app.js:25025
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:207
+#: assets/admin/app.js:20173
+msgid "Title font weight"
+msgstr ""
+
+#: assets/admin/app.js:25038
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:220
+#: assets/admin/app.js:20186
+msgid "Title font size"
+msgstr ""
+
+#: assets/admin/app.js:25051
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:233
+#: assets/admin/app.js:20199
+msgid "Empty review text"
+msgstr ""
+
+#: assets/admin/app.js:25064
+#: assets/admin/app.js:26513
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:249
+#: src/admin/pages/SetupWizard/BrandingSetup.jsx:54
+#: assets/admin/app.js:20215
+#: assets/admin/app.js:21156
+msgid "Primary color:"
+msgstr ""
+
+#: assets/admin/app.js:25076
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:259
+#: assets/admin/app.js:20225
+msgid "Body font color:"
+msgstr ""
+
+#: assets/admin/app.js:25082
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:264
+#: assets/admin/app.js:20230
+msgid "Card background color:"
+msgstr ""
+
+#: assets/admin/app.js:25088
+#: assets/admin/app.js:26540
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:269
+#: src/admin/pages/SetupWizard/BrandingSetup.jsx:74
+#: assets/admin/app.js:20235
+#: assets/admin/app.js:21176
+msgid "Rating color:"
+msgstr ""
+
+#: assets/admin/app.js:25094
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:275
+#: assets/admin/app.js:20241
+msgid "Button text color:"
+msgstr ""
+
+#: assets/admin/app.js:25100
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:281
+#: assets/admin/app.js:20247
+msgid "Read more color:"
+msgstr ""
+
+#: assets/admin/app.js:25106
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:286
+#: assets/admin/app.js:20252
+msgid "Filter fill color:"
+msgstr ""
+
+#: assets/admin/app.js:25112
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:291
+#: assets/admin/app.js:20257
+msgid "Filter stroke color:"
+msgstr ""
+
+#: assets/admin/app.js:25118
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:296
+#: assets/admin/app.js:20262
+msgid "Filter icon color:"
+msgstr ""
+
+#: assets/admin/app.js:25129
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:308
+#: assets/admin/app.js:20274
+msgid "Reviewer name format"
+msgstr ""
+
+#: assets/admin/app.js:25142
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:321
+#: assets/admin/app.js:20287
+msgid "Reviewer name font size"
+msgstr ""
+
+#: assets/admin/app.js:25153
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:333
+#: assets/admin/app.js:20299
+msgid "Customer avatar"
+msgstr ""
+
+#: assets/admin/app.js:25165
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:345
+#: assets/admin/app.js:20311
+msgid "Verified check"
+msgstr ""
+
+#: assets/admin/app.js:25171
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:352
+#: assets/admin/app.js:20318
+msgid "Review date"
+msgstr ""
+
+#: assets/admin/app.js:25184
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:365
+#: assets/admin/app.js:20331
+msgid "Star Rating size"
+msgstr ""
+
+#: assets/admin/app.js:25197
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:378
+#: assets/admin/app.js:20344
+msgid "Review text size"
+msgstr ""
+
+#: assets/admin/app.js:25210
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:391
+#: assets/admin/app.js:20357
+msgid "Review text length"
+msgstr ""
+
+#: assets/admin/app.js:25223
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:404
+#: assets/admin/app.js:20370
+msgid "Review card border radius"
+msgstr ""
+
+#: assets/admin/app.js:25237
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:418
+#: assets/admin/app.js:20384
+msgid "Review column"
+msgstr ""
+
+#: assets/admin/app.js:25250
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:431
+#: assets/admin/app.js:20397
+msgid "Reviews per page"
+msgstr ""
+
+#: assets/admin/app.js:25269
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:464
+#: assets/admin/app.js:20430
+msgid "Custom CSS"
+msgstr ""
+
+#: assets/admin/app.js:25275
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:472
+#: assets/admin/app.js:20438
+msgid "Learn more"
+msgstr ""
+
+#: assets/admin/app.js:25284
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:480
+#: assets/admin/app.js:20446
+msgid "Enter your custom CSS here..."
+msgstr ""
+
+#: assets/admin/app.js:25290
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:487
+#: assets/admin/app.js:20453
+msgid "Shortcode"
+msgstr ""
+
+#: assets/admin/app.js:25301
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:498
+#: assets/admin/app.js:20464
+msgid "Shortcode copied!"
+msgstr ""
+
+#: assets/admin/app.js:25306
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:503
+#: assets/admin/app.js:20469
+msgid "Copy shortcode"
+msgstr ""
+
+#: assets/admin/app.js:25332
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:525
+#: assets/admin/app.js:20491
+msgid "Undo last change"
+msgstr ""
+
+#: assets/admin/app.js:25333
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:527
+#: assets/admin/app.js:20493
+msgid "Undo"
+msgstr ""
+
+#: assets/admin/app.js:25339
+#: src/admin/pages/Settings/ReviewTemplate/TemplateCustomizeSidebar.jsx:534
+#: assets/admin/app.js:20500
+msgid "Save changes"
+msgstr ""
+
+#: assets/admin/app.js:25515
+#: src/admin/pages/Settings/Rewards/Rewards.jsx:41
+#: assets/admin/app.js:20579
+msgid "Failed to load reward settings."
+msgstr ""
+
+#: assets/admin/app.js:25549
+#: src/admin/pages/Settings/Rewards/Rewards.jsx:61
+#: assets/admin/app.js:20599
+msgid "Please enter a valid discount value greater than 0."
+msgstr ""
+
+#: assets/admin/app.js:25559
+#: src/admin/pages/Settings/Rewards/Rewards.jsx:69
+#: assets/admin/app.js:20607
+msgid "Percentage discount cannot exceed 100%."
+msgstr ""
+
+#: assets/admin/app.js:25591
+#: src/admin/pages/Settings/Rewards/Rewards.jsx:100
+#: assets/admin/app.js:20638
+msgid "Reward settings saved successfully."
+msgstr ""
+
+#: assets/admin/app.js:25605
+#: src/admin/pages/Settings/Rewards/Rewards.jsx:108
+#: assets/admin/app.js:20646
+msgid "Failed to save reward settings."
+msgstr ""
+
+#: assets/admin/app.js:25643
+#: assets/admin/app.js:26093
+#: src/admin/pages/Settings/Rewards/Rewards.jsx:133
+#: src/admin/pages/Settings/SidebarMenus.js:41
+#: assets/admin/app.js:20671
+#: assets/admin/app.js:20914
+msgid "Rewards"
+msgstr ""
+
+#: assets/admin/app.js:25646
+#: src/admin/pages/Settings/Rewards/Rewards.jsx:136
+#: assets/admin/app.js:20674
+msgid "Reward customers with discount coupons when their reviews are approved."
+msgstr ""
+
+#: assets/admin/app.js:25661
+#: src/admin/pages/Settings/Rewards/Rewards.jsx:147
+#: assets/admin/app.js:20685
+msgid "Enable Rewards"
+msgstr ""
+
+#: assets/admin/app.js:25678
+#: src/admin/pages/Settings/Rewards/Rewards.jsx:161
+#: assets/admin/app.js:20699
+msgid "When enabled, customers will receive a discount coupon after their review is approved."
+msgstr ""
+
+#: assets/admin/app.js:25685
+#: src/admin/pages/Settings/Rewards/Rewards.jsx:170
+#: assets/admin/app.js:20708
+msgid "Reward Type"
+msgstr ""
+
+#: assets/admin/app.js:25702
+#: src/admin/pages/Settings/Rewards/Rewards.jsx:183
+#: assets/admin/app.js:20721
+msgid "Coupon Based"
+msgstr ""
+
+#: assets/admin/app.js:25705
+#: src/admin/pages/Settings/Rewards/Rewards.jsx:186
+#: assets/admin/app.js:20724
+msgid "Generate a unique discount coupon for each approved review."
+msgstr ""
+
+#: assets/admin/app.js:25719
+#: src/admin/pages/Settings/Rewards/Rewards.jsx:199
+#: assets/admin/app.js:20737
+msgid "Point Based"
+msgstr ""
+
+#: assets/admin/app.js:25721
+#: src/admin/pages/Settings/Rewards/Rewards.jsx:201
+#: assets/admin/app.js:20739
+msgid "Coming Soon"
+msgstr ""
+
+#: assets/admin/app.js:25725
+#: src/admin/pages/Settings/Rewards/Rewards.jsx:205
+#: assets/admin/app.js:20743
+msgid "Award points to customers that can be redeemed for discounts."
+msgstr ""
+
+#: assets/admin/app.js:25737
+#: src/admin/pages/Settings/Rewards/Rewards.jsx:219
+#: assets/admin/app.js:20757
+msgid "Discount Type"
+msgstr ""
+
+#: assets/admin/app.js:25748
+#: src/admin/pages/Settings/Rewards/Rewards.jsx:228
+#: assets/admin/app.js:20766
+msgid "Fixed Discount"
+msgstr ""
+
+#: assets/admin/app.js:25751
+#: src/admin/pages/Settings/Rewards/Rewards.jsx:231
+#: assets/admin/app.js:20769
+msgid "Percentage Discount"
+msgstr ""
+
+#: assets/admin/app.js:25760
+#: src/admin/pages/Settings/Rewards/Rewards.jsx:241
+#: assets/admin/app.js:20779
+msgid "Discount Percentage (%)"
+msgstr ""
+
+#: assets/admin/app.js:25760
+#: src/admin/pages/Settings/Rewards/Rewards.jsx:242
+#: assets/admin/app.js:20780
+msgid "Discount Amount"
+msgstr ""
+
+#: assets/admin/app.js:25957
+#: src/admin/pages/Settings/SidebarMenus.js:13
+#: assets/admin/app.js:20886
+msgid "Review Form"
+msgstr ""
+
+#: assets/admin/app.js:26026
+#: assets/admin/app.js:26333
+#: src/admin/pages/Settings/SidebarMenus.js:25
+#: src/admin/pages/Settings/SpamManagement/SpamManagement.jsx:106
+#: assets/admin/app.js:20898
+#: assets/admin/app.js:21030
+msgid "Spam Management"
+msgstr ""
+
+#: assets/admin/app.js:26234
+#: src/admin/pages/Settings/SpamManagement/SpamManagement.jsx:36
+#: assets/admin/app.js:20960
+msgid "Failed to load spam settings."
+msgstr ""
+
+#: assets/admin/app.js:26283
+#: src/admin/pages/Settings/SpamManagement/SpamManagement.jsx:74
+#: assets/admin/app.js:20998
+msgid "Spam settings saved successfully."
+msgstr ""
+
+#: assets/admin/app.js:26297
+#: src/admin/pages/Settings/SpamManagement/SpamManagement.jsx:82
+#: assets/admin/app.js:21006
+msgid "Failed to save spam settings."
+msgstr ""
+
+#: assets/admin/app.js:26336
+#: src/admin/pages/Settings/SpamManagement/SpamManagement.jsx:109
+#: assets/admin/app.js:21033
+msgid "Automatically detect and filter spam reviews based on keywords."
+msgstr ""
+
+#: assets/admin/app.js:26351
+#: src/admin/pages/Settings/SpamManagement/SpamManagement.jsx:120
+#: assets/admin/app.js:21044
+msgid "Enable Spam Detection"
+msgstr ""
+
+#: assets/admin/app.js:26368
+#: src/admin/pages/Settings/SpamManagement/SpamManagement.jsx:134
+#: assets/admin/app.js:21058
+msgid "When enabled, reviews containing spam keywords will be automatically marked as spam."
+msgstr ""
+
+#: assets/admin/app.js:26375
+#: src/admin/pages/Settings/SpamManagement/SpamManagement.jsx:142
+#: assets/admin/app.js:21066
+msgid "Spam Keywords"
+msgstr ""
+
+#: assets/admin/app.js:26378
+#: src/admin/pages/Settings/SpamManagement/SpamManagement.jsx:145
+#: assets/admin/app.js:21069
+msgid "Enter spam keywords separated by commas. Reviews containing these words will be marked as spam."
+msgstr ""
+
+#: assets/admin/app.js:26383
+#: src/admin/pages/Settings/SpamManagement/SpamManagement.jsx:151
+#: assets/admin/app.js:21075
+msgid "e.g., viagra, casino, lottery, click here, buy now"
+msgstr ""
+
+#: assets/admin/app.js:26390
+#: src/admin/pages/Settings/SpamManagement/SpamManagement.jsx:156
+#: assets/admin/app.js:21080
+msgid "Example: spam, scam, fake, fraud, malicious"
+msgstr ""
+
+#: assets/admin/app.js:26472
+#: src/admin/pages/SetupWizard/BrandingSetup.jsx:20
+#: assets/admin/app.js:21122
+msgid "Select Logo"
+msgstr ""
+
+#: assets/admin/app.js:26474
+#: src/admin/pages/SetupWizard/BrandingSetup.jsx:21
+#: assets/admin/app.js:21123
+msgid "Use as Logo"
+msgstr ""
+
+#: assets/admin/app.js:26500
+#: src/admin/pages/SetupWizard/BrandingSetup.jsx:42
+#: assets/admin/app.js:21144
+msgid "Let's customize branding"
+msgstr ""
+
+#: assets/admin/app.js:26503
+#: src/admin/pages/SetupWizard/BrandingSetup.jsx:45
+#: assets/admin/app.js:21147
+msgid "Set your colors, star rating icon, and pick a layout for displaying reviews."
+msgstr ""
+
+#: assets/admin/app.js:26595
+#: src/admin/pages/SetupWizard/BrandingSetup.jsx:116
+#: assets/admin/app.js:21218
+msgid "Upload your logo"
+msgstr ""
+
+#: assets/admin/app.js:26600
+#: src/admin/pages/SetupWizard/BrandingSetup.jsx:122
+#: assets/admin/app.js:21224
+msgid "Logo"
+msgstr ""
+
+#: assets/admin/app.js:26608
+#: src/admin/pages/SetupWizard/BrandingSetup.jsx:131
+#: assets/admin/app.js:21233
+msgid "Replace"
+msgstr ""
+
+#: assets/admin/app.js:26613
+#: src/admin/pages/SetupWizard/BrandingSetup.jsx:137
+#: assets/admin/app.js:21239
+msgid "Remove logo"
+msgstr ""
+
+#: assets/admin/app.js:26627
+#: src/admin/pages/SetupWizard/BrandingSetup.jsx:157
+#: assets/admin/app.js:21259
+msgid "How would you like to display review?"
+msgstr ""
+
+#: assets/admin/app.js:26757
+#: src/admin/pages/SetupWizard/BrandingSetup.jsx:208
+#: assets/admin/app.js:21310
+msgid "List"
+msgstr ""
+
+#: assets/admin/app.js:26931
+#: src/admin/pages/SetupWizard/CompleteSetup.jsx:70
+#: assets/admin/app.js:21419
+msgid "Setting things up..."
+msgstr ""
+
+#: assets/admin/app.js:26934
+#: src/admin/pages/SetupWizard/CompleteSetup.jsx:73
+#: assets/admin/app.js:21422
+msgid "Please wait while we save your settings and configure everything."
+msgstr ""
+
+#: assets/admin/app.js:26964
+#: src/admin/pages/SetupWizard/CompleteSetup.jsx:89
+#: assets/admin/app.js:21438
+msgid "Something went wrong"
+msgstr ""
+
+#: assets/admin/app.js:26972
+#: assets/admin/app.js:26991
+#: src/admin/pages/SetupWizard/CompleteSetup.jsx:99
+#: src/admin/pages/SetupWizard/CompleteSetup.jsx:122
+#: assets/admin/app.js:21448
+#: assets/admin/app.js:21471
+msgid "Go to dashboard"
+msgstr ""
+
+#: assets/admin/app.js:26983
+#: src/admin/pages/SetupWizard/CompleteSetup.jsx:112
+#: assets/admin/app.js:21461
+msgid "Congratulations! you are done"
+msgstr ""
+
+#: assets/admin/app.js:26986
+#: src/admin/pages/SetupWizard/CompleteSetup.jsx:115
+#: assets/admin/app.js:21464
+msgid "Your setup is complete. You can now start collecting and managing customer reviews."
+msgstr ""
+
+#: assets/admin/app.js:27108
+#: src/admin/pages/SetupWizard/MigrationSetup.jsx:36
+#: assets/admin/app.js:21514
+msgid "Do you want to migrate existing reviews?"
+msgstr ""
+
+#: assets/admin/app.js:27111
+#: src/admin/pages/SetupWizard/MigrationSetup.jsx:39
+#: assets/admin/app.js:21517
+msgid "You can migrate your WooCommerce store's existing reviews to UGC Commerce."
+msgstr ""
+
+#: assets/admin/app.js:27147
+#: src/admin/pages/SetupWizard/MigrationSetup.jsx:67
+#: assets/admin/app.js:21545
+msgid "I want to migrate reviews"
+msgstr ""
+
+#: assets/admin/app.js:27165
+#: src/admin/pages/SetupWizard/MigrationSetup.jsx:79
+#: assets/admin/app.js:21557
+msgid "I don't want to migrate reviews"
+msgstr ""
+
+#: assets/admin/app.js:27211
+#: src/admin/pages/SetupWizard/ReviewSetup.jsx:16
+#: assets/admin/app.js:21582
+msgid "Let's choose review Widget Template"
+msgstr ""
+
+#: assets/admin/app.js:27214
+#: src/admin/pages/SetupWizard/ReviewSetup.jsx:19
+#: assets/admin/app.js:21585
+msgid "Lets setup the important things first. We promise it will be short and intersting."
+msgstr ""
+
+#: assets/admin/app.js:27372
+#: src/admin/pages/SetupWizard/ReviewSetup.jsx:98
+#: assets/admin/app.js:21664
+msgid "Minimal Review Widget"
+msgstr ""
+
+#: assets/admin/app.js:27382
+#: src/admin/pages/SetupWizard/ReviewSetup.jsx:107
+#: assets/admin/app.js:21673
+msgid "Enable this template"
+msgstr ""
+
+#: assets/admin/app.js:27447
+#: src/admin/pages/SetupWizard/RewardSetup.jsx:17
+#: assets/admin/app.js:21708
+msgid "Offer a discount for submitting reviews"
+msgstr ""
+
+#: assets/admin/app.js:27450
+#: src/admin/pages/SetupWizard/RewardSetup.jsx:20
+#: assets/admin/app.js:21711
+msgid "Encourage customers to submit reviews by offering a discount coupon"
+msgstr ""
+
+#: assets/admin/app.js:27458
+#: src/admin/pages/SetupWizard/RewardSetup.jsx:27
+#: assets/admin/app.js:21718
+msgid "Enable Discount Coupon"
+msgstr ""
+
+#: assets/admin/app.js:27493
+#: src/admin/pages/SetupWizard/RewardSetup.jsx:53
+#: assets/admin/app.js:21744
+msgid "Fixed Amount"
+msgstr ""
+
+#: assets/admin/app.js:27511
+#: src/admin/pages/SetupWizard/RewardSetup.jsx:65
+#: assets/admin/app.js:21756
+msgid "Percentage"
+msgstr ""
+
+#: assets/admin/app.js:27734
+#: src/admin/pages/SetupWizard/SetupSidebar.jsx:6
+#: assets/admin/app.js:21899
+msgid "Welcome"
+msgstr ""
+
+#: assets/admin/app.js:27738
+#: src/admin/pages/SetupWizard/SetupSidebar.jsx:7
+#: assets/admin/app.js:21900
+msgid "Review Widget"
+msgstr ""
+
+#: assets/admin/app.js:27742
+#: src/admin/pages/SetupWizard/SetupSidebar.jsx:8
+#: assets/admin/app.js:21901
+msgid "Branding"
+msgstr ""
+
+#: assets/admin/app.js:27746
+#: src/admin/pages/SetupWizard/SetupSidebar.jsx:9
+#: assets/admin/app.js:21902
+msgid "Migration"
+msgstr ""
+
+#: assets/admin/app.js:27750
+#: src/admin/pages/SetupWizard/SetupSidebar.jsx:10
+#: assets/admin/app.js:21903
+msgid "Discount & Coupon"
+msgstr ""
+
+#: assets/admin/app.js:27754
+#: src/admin/pages/SetupWizard/SetupSidebar.jsx:11
+#: assets/admin/app.js:21904
+msgid "Complete"
+msgstr ""
+
+#: assets/admin/app.js:27835
+#: src/admin/pages/SetupWizard/SetupSidebar.jsx:77
+#: assets/admin/app.js:21970
+msgid "Exit Setup Wizard"
+msgstr ""
+
+#: assets/admin/app.js:27916
+#: src/admin/pages/SetupWizard/SetupWizard.jsx:35
+#: assets/admin/app.js:22013
+msgid "Setup Wizard - UGC Commerce"
+msgstr ""
+
+#: assets/admin/app.js:28024
+#: src/admin/pages/SetupWizard/Welcome.jsx:30
+#: assets/admin/app.js:22076
+msgid "Lets setup the important things first. We promise it will be short and interesting."
+msgstr ""
+
+#: assets/admin/app.js:28031
+#: src/admin/pages/SetupWizard/Welcome.jsx:36
+#: assets/admin/app.js:22082
+msgid "Your Name"
+msgstr ""
+
+#: assets/admin/app.js:28041
+#: src/admin/pages/SetupWizard/Welcome.jsx:43
+#: assets/admin/app.js:22089
+msgid "Enter your name"
+msgstr ""
+
+#: assets/admin/app.js:28047
+#: src/admin/pages/SetupWizard/Welcome.jsx:48
+#: assets/admin/app.js:22094
+msgid "Email Address"
+msgstr ""
+
+#: assets/admin/app.js:28057
+#: src/admin/pages/SetupWizard/Welcome.jsx:55
+#: assets/admin/app.js:22101
+msgid "Enter your email"
+msgstr ""
+
+#: assets/admin/app.js:28063
+#: src/admin/pages/SetupWizard/Welcome.jsx:60
+#: assets/admin/app.js:22106
+msgid "Site URL"
+msgstr ""
+
+#: assets/admin/app.js:28073
+#: src/admin/pages/SetupWizard/Welcome.jsx:67
+#: assets/admin/app.js:22113
+msgid "https://yoursite.com"
+msgstr ""
+
+#: assets/admin/app.js:28099
+#: src/admin/pages/SetupWizard/Welcome.jsx:91
+#: assets/admin/app.js:22137
+msgid "I agree to receive product updates and marketing communications from UGC Commerce."
+msgstr ""
+
+#: src/admin/pages/Settings/ReviewForm/FromLayout.jsx:17
+msgid "Single Page"
+msgstr ""
+
+#: src/admin/pages/Settings/ReviewForm/FromLayout.jsx:21
+msgid "Step by Step"
+msgstr ""
+
+#: src/admin/pages/Settings/ReviewForm/FromLayout.jsx:30
+msgid "Popup Layout"
+msgstr ""
