@@ -277,26 +277,12 @@ class PluginsAPI extends WP_REST_Controller {
 			);
 		}
 
-		$this->suppress_plugin_activation_redirects( $plugin_file );
-
 		return rest_ensure_response(
 			array(
 				'success' => true,
 				'data'    => array( 'status' => 'active' ),
 			)
 		);
-	}
-
-	/**
-	 * Suppress third-party onboarding redirects after activation from UGCify setup.
-	 *
-	 * @param string $plugin_file Relative plugin file path.
-	 * @return void
-	 */
-	private function suppress_plugin_activation_redirects( $plugin_file ) {
-		if ( 'mail-mint/mail-mint.php' === $plugin_file ) {
-			delete_transient( 'mailmint_show_setup_wizard' );
-		}
 	}
 
 	/**

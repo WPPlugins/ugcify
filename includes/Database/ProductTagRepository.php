@@ -96,12 +96,9 @@ class ProductTagRepository {
 	 * @param float       $x_coordinate X coordinate in percentage.
 	 * @param float       $y_coordinate Y coordinate in percentage.
 	 * @param string|null $custom_label Optional custom label.
-	 * @param string      $source Source.
-	 * @param int|null    $ai_job_id AI job ID.
-	 * @param float|null  $confidence AI confidence.
 	 * @return array<string, mixed>|WP_Error
 	 */
-	public function create( int $media_id, int $product_id, float $x_coordinate, float $y_coordinate, ?string $custom_label = '', string $source = 'manual', ?int $ai_job_id = null, ?float $confidence = null ) {
+	public function create( int $media_id, int $product_id, float $x_coordinate, float $y_coordinate, ?string $custom_label = '' ) {
 		global $wpdb;
 
 		$result = $wpdb->insert(
@@ -112,13 +109,10 @@ class ProductTagRepository {
 				'x_coordinate'  => $x_coordinate,
 				'y_coordinate'  => $y_coordinate,
 				'custom_label'  => (string) $custom_label,
-				'source'        => sanitize_key( $source ) ?: 'manual',
-				'ai_job_id'     => $ai_job_id,
-				'confidence'    => $confidence,
 				'created_at'    => current_time( 'mysql' ),
 				'updated_at'    => current_time( 'mysql' ),
 			),
-			array( '%d', '%d', '%f', '%f', '%s', '%s', '%d', '%f', '%s', '%s' )
+			array( '%d', '%d', '%f', '%f', '%s', '%s', '%s' )
 		);
 
 		if ( false === $result ) {
@@ -203,9 +197,6 @@ class ProductTagRepository {
 			'x_coordinate' => isset( $row['x_coordinate'] ) ? (float) $row['x_coordinate'] : 0.0,
 			'y_coordinate' => isset( $row['y_coordinate'] ) ? (float) $row['y_coordinate'] : 0.0,
 			'custom_label' => isset( $row['custom_label'] ) ? (string) $row['custom_label'] : '',
-			'source'       => isset( $row['source'] ) ? (string) $row['source'] : 'manual',
-			'ai_job_id'    => isset( $row['ai_job_id'] ) ? (int) $row['ai_job_id'] : 0,
-			'confidence'   => isset( $row['confidence'] ) ? (float) $row['confidence'] : null,
 			'created_at'   => isset( $row['created_at'] ) ? (string) $row['created_at'] : '',
 			'updated_at'   => isset( $row['updated_at'] ) ? (string) $row['updated_at'] : '',
 		);

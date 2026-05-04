@@ -210,8 +210,6 @@ class Hooks {
 		add_action( 'woocommerce_order_status_changed', array( $this, 'refresh_tracking_on_order_status_change' ), 10, 4 );
 
 		// Track AB test conversions when order completes.
-		add_action( 'woocommerce_payment_complete', array( $this, 'track_ab_test_conversion_from_order' ), 10, 1 );
-		add_action( 'woocommerce_order_status_processing', array( $this, 'track_ab_test_conversion_from_order' ), 10, 2 );
 		add_action( 'woocommerce_order_status_completed', array( $this, 'track_ab_test_conversion_from_order' ), 10, 2 );
 		add_action( 'woocommerce_order_status_completed', array( $this, 'award_lightbox_purchase_points_from_order' ), 20, 2 );
 
@@ -220,14 +218,11 @@ class Hooks {
 		add_filter( 'woocommerce_product_get_image_id', array( $this, 'filter_product_image_id_for_ab_variant' ), 10, 2 );
 		add_filter( 'woocommerce_product_variation_get_image_id', array( $this, 'filter_variation_image_id_for_ab_variant' ), 10, 2 );
 		add_filter( 'woocommerce_product_get_gallery_image_ids', array( $this, 'filter_product_gallery_ids_for_ab_variant' ), 10, 2 );
-		add_filter( 'woocommerce_product_get_image', array( $this, 'filter_product_image_html_for_ab_variant' ), 10, 6 );
-		add_filter( 'woocommerce_single_product_image_thumbnail_html', array( $this, 'filter_single_product_thumbnail_html_for_ab_variant' ), 10, 2 );
 		add_filter( 'woocommerce_available_variation', array( $this, 'filter_available_variation_for_ab_variant' ), 10, 3 );
 		add_filter( 'woocommerce_cart_item_product', array( $this, 'filter_cart_item_product_for_ab_variant' ), 10, 3 );
 		add_filter( 'woocommerce_cart_item_thumbnail', array( $this, 'filter_cart_item_thumbnail_for_ab_variant' ), 10, 3 );
 		add_filter( 'woocommerce_store_api_cart_item_images', array( $this, 'filter_store_api_cart_item_images_for_ab_variant' ), 10, 3 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_single_product_ab_variation_script' ), 30 );
-		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_ab_cart_image_sync_script' ), 40 );
 	}
 
 	/**
@@ -387,85 +382,6 @@ class Hooks {
 	}
 
 	/**
-	 * Override product image markup when assigned A/B image is a remote UGC URL.
-	 *
-	 * @param string      $image Product image HTML.
-	 * @param \WC_Product $product Product object.
-	 * @param string|array $size Image size.
-	 * @param array       $attr Image attributes.
-	 * @param bool        $placeholder Whether placeholder is used.
-	 * @param string      $image_html Original image HTML.
-	 * @return string
-	 */
-	public function filter_product_image_html_for_ab_variant( $image, $product, $size = 'woocommerce_thumbnail', $attr = array(), $placeholder = false, $image_html = '' ) {
-		unset( $placeholder, $image_html );
-
-		if ( ! $product instanceof \WC_Product ) {
-			return $image;
-		}
-
-		$cart_image_url = method_exists( $product, 'get_meta' )
-			? esc_url_raw( (string) $product->get_meta( '_ugcify_ab_image_url', true ) )
-			: '';
-		if ( '' !== $cart_image_url ) {
-			return $this->build_remote_ab_image_html( $cart_image_url, $product, $size, $attr );
-		}
-
-		$is_supported_context = ( function_exists( 'is_product' ) && is_product() )
-			|| ( function_exists( 'is_shop' ) && is_shop() )
-			|| ( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() );
-		if ( ! $is_supported_context ) {
-			return $image;
-		}
-
-		$context = $this->ab_variant_runtime->get_variant_image_context( $product->get_id() );
-		if ( empty( $context['can_override_images'] ) || empty( $context['featured_image_url'] ) || ! empty( $context['featured_attachment_id'] ) ) {
-			return $image;
-		}
-
-		return $this->build_remote_ab_image_html( $context['featured_image_url'], $product, $size, $attr );
-	}
-
-	/**
-	 * Override single product main image thumbnail when assigned A/B image is remote.
-	 *
-	 * @param string $html Thumbnail HTML.
-	 * @param int    $post_thumbnail_id Thumbnail attachment ID.
-	 * @return string
-	 */
-	public function filter_single_product_thumbnail_html_for_ab_variant( $html, $post_thumbnail_id ) {
-		if ( ! function_exists( 'is_product' ) || ! is_product() ) {
-			return $html;
-		}
-
-		global $product;
-		if ( ! $product instanceof \WC_Product ) {
-			return $html;
-		}
-
-		$product_image_id = absint( $product->get_image_id() );
-		if ( $product_image_id > 0 && absint( $post_thumbnail_id ) !== $product_image_id ) {
-			return $html;
-		}
-
-		$context = $this->ab_variant_runtime->get_variant_image_context( $product->get_id() );
-		if ( empty( $context['can_override_images'] ) || empty( $context['featured_image_url'] ) || ! empty( $context['featured_attachment_id'] ) ) {
-			return $html;
-		}
-
-		$image_html = $this->build_remote_ab_image_html(
-			$context['featured_image_url'],
-			$product,
-			'woocommerce_single',
-			array(
-				'class' => 'wp-post-image',
-			)
-		);
-
-		return '<div data-thumb="' . esc_url( $context['featured_image_url'] ) . '" data-thumb-alt="' . esc_attr( $product->get_name() ) . '" class="woocommerce-product-gallery__image"><a href="' . esc_url( $context['featured_image_url'] ) . '">' . $image_html . '</a></div>';
-	}
-
-	/**
 	 * Override variation image ID so variable product image swaps keep AB variant image.
 	 *
 	 * @param int                   $image_id Variation image ID.
@@ -514,21 +430,16 @@ class Hooks {
 		$fallback_id = absint( $product->get_image_id() );
 		$resolved_id = $this->ab_variant_runtime->resolve_featured_image_id( $parent_id, $fallback_id );
 
-		$image_data = array();
-		if ( $resolved_id > 0 ) {
-			$image_data = $this->build_wc_variation_image_payload( $resolved_id, $product );
-		} else {
-			$image_context = $this->ab_variant_runtime->get_variant_image_context( $parent_id );
-			if ( ! empty( $image_context['can_override_images'] ) && ! empty( $image_context['featured_image_url'] ) ) {
-				$image_data = $this->build_remote_wc_variation_image_payload( $image_context['featured_image_url'], $product );
-			}
+		if ( $resolved_id < 1 ) {
+			return $variation_data;
 		}
 
+		$image_data = $this->build_wc_variation_image_payload( $resolved_id, $product );
 		if ( empty( $image_data ) ) {
 			return $variation_data;
 		}
 
-		$variation_data['image_id'] = isset( $image_data['id'] ) ? absint( $image_data['id'] ) : $resolved_id;
+		$variation_data['image_id'] = $resolved_id;
 		$variation_data['image']    = $image_data;
 
 		return $variation_data;
@@ -545,24 +456,19 @@ class Hooks {
 	public function filter_cart_item_thumbnail_for_ab_variant( $thumbnail, $cart_item, $cart_item_key ) {
 		unset( $cart_item_key );
 
-		if ( ! is_array( $cart_item ) || ! $this->get_cart_item_parent_product_id( $cart_item ) ) {
+		if ( ! is_array( $cart_item ) || empty( $cart_item['product_id'] ) ) {
 			return $thumbnail;
 		}
 
 		$product = isset( $cart_item['data'] ) && $cart_item['data'] instanceof \WC_Product
 			? $cart_item['data']
-			: wc_get_product( $this->get_cart_item_parent_product_id( $cart_item ) );
+			: wc_get_product( absint( $cart_item['product_id'] ) );
 		if ( ! $product instanceof \WC_Product ) {
 			return $thumbnail;
 		}
 
 		$ab_image_id = $this->resolve_cart_item_ab_image_id( $cart_item, $product );
 		if ( $ab_image_id < 1 ) {
-			$ab_image_url = $this->resolve_cart_item_ab_image_url( $cart_item, $product );
-			if ( '' !== $ab_image_url ) {
-				return $this->build_remote_ab_image_html( $ab_image_url, $product, 'woocommerce_thumbnail' );
-			}
-
 			return $thumbnail;
 		}
 
@@ -586,19 +492,12 @@ class Hooks {
 		}
 
 		$ab_image_id = $this->resolve_cart_item_ab_image_id( $cart_item, $product );
-		$ab_image_url = $this->resolve_cart_item_ab_image_url( $cart_item, $product );
-
-		if ( $ab_image_id < 1 && '' === $ab_image_url ) {
+		if ( $ab_image_id < 1 || ! method_exists( $product, 'set_image_id' ) ) {
 			return $product;
 		}
 
 		$product = clone $product;
-		if ( $ab_image_id > 0 && method_exists( $product, 'set_image_id' ) ) {
-			$product->set_image_id( $ab_image_id );
-		}
-		if ( $ab_image_id < 1 && '' !== $ab_image_url && method_exists( $product, 'update_meta_data' ) ) {
-			$product->update_meta_data( '_ugcify_ab_image_url', $ab_image_url );
-		}
+		$product->set_image_id( $ab_image_id );
 
 		return $product;
 	}
@@ -614,13 +513,13 @@ class Hooks {
 	public function filter_store_api_cart_item_images_for_ab_variant( $product_images, $cart_item, $cart_item_key ) {
 		unset( $cart_item_key );
 
-		if ( ! is_array( $cart_item ) || ! $this->get_cart_item_parent_product_id( $cart_item ) ) {
+		if ( ! is_array( $cart_item ) || empty( $cart_item['product_id'] ) ) {
 			return $product_images;
 		}
 
 		$product = isset( $cart_item['data'] ) && $cart_item['data'] instanceof \WC_Product
 			? $cart_item['data']
-			: wc_get_product( $this->get_cart_item_parent_product_id( $cart_item ) );
+			: wc_get_product( absint( $cart_item['product_id'] ) );
 
 		if ( ! $product instanceof \WC_Product ) {
 			return $product_images;
@@ -628,21 +527,6 @@ class Hooks {
 
 		$ab_image_id = $this->resolve_cart_item_ab_image_id( $cart_item, $product );
 		if ( $ab_image_id < 1 ) {
-			$ab_image_url = $this->resolve_cart_item_ab_image_url( $cart_item, $product );
-			if ( '' !== $ab_image_url ) {
-				return array(
-					(object) array(
-						'id'        => 0,
-						'src'       => $ab_image_url,
-						'thumbnail' => $ab_image_url,
-						'srcset'    => '',
-						'sizes'     => '',
-						'name'      => $product->get_name(),
-						'alt'       => $product->get_name(),
-					),
-				);
-			}
-
 			return $product_images;
 		}
 
@@ -676,12 +560,6 @@ class Hooks {
 		$ab_tracking = isset( $cart_item[ self::CART_AB_TRACKING_KEY ] ) && is_array( $cart_item[ self::CART_AB_TRACKING_KEY ] )
 			? $this->sanitize_ab_tracking( $cart_item[ self::CART_AB_TRACKING_KEY ] )
 			: array();
-		$product_id  = ! empty( $ab_tracking['product_id'] ) ? absint( $ab_tracking['product_id'] ) : $this->get_cart_item_parent_product_id( $cart_item );
-		$context     = $this->ab_variant_runtime->get_variant_image_context( $product_id );
-
-		if ( ! empty( $context['can_override_images'] ) && ! empty( $context['featured_attachment_id'] ) ) {
-			return absint( $context['featured_attachment_id'] );
-		}
 
 		if ( empty( $ab_tracking ) ) {
 			return 0;
@@ -697,6 +575,7 @@ class Hooks {
 			return absint( $product->get_image_id() );
 		}
 
+		$product_id = ! empty( $ab_tracking['product_id'] ) ? absint( $ab_tracking['product_id'] ) : 0;
 		$test_id    = ! empty( $ab_tracking['test_id'] ) ? sanitize_key( (string) $ab_tracking['test_id'] ) : '';
 
 		if ( $product_id < 1 && ! empty( $cart_item['product_id'] ) ) {
@@ -704,112 +583,6 @@ class Hooks {
 		}
 
 		return $this->get_ab_variant_featured_image_id_for_cart( $product_id, $test_id );
-	}
-
-	/**
-	 * Resolve image URL for the exact AB variant stored on cart item payload.
-	 *
-	 * @param array       $cart_item Cart item payload.
-	 * @param \WC_Product $product Product object.
-	 * @return string
-	 */
-	private function resolve_cart_item_ab_image_url( $cart_item, $product ) {
-		$ab_tracking = isset( $cart_item[ self::CART_AB_TRACKING_KEY ] ) && is_array( $cart_item[ self::CART_AB_TRACKING_KEY ] )
-			? $this->sanitize_ab_tracking( $cart_item[ self::CART_AB_TRACKING_KEY ] )
-			: array();
-		$product_id  = ! empty( $ab_tracking['product_id'] ) ? absint( $ab_tracking['product_id'] ) : $this->get_cart_item_parent_product_id( $cart_item );
-		$context     = $this->ab_variant_runtime->get_variant_image_context( $product_id );
-
-		if ( ! empty( $context['can_override_images'] ) && ! empty( $context['featured_image_url'] ) ) {
-			return esc_url_raw( (string) $context['featured_image_url'] );
-		}
-
-		if ( empty( $ab_tracking ) ) {
-			return '';
-		}
-
-		if ( ! empty( $ab_tracking['image_url'] ) ) {
-			return esc_url_raw( (string) $ab_tracking['image_url'] );
-		}
-
-		$variant = ! empty( $ab_tracking['variant'] ) ? sanitize_key( (string) $ab_tracking['variant'] ) : 'original';
-		if ( 'ugcify' !== $variant ) {
-			$image_id = absint( $product->get_image_id() );
-			$image_url = $image_id > 0 ? wp_get_attachment_image_url( $image_id, 'full' ) : '';
-			return $image_url ? esc_url_raw( $image_url ) : '';
-		}
-
-		if ( $product_id < 1 && ! empty( $cart_item['product_id'] ) ) {
-			$product_id = absint( $cart_item['product_id'] );
-		}
-
-		$image_context = $this->ab_variant_runtime->get_variant_image_context( $product_id );
-		return ! empty( $image_context['featured_image_url'] ) ? esc_url_raw( (string) $image_context['featured_image_url'] ) : '';
-	}
-
-	/**
-	 * Resolve the parent product ID from a WooCommerce cart item.
-	 *
-	 * @param array $cart_item Cart item payload.
-	 * @return int
-	 */
-	private function get_cart_item_parent_product_id( $cart_item ) {
-		if ( ! is_array( $cart_item ) ) {
-			return 0;
-		}
-
-		if ( ! empty( $cart_item['product_id'] ) ) {
-			return absint( $cart_item['product_id'] );
-		}
-
-		if ( ! empty( $cart_item['data'] ) && $cart_item['data'] instanceof \WC_Product ) {
-			if ( $cart_item['data'] instanceof \WC_Product_Variation ) {
-				return absint( $cart_item['data']->get_parent_id() );
-			}
-
-			return absint( $cart_item['data']->get_id() );
-		}
-
-		if ( ! empty( $cart_item['variation_id'] ) ) {
-			$variation = wc_get_product( absint( $cart_item['variation_id'] ) );
-			if ( $variation instanceof \WC_Product_Variation ) {
-				return absint( $variation->get_parent_id() );
-			}
-		}
-
-		return 0;
-	}
-
-	/**
-	 * Apply resolved A/B image to cart item product object for custom drawers/templates.
-	 *
-	 * @param array $cart_item Cart item payload.
-	 * @return array
-	 */
-	private function apply_ab_image_to_cart_item_product_data( $cart_item ) {
-		if ( ! is_array( $cart_item ) || empty( $cart_item['data'] ) || ! $cart_item['data'] instanceof \WC_Product ) {
-			return $cart_item;
-		}
-
-		$product      = $cart_item['data'];
-		$ab_image_id  = $this->resolve_cart_item_ab_image_id( $cart_item, $product );
-		$ab_image_url = $this->resolve_cart_item_ab_image_url( $cart_item, $product );
-
-		if ( $ab_image_id < 1 && '' === $ab_image_url ) {
-			return $cart_item;
-		}
-
-		$product = clone $product;
-		if ( $ab_image_id > 0 && method_exists( $product, 'set_image_id' ) ) {
-			$product->set_image_id( $ab_image_id );
-		}
-		if ( $ab_image_id < 1 && '' !== $ab_image_url && method_exists( $product, 'update_meta_data' ) ) {
-			$product->update_meta_data( '_ugcify_ab_image_url', $ab_image_url );
-		}
-
-		$cart_item['data'] = $product;
-
-		return $cart_item;
 	}
 
 	/**
@@ -827,16 +600,6 @@ class Hooks {
 
 		if ( ! is_array( $cart_item_data ) ) {
 			$cart_item_data = array();
-		}
-
-		// Attach share token to cart item data for ALL add-to-cart events (lightbox
-		// and regular). This ensures the token reaches the order item meta even when
-		// the customer adds to cart from the regular product page after landing via
-		// a share link.
-		$ugc_share = isset( $_REQUEST['ugc_share'] ) ? sanitize_key( wp_unslash( $_REQUEST['ugc_share'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		if ( '' !== $ugc_share ) {
-			$cart_item_data['ugcify_share_token']      = $ugc_share;
-			$cart_item_data['ugcify_share_self_click'] = ! empty( $_REQUEST['ugcify_share_self_click'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		}
 
 		$ab_tracking = $this->build_ab_tracking_payload( $product_id, $variation_id );
@@ -941,85 +704,22 @@ class Hooks {
 
 		$fallback_id = absint( $product->get_image_id() );
 		$resolved_id = $this->ab_variant_runtime->resolve_featured_image_id( $product->get_id(), $fallback_id );
-		$image_payload = array();
-		if ( $resolved_id > 0 && $resolved_id !== $fallback_id ) {
-			$image_payload = $this->build_wc_variation_image_payload( $resolved_id, $product );
-		} else {
-			$image_context = $this->ab_variant_runtime->get_variant_image_context( $product->get_id() );
-			if ( ! empty( $image_context['can_override_images'] ) && ! empty( $image_context['featured_image_url'] ) && empty( $image_context['featured_attachment_id'] ) ) {
-				$image_payload = $this->build_remote_wc_variation_image_payload( $image_context['featured_image_url'], $product );
-			}
+		if ( $resolved_id < 1 || $resolved_id === $fallback_id ) {
+			return;
 		}
 
+		$image_payload = $this->build_wc_variation_image_payload( $resolved_id, $product );
 		if ( empty( $image_payload ) ) {
 			return;
 		}
 
 		$script = 'window.ugcAbVariationImage = ' . wp_json_encode( $image_payload ) . ';'
 			. '(function($){if(!window.ugcAbVariationImage){return;}'
-			. 'var image=window.ugcAbVariationImage;'
-			. 'function patchVariation(v){if(!v){return;}v.image=image;v.image_id=image.id;}'
-			. 'function manualUpdate($form){'
-			. 'var $gallery=$(".woocommerce-product-gallery").first();if(!$gallery.length){return;}'
-			. 'var $wrap=$gallery.find(".woocommerce-product-gallery__image").first();'
-			. 'var $img=$wrap.find("img").first();if(!$img.length){return;}'
-			. 'var src=image.src||image.full_src||image.thumb_src;if(!src){return;}'
-			. '$wrap.attr("data-thumb", image.thumb_src||src);'
-			. '$wrap.find("a").first().attr("href", image.full_src||src);'
-			. '$img.attr({"src":src,"data-src":src,"data-large_image":image.full_src||src,"alt":image.alt||$img.attr("alt")||""});'
-			. 'if(image.thumb_src){$img.attr("data-o_src", image.thumb_src);}'
-			. 'if(image.srcset){$img.attr("srcset", image.srcset);}else{$img.removeAttr("srcset");}'
-			. 'if(image.sizes){$img.attr("sizes", image.sizes);}else{$img.removeAttr("sizes");}'
-			. 'if(image.src_w){$img.attr("width", image.src_w).attr("data-large_image_width", image.full_src_w||image.src_w);}'
-			. 'if(image.src_h){$img.attr("height", image.src_h).attr("data-large_image_height", image.full_src_h||image.src_h);}'
-			. '$gallery.trigger("woocommerce_gallery_init_zoom");'
-			. '}'
-			. 'function apply($form){'
-			. 'var v={image:image,image_id:image.id||0};'
-			. 'if($.isFunction($form.wc_variations_image_update)){$form.wc_variations_image_update(v);}'
-			. 'manualUpdate($form);'
-			. '}'
-			. '$(document.body).on("found_variation show_variation reset_image", "form.variations_form", function(e, v){'
-			. 'var $form=$(this);patchVariation(v);'
-			. 'window.setTimeout(function(){apply($form);},0);'
-			. 'window.setTimeout(function(){apply($form);},80);'
+			. '$(document.body).on("found_variation", "form.variations_form", function(e, v){'
+			. 'if(!v){return;}v.image=window.ugcAbVariationImage;v.image_id=window.ugcAbVariationImage.id;'
 			. '});})(jQuery);';
 
 		wp_add_inline_script( 'wc-add-to-cart-variation', $script, 'after' );
-	}
-
-	/**
-	 * Keep Woo Blocks/cart drawers in sync with the assigned A/B product image.
-	 *
-	 * @return void
-	 */
-	public function enqueue_ab_cart_image_sync_script() {
-		if ( is_admin() ) {
-			return;
-		}
-
-		$items = $this->get_ab_cart_image_sync_items();
-		if ( empty( $items ) ) {
-			return;
-		}
-
-		wp_register_script( 'ugcify-ab-cart-image-sync', false, array(), UGCIFY_VERSION, true );
-		wp_enqueue_script( 'ugcify-ab-cart-image-sync' );
-
-		$script = '(function(items){'
-			. 'if(!Array.isArray(items)||!items.length){return;}'
-			. 'function norm(url){try{var parsed=new URL(url,window.location.href);parsed.hash="";parsed.search="";return parsed.href.replace(/\\/$/,"");}catch(e){return String(url||"").replace(/[?#].*$/,"").replace(/\\/$/,"");}}'
-			. 'function cartRoots(){var selectors=[".wc-block-mini-cart",".wc-block-components-drawer",".wc-block-cart-items",".wc-block-components-order-summary",".wp-block-woocommerce-cart",".wp-block-woocommerce-checkout",".woocommerce-cart-form",".woocommerce-checkout-review-order",".widget_shopping_cart",".woocommerce-mini-cart","[class*=mini-cart]","[class*=offcanvas]","[class*=Offcanvas]","[class*=cart-drawer]","[class*=CartDrawer]"];var roots=[];selectors.forEach(function(selector){document.querySelectorAll(selector).forEach(function(node){roots.push(node);});});return roots.length?roots:[document.body];}'
-			. 'function rowFrom(node, root){var current=node;for(var i=0;i<7&&current&&current!==root;i++){if(current.querySelector&&current.querySelector("img")){return current;}current=current.parentElement;}return null;}'
-			. 'function replaceImage(img,item){if(!img||img.dataset.ugcifyAbImageSynced===item.imageUrl){return;}img.dataset.ugcifyAbImageSynced=item.imageUrl;img.src=item.imageUrl;img.removeAttribute("srcset");img.removeAttribute("sizes");img.setAttribute("data-src",item.imageUrl);img.setAttribute("data-large_image",item.imageUrl);if(item.alt&&!img.getAttribute("alt")){img.setAttribute("alt",item.alt);}}'
-			. 'function patchItem(item){var targetUrl=norm(item.productUrl);cartRoots().forEach(function(root){var patched=new Set();root.querySelectorAll("a[href]").forEach(function(anchor){var href=norm(anchor.href||anchor.getAttribute("href"));if(targetUrl&&href===targetUrl){var row=rowFrom(anchor,root);if(row){row.querySelectorAll("img").forEach(function(img){patched.add(img);replaceImage(img,item);});}}});if(item.productName){root.querySelectorAll("li,tr,div").forEach(function(row){if(patched.size>20){return;}var text=row.textContent||"";if(text.indexOf(item.productName)!==-1&&row.querySelector("img")){row.querySelectorAll("img").forEach(function(img){patched.add(img);replaceImage(img,item);});}});}});}'
-			. 'function patch(){items.forEach(patchItem);}'
-			. 'if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",patch);}else{patch();}'
-			. 'var timer=null;new MutationObserver(function(){window.clearTimeout(timer);timer=window.setTimeout(patch,50);}).observe(document.body,{childList:true,subtree:true});'
-			. 'document.body.addEventListener("wc-blocks_added_to_cart",patch,true);document.body.addEventListener("added_to_cart",patch,true);'
-			. '})( ' . wp_json_encode( $items ) . ' );';
-
-		wp_add_inline_script( 'ugcify-ab-cart-image-sync', $script, 'after' );
 	}
 
 	/**
@@ -1064,189 +764,6 @@ class Hooks {
 			'title'                => (string) get_the_title( $attachment_id ),
 			'caption'              => (string) wp_get_attachment_caption( $attachment_id ),
 		);
-	}
-
-	/**
-	 * Build active A/B image-test data for cart/offcanvas frontend sync.
-	 *
-	 * @return array
-	 */
-	private function get_ab_cart_image_sync_items() {
-		$storage = get_option(
-			self::AB_TESTS_OPTION_NAME,
-			array(
-				'items' => array(),
-			)
-		);
-
-		$tests = isset( $storage['items'] ) && is_array( $storage['items'] ) ? $storage['items'] : array();
-		$items = array();
-
-		foreach ( $tests as $test ) {
-			if ( ! is_array( $test ) ) {
-				continue;
-			}
-
-			$test_id    = isset( $test['id'] ) ? sanitize_key( (string) $test['id'] ) : '';
-			$product_id = isset( $test['product_id'] ) ? absint( $test['product_id'] ) : 0;
-			$status     = isset( $test['status'] ) ? sanitize_key( (string) $test['status'] ) : '';
-			$tab_key    = isset( $test['tab_key'] ) ? sanitize_key( (string) $test['tab_key'] ) : '';
-			$test_type  = isset( $test['test_type'] ) ? strtolower( sanitize_text_field( (string) $test['test_type'] ) ) : '';
-
-			if ( '' === $test_id || $product_id < 1 || 'running' !== $status || ( 'image' !== $tab_key && 'image' !== $test_type ) ) {
-				continue;
-			}
-
-			$cookie_name      = 'ugcify_ab_variant_' . $test_id . '_' . $product_id;
-			$assigned_variant = isset( $_COOKIE[ $cookie_name ] ) ? sanitize_key( wp_unslash( $_COOKIE[ $cookie_name ] ) ) : '';
-			if ( 'ugcify' !== $assigned_variant ) {
-				continue;
-			}
-
-			$variation_defaults = isset( $test['variation_defaults'] ) && is_array( $test['variation_defaults'] )
-				? $test['variation_defaults']
-				: array();
-			$variation_images   = isset( $variation_defaults['variation2_images'] ) && is_array( $variation_defaults['variation2_images'] )
-				? $variation_defaults['variation2_images']
-				: array();
-			$image_url          = '';
-
-			if ( ! empty( $variation_images[0] ) ) {
-				if ( is_array( $variation_images[0] ) && ! empty( $variation_images[0]['url'] ) ) {
-					$image_url = esc_url_raw( (string) $variation_images[0]['url'] );
-				} elseif ( is_string( $variation_images[0] ) ) {
-					$image_url = esc_url_raw( $variation_images[0] );
-				}
-			}
-
-			if ( '' === $image_url && ! empty( $variation_defaults['ugcify_image'] ) ) {
-				$image_url = esc_url_raw( (string) $variation_defaults['ugcify_image'] );
-			}
-
-			if ( '' === $image_url ) {
-				continue;
-			}
-
-			$product = wc_get_product( $product_id );
-			if ( ! $product instanceof \WC_Product ) {
-				continue;
-			}
-
-			$items[] = array(
-				'testId'      => $test_id,
-				'productId'   => $product_id,
-				'productName' => html_entity_decode( wp_strip_all_tags( $product->get_name() ), ENT_QUOTES, 'UTF-8' ),
-				'productUrl'  => get_permalink( $product_id ),
-				'imageUrl'    => $image_url,
-				'alt'         => html_entity_decode( wp_strip_all_tags( $product->get_name() ), ENT_QUOTES, 'UTF-8' ),
-				'cookieName'  => $cookie_name,
-			);
-		}
-
-		return $items;
-	}
-
-	/**
-	 * Build WooCommerce-compatible variation image payload for remote A/B image URLs.
-	 *
-	 * @param string      $image_url Image URL.
-	 * @param \WC_Product $product Product.
-	 * @return array
-	 */
-	private function build_remote_wc_variation_image_payload( $image_url, $product ) {
-		$image_url = esc_url_raw( (string) $image_url );
-		if ( '' === $image_url ) {
-			return array();
-		}
-
-		$alt = $product instanceof \WC_Product ? $product->get_name() : '';
-
-		return array(
-			'id'                   => 0,
-			'src'                  => $image_url,
-			'full_src'             => $image_url,
-			'thumb_src'            => $image_url,
-			'gallery_thumbnail_src'=> $image_url,
-			'src_w'                => 0,
-			'src_h'                => 0,
-			'full_src_w'           => 0,
-			'full_src_h'           => 0,
-			'srcset'               => '',
-			'sizes'                => '',
-			'alt'                  => (string) $alt,
-			'title'                => (string) $alt,
-			'caption'              => '',
-		);
-	}
-
-	/**
-	 * Build safe product image markup for remote A/B UGC images.
-	 *
-	 * @param string      $image_url Image URL.
-	 * @param \WC_Product $product Product object.
-	 * @param string|array $size Image size.
-	 * @param array       $attr Extra attributes.
-	 * @return string
-	 */
-	private function build_remote_ab_image_html( $image_url, $product, $size = 'woocommerce_thumbnail', $attr = array() ) {
-		$image_url = esc_url_raw( (string) $image_url );
-		if ( '' === $image_url ) {
-			return '';
-		}
-
-		if ( ! is_array( $attr ) ) {
-			$attr = array();
-		}
-
-		$classes = array( 'ugcify-ab-variant-image' );
-		if ( ! empty( $attr['class'] ) ) {
-			foreach ( preg_split( '/\s+/', (string) $attr['class'] ) as $class_name ) {
-				$class_name = sanitize_html_class( $class_name );
-				if ( '' !== $class_name ) {
-					$classes[] = $class_name;
-				}
-			}
-		}
-
-		$width  = '';
-		$height = '';
-		if ( is_string( $size ) && function_exists( 'wc_get_image_size' ) ) {
-			$dimensions = wc_get_image_size( $size );
-			if ( is_array( $dimensions ) ) {
-				$width  = ! empty( $dimensions['width'] ) ? absint( $dimensions['width'] ) : '';
-				$height = ! empty( $dimensions['height'] ) ? absint( $dimensions['height'] ) : '';
-			}
-		}
-
-		if ( is_array( $size ) ) {
-			$width  = isset( $size[0] ) ? absint( $size[0] ) : $width;
-			$height = isset( $size[1] ) ? absint( $size[1] ) : $height;
-		}
-
-		$alt = $product instanceof \WC_Product ? $product->get_name() : '';
-
-		$attributes = array(
-			'src'      => esc_url( $image_url ),
-			'alt'      => esc_attr( $alt ),
-			'class'    => esc_attr( implode( ' ', array_filter( $classes ) ) ),
-			'loading'  => 'lazy',
-			'decoding' => 'async',
-		);
-
-		if ( $width ) {
-			$attributes['width'] = (string) $width;
-		}
-		if ( $height ) {
-			$attributes['height'] = (string) $height;
-		}
-
-		$html = '<img';
-		foreach ( $attributes as $name => $value ) {
-			$html .= ' ' . sanitize_key( $name ) . '="' . esc_attr( $value ) . '"';
-		}
-		$html .= ' />';
-
-		return $html;
 	}
 
 	/**
@@ -1462,8 +979,6 @@ class Hooks {
 			WC()->cart->cart_contents[ $cart_item_key ][ self::CART_AB_TRACKING_KEY ] = $ab_tracking;
 		}
 
-		WC()->cart->cart_contents[ $cart_item_key ] = $this->apply_ab_image_to_cart_item_product_data( WC()->cart->cart_contents[ $cart_item_key ] );
-
 		$ab_context = array(
 			'test_id' => ! empty( $ab_tracking['test_id'] ) ? sanitize_key( (string) $ab_tracking['test_id'] ) : '',
 			'variant' => ! empty( $ab_tracking['variant'] ) ? sanitize_key( (string) $ab_tracking['variant'] ) : 'original',
@@ -1515,17 +1030,8 @@ class Hooks {
 	private function build_ab_tracking_payload( $product_id, $variation_id ) {
 		$product_id   = absint( $product_id );
 		$variation_id = absint( $variation_id );
-		$parent_id    = $product_id;
 
-		$product = wc_get_product( $product_id );
-		if ( $product instanceof \WC_Product_Variation ) {
-			$parent_id = absint( $product->get_parent_id() );
-			if ( $variation_id < 1 ) {
-				$variation_id = $product_id;
-			}
-		}
-
-		$ab_context = $this->ab_variant_runtime->get_tracking_context( $parent_id );
+		$ab_context = $this->ab_variant_runtime->get_tracking_context( $product_id );
 		if ( empty( $ab_context['has_test'] ) || empty( $ab_context['test_id'] ) ) {
 			return array();
 		}
@@ -1542,25 +1048,20 @@ class Hooks {
 
 		$base_product = wc_get_product( $variation_id > 0 ? $variation_id : $product_id );
 		$image_id     = $base_product instanceof \WC_Product ? absint( $base_product->get_image_id() ) : 0;
-		$image_url    = $image_id > 0 ? wp_get_attachment_image_url( $image_id, 'full' ) : '';
 
 		if ( 'ugcify' === $variant ) {
-			$image_context = $this->ab_variant_runtime->get_variant_image_context( $parent_id );
+			$image_context = $this->ab_variant_runtime->get_variant_image_context( $product_id );
 			if ( ! empty( $image_context['can_override_images'] ) && ! empty( $image_context['featured_attachment_id'] ) ) {
 				$image_id = absint( $image_context['featured_attachment_id'] );
-			}
-			if ( ! empty( $image_context['can_override_images'] ) && ! empty( $image_context['featured_image_url'] ) ) {
-				$image_url = esc_url_raw( (string) $image_context['featured_image_url'] );
 			}
 		}
 
 		return array(
 			'test_id'    => sanitize_key( (string) $ab_context['test_id'] ),
-			'product_id' => $parent_id,
+			'product_id' => $product_id,
 			'variant'    => $variant,
 			'source'     => $source,
 			'image_id'   => $image_id,
-			'image_url'  => $image_url ? esc_url_raw( $image_url ) : '',
 		);
 	}
 
@@ -1580,14 +1081,6 @@ class Hooks {
 			if ( ! empty( $ab_tracking ) ) {
 				$cart_item[ self::CART_AB_TRACKING_KEY ] = $ab_tracking;
 			}
-		}
-
-		$cart_item = $this->apply_ab_image_to_cart_item_product_data( $cart_item );
-
-		// Restore share token for regular add-to-cart.
-		if ( ! empty( $values['ugcify_share_token'] ) ) {
-			$cart_item['ugcify_share_token']      = sanitize_key( (string) $values['ugcify_share_token'] );
-			$cart_item['ugcify_share_self_click'] = ! empty( $values['ugcify_share_self_click'] );
 		}
 
 		if ( empty( $values[ self::CART_TRACKING_KEY ] ) ) {
@@ -1623,13 +1116,6 @@ class Hooks {
 			}
 		}
 
-		// Persist share token for regular (non-lightbox) add-to-cart so conversion
-		// points can be awarded to the sharer at order completion.
-		if ( ! empty( $values['ugcify_share_token'] ) ) {
-			$item->add_meta_data( '_ugcify_share_token', sanitize_key( (string) $values['ugcify_share_token'] ), true );
-			$item->add_meta_data( '_ugcify_share_self_click', ! empty( $values['ugcify_share_self_click'] ) ? '1' : '0', true );
-		}
-
 		if ( empty( $values[ self::CART_TRACKING_KEY ] ) ) {
 			return;
 		}
@@ -1647,7 +1133,6 @@ class Hooks {
 		$item->add_meta_data( '_ugcify_review_ids', $tracking['review_ids'], true );
 		$item->add_meta_data( '_ugcify_ids', $tracking['ugcify_ids'], true );
 		$item->add_meta_data( '_ugcify_tracked_quantity', absint( $tracking['tracked_quantity'] ), true );
-		$item->add_meta_data( '_ugcify_share_token', isset( $tracking['ugc_share'] ) ? sanitize_key( (string) $tracking['ugc_share'] ) : '', true );
 		$item->add_meta_data( '_ugcify_ab_variant', isset( $tracking['ab_variant'] ) ? $tracking['ab_variant'] : 'original', true );
 		$item->add_meta_data( '_ugcify_ab_test_id', isset( $tracking['ab_test_id'] ) ? $tracking['ab_test_id'] : '', true );
 	}
@@ -1706,7 +1191,6 @@ class Hooks {
 			$item->update_meta_data( '_ugcify_review_ids', $tracking['review_ids'] );
 			$item->update_meta_data( '_ugcify_ids', $tracking['ugcify_ids'] );
 			$item->update_meta_data( '_ugcify_tracked_quantity', $tracked_quantity );
-			$item->update_meta_data( '_ugcify_share_token', isset( $tracking['ugc_share'] ) ? sanitize_key( (string) $tracking['ugc_share'] ) : '' );
 			$item->update_meta_data( '_ugcify_ab_variant', isset( $tracking['ab_variant'] ) ? $tracking['ab_variant'] : 'original' );
 			$item->update_meta_data( '_ugcify_ab_test_id', isset( $tracking['ab_test_id'] ) ? $tracking['ab_test_id'] : '' );
 			$item->save();
@@ -1949,160 +1433,11 @@ class Hooks {
 		}
 
 		if ( ! $updated ) {
-			$this->maybe_award_share_conversion_points_from_order( $order );
 			return;
 		}
 
 		$order->update_meta_data( self::ORDER_META_REWARDED_REVIEW_IDS_KEY, $this->unique_positive_ints( $already_awarded ) );
 		$order->save();
-		$this->maybe_award_share_conversion_points_from_order( $order );
-	}
-
-	/**
-	 * Award share token add-to-cart points once.
-	 *
-	 * @param array  $tracking Tracking payload.
-	 * @param string $stage add_to_cart|conversion.
-	 * @return void
-	 */
-	private function maybe_award_share_token_points( array $tracking, $stage, $order = null ) {
-		$token = isset( $tracking['ugc_share'] ) ? sanitize_key( (string) $tracking['ugc_share'] ) : '';
-		if ( '' === $token || ! class_exists( '\\Ugcify\\Database\\ReviewRepository' ) || ! class_exists( '\\Ugcify\\Points\\PointsManager' ) || ! \Ugcify\Helpers\FeatureGate::is_enabled( 'advanced_gamification' ) ) {
-			return;
-		}
-
-		// Respect the social sharing toggle in reward settings.
-		$reward_settings = \Ugcify\Admin\API\RewardSettingsAPI::get_reward_settings();
-		if ( empty( $reward_settings['social_share_enabled'] ) ) {
-			return;
-		}
-
-		$repository = new \Ugcify\Database\ReviewRepository();
-		$share_meta = $repository->find_by_share_token( $token );
-		if ( ! is_array( $share_meta ) ) {
-			return;
-		}
-
-		$sharer_id = absint( $share_meta['author_id'] ?? 0 );
-		$review_id = absint( $share_meta['review_id'] ?? 0 );
-		if ( $sharer_id < 1 ) {
-			return;
-		}
-
-		// Self-purchase guard: if the buyer is the same person who created the
-		// share link, no points are awarded to anyone for this token.
-		if ( $order instanceof \WC_Order && $this->is_lightbox_self_purchase( $order, $sharer_id ) ) {
-			return;
-		}
-
-		// Self-click guard: if the person who clicked the link is the sharer
-		// themselves (flagged by the frontend), skip all point awards.
-		if ( ! empty( $tracking['self_click'] ) ) {
-			return;
-		}
-
-		// Only 'conversion' stage is supported — add_to_cart no longer earns points.
-		if ( 'conversion' !== $stage ) {
-			return;
-		}
-
-		// Award sharer points once per token.
-		if ( empty( $share_meta['awarded']['conversion'] ) ) {
-			$manager = new \Ugcify\Points\PointsManager();
-			$result  = $manager->credit_with_reference_key(
-				$sharer_id,
-				'pts_share_conversion',
-				__( 'Social share purchase completed', 'ugcify' ),
-				$review_id,
-				'social_share_conversion',
-				sprintf( 'social_share_conversion:pts_share_conversion:%s', $token ),
-				array( 'token' => $token )
-			);
-			if ( ! empty( $result ) ) {
-				$share_meta['awarded']['conversion'] = true;
-				$repository->update_share_token_meta( $token, $share_meta );
-			}
-		}
-
-		// Also award the original reviewer — ONLY when the purchase came through
-		// the lightbox (source = review_details_modal or review_hotspot).
-		// Regular add-to-cart conversions reward the sharer only.
-		$source           = isset( $tracking['source'] ) ? sanitize_key( (string) $tracking['source'] ) : '';
-		$lightbox_sources = array( 'review_details_modal', 'review_hotspot' );
-
-		if ( in_array( $source, $lightbox_sources, true ) && $review_id > 0 ) {
-			$review      = $repository->find( $review_id );
-			$reviewer_id = 0;
-			if ( $review ) {
-				$review_data = $review->to_array();
-				$reviewer_id = absint( $review_data['user_id'] ?? 0 );
-			}
-
-			// Reviewer must be different from the sharer and not the buyer themselves.
-			$reviewer_is_buyer = ( $order instanceof \WC_Order ) && $this->is_lightbox_self_purchase( $order, $reviewer_id );
-			if ( $reviewer_id > 0 && $reviewer_id !== $sharer_id && ! $reviewer_is_buyer && empty( $share_meta['awarded']['reviewer_conversion'] ) ) {
-				$manager = new \Ugcify\Points\PointsManager();
-				$result  = $manager->credit_with_reference_key(
-					$reviewer_id,
-					'pts_share_conversion',
-					__( 'Social share purchase completed for your review', 'ugcify' ),
-					$review_id,
-					'social_share_reviewer_conversion',
-					sprintf( 'social_share_reviewer_conversion:pts_share_conversion:%s', $token ),
-					array( 'token' => $token )
-				);
-				if ( ! empty( $result ) ) {
-					$share_meta['awarded']['reviewer_conversion'] = true;
-					$repository->update_share_token_meta( $token, $share_meta );
-				}
-			}
-		}
-	}
-
-	/**
-	 * Award share conversion points for tokens attached to completed order items.
-	 *
-	 * @param \WC_Order $order Order object.
-	 * @return void
-	 */
-	private function maybe_award_share_conversion_points_from_order( $order ) {
-		if ( ! $order instanceof \WC_Order ) {
-			return;
-		}
-
-		foreach ( $order->get_items( 'line_item' ) as $item ) {
-			if ( ! $item instanceof \WC_Order_Item_Product ) {
-				continue;
-			}
-
-			$tracking = $item->get_meta( self::ORDER_ITEM_TRACKING_META_KEY, true );
-
-			if ( is_array( $tracking ) && ! empty( $tracking['ugc_share'] ) ) {
-				// Lightbox-attributed item — source is already in tracking payload.
-				$this->maybe_award_share_token_points( $tracking, 'conversion', $order );
-				continue;
-			}
-
-			// Regular add-to-cart: share token may have been stored directly on the
-			// item meta (set by add_tracking_meta_to_order_line_item via cart session).
-			$token = sanitize_key( (string) ( $item->get_meta( '_ugcify_share_token', true ) ?? '' ) );
-			if ( '' === $token ) {
-				continue;
-			}
-
-			// Build a minimal tracking payload with no lightbox source so the
-			// reviewer does NOT get points — only the sharer does.
-			$self_click = '1' === (string) $item->get_meta( '_ugcify_share_self_click', true );
-			$this->maybe_award_share_token_points(
-				array(
-					'ugc_share'  => $token,
-					'source'     => 'regular_add_to_cart',
-					'self_click' => $self_click,
-				),
-				'conversion',
-				$order
-			);
-		}
 	}
 
 	/**
@@ -2301,7 +1636,6 @@ class Hooks {
 		$variant = isset( $tracking['variant'] ) ? sanitize_key( (string) $tracking['variant'] ) : 'original';
 		$source = isset( $tracking['source'] ) ? sanitize_key( (string) $tracking['source'] ) : 'product';
 		$image_id = isset( $tracking['image_id'] ) ? absint( $tracking['image_id'] ) : 0;
-		$image_url = isset( $tracking['image_url'] ) ? esc_url_raw( (string) $tracking['image_url'] ) : '';
 
 		if ( '' === $test_id || $product_id < 1 ) {
 			return array();
@@ -2317,7 +1651,6 @@ class Hooks {
 			'variant'    => $variant,
 			'source'     => $source,
 			'image_id'   => $image_id,
-			'image_url'  => $image_url,
 		);
 	}
 
@@ -2342,25 +1675,7 @@ class Hooks {
 		}
 
 		$review_id = $this->get_request_positive_int( 'ugcify_lightbox_review_id' );
-		$ugcify_id = $this->get_request_positive_int( 'ugcify_lightbox_ugcify_id' );
-		$ugc_share = isset( $_REQUEST['ugc_share'] ) ? sanitize_key( wp_unslash( $_REQUEST['ugc_share'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-
-		// If review_id is missing but we have a share token, resolve it from the token.
-		if ( ( $review_id <= 0 || $ugcify_id <= 0 ) && '' !== $ugc_share && class_exists( '\\Ugcify\\Database\\ReviewRepository' ) ) {
-			$repository = new \Ugcify\Database\ReviewRepository();
-			$share_meta = $repository->find_by_share_token( $ugc_share );
-			if ( is_array( $share_meta ) ) {
-				$token_review_id = absint( $share_meta['review_id'] ?? 0 );
-				if ( $token_review_id > 0 ) {
-					if ( $review_id <= 0 ) {
-						$review_id = $token_review_id;
-					}
-					if ( $ugcify_id <= 0 ) {
-						$ugcify_id = $token_review_id;
-					}
-				}
-			}
-		}
+		$ugcify_id    = $this->get_request_positive_int( 'ugcify_lightbox_ugcify_id' );
 
 		if ( $ugcify_id <= 0 ) {
 			$ugcify_id = $review_id;
@@ -2371,11 +1686,9 @@ class Hooks {
 		}
 
 		return array(
-			'source'     => $source,
-			'review_id'  => $review_id,
-			'ugcify_id'  => $ugcify_id,
-			'ugc_share'  => $ugc_share,
-			'self_click' => ! empty( $_REQUEST['ugcify_share_self_click'] ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			'source'    => $source,
+			'review_id' => $review_id,
+			'ugcify_id'    => $ugcify_id,
 		);
 	}
 
@@ -2425,7 +1738,6 @@ class Hooks {
 		$tracking['product_id']       = absint( $product_id );
 		$tracking['variation_id']     = absint( $variation_id );
 		$tracking['tracked_quantity'] = absint( $tracking['tracked_quantity'] ) + $quantity;
-		$tracking['ugc_share']        = isset( $incoming_tracking['ugc_share'] ) ? sanitize_key( (string) $incoming_tracking['ugc_share'] ) : '';
 
 		$incoming_review_id = absint( $incoming_tracking['review_id'] );
 		$incoming_ugcify_id    = absint( $incoming_tracking['ugcify_id'] );
@@ -2480,7 +1792,6 @@ class Hooks {
 			'ab_variant'       => isset( $tracking['ab_variant'] ) ? sanitize_key( (string) $tracking['ab_variant'] ) : 'original',
 			'ab_test_id'       => isset( $tracking['ab_test_id'] ) ? sanitize_key( (string) $tracking['ab_test_id'] ) : '',
 			'tracked_quantity' => isset( $tracking['tracked_quantity'] ) ? absint( $tracking['tracked_quantity'] ) : 0,
-			'ugc_share'        => isset( $tracking['ugc_share'] ) ? sanitize_key( (string) $tracking['ugc_share'] ) : '',
 			'attributions'     => array(),
 			'review_ids'       => array(),
 			'ugcify_ids'          => array(),
@@ -2766,7 +2077,6 @@ class Hooks {
 			// General.
 			'enableWidget'            => false,
 			'widgetType'              => 'grid',
-			'mediaMosaicStyle'        => 'grid',
 
 			// Header Area.
 			'showHeaderTitle'         => true,
@@ -2792,7 +2102,6 @@ class Hooks {
 			'reviewerNameFontSize'    => 'medium',
 			'showVerifiedCheck'       => true,
 			'showInfluencerBadge'     => true,
-			'showCustomerAvatar'      => true,
 			'reviewDateFormat'        => 'd M, Y',
 			'starRatingSize'          => 'medium',
 			'reviewTextSize'          => 'medium',
@@ -2805,12 +2114,9 @@ class Hooks {
 			// Advanced.
 			'customCSS'               => '',
 			'shortcode'               => '[ugcify_reviews product_id="123"]',
-			'enableHelpfulVotes'      => false,
 		);
 
-		$gallery_settings = get_option( 'ugcify_review_template_settings', array() );
-		$active_id        = isset( $gallery_settings['activeTemplateId'] ) ? sanitize_key( (string) $gallery_settings['activeTemplateId'] ) : '';
-		$saved            = get_option( 'ugcify_template_customization', array() );
+		$saved = get_option( 'ugcify_template_customization', array() );
 		if ( is_array( $saved ) ) {
 			unset( $saved['tagStyle'] );
 		}
@@ -2821,57 +2127,13 @@ class Hooks {
 			$settings = $defaults;
 		}
 
-		if ( 'card_carousel' === $active_id ) {
-			$card_carousel_saved = get_option( 'ugcify_template_customization_card_carousel', array() );
-			if ( is_array( $card_carousel_saved ) ) {
-				unset( $card_carousel_saved['tagStyle'] );
-			}
-			$settings = array_merge(
-				$settings,
-				is_array( $card_carousel_saved ) ? $card_carousel_saved : array()
-			);
-		}
+		$gallery_settings = get_option( 'ugcify_review_template_settings', array() );
+		$active_id        = isset( $gallery_settings['activeTemplateId'] ) ? $gallery_settings['activeTemplateId'] : '';
 
-		if ( 'testimonial_carousel' === $active_id ) {
-			$testimonial_saved = get_option( 'ugcify_template_customization_testimonial_carousel', array() );
-			if ( is_array( $testimonial_saved ) ) {
-				unset( $testimonial_saved['tagStyle'] );
-			}
-			$settings = array_merge(
-				$settings,
-				array(
-					'reviewColumn'   => '2',
-					'reviewsPerPage' => '2',
-				),
-				is_array( $testimonial_saved ) ? $testimonial_saved : array()
-			);
-		}
-
-		if ( 'media_mosaic' === $active_id ) {
-			$media_mosaic_saved = get_option( 'ugcify_template_customization_media_mosaic', array() );
-			if ( is_array( $media_mosaic_saved ) ) {
-				unset( $media_mosaic_saved['tagStyle'] );
-			}
-			$settings = array_merge(
-				$settings,
-				is_array( $media_mosaic_saved ) ? $media_mosaic_saved : array()
-			);
-		}
-
-		// Template selection can force dedicated widget types.
+		// Only the reels template forces a widget type.
 		// The grid template keeps using the saved sub-style (grid, masonry, slider, list).
 		if ( 'reels' === $active_id ) {
 			$settings['widgetType'] = 'reels';
-		} elseif ( 'gallery' === $active_id ) {
-			$settings['widgetType'] = 'gallery';
-		} elseif ( 'card_carousel' === $active_id ) {
-			$settings['widgetType'] = 'card_carousel';
-		} elseif ( 'media_mosaic' === $active_id ) {
-			$settings['widgetType'] = 'media_mosaic';
-		} elseif ( 'testimonial_carousel' === $active_id ) {
-			$settings['widgetType'] = 'testimonial_carousel';
-		} elseif ( in_array( $settings['widgetType'], array( 'gallery', 'reels', 'media_mosaic', 'testimonial_carousel' ), true ) ) {
-			$settings['widgetType'] = 'masonry' === ( $settings['gridStyle'] ?? '' ) ? 'masonry' : 'grid';
 		}
 
 		if ( 'reels' === $settings['widgetType'] ) {
@@ -2896,7 +2158,6 @@ class Hooks {
 			'communityTitle'     => 'Community Reviews',
 			'communitySubtitle'  => 'See what our customers are saying',
 			'showShareBtn'       => true,
-			'enableHelpfulVotes' => false,
 			'reviewerNameFormat' => 'first_last_initial',
 			'reviewDateFormat'   => 'd M, Y',
 			'showVerifiedCheck'  => true,
@@ -2999,61 +2260,17 @@ class Hooks {
 
 		// Grid/Masonry columns and layout.
 		if ( ! empty( $settings['reviewColumn'] ) ) {
-			$columns        = max( 1, min( 6, intval( $settings['reviewColumn'] ) ) );
-			$tablet_columns = min( 2, $columns );
+			$columns = intval( $settings['reviewColumn'] );
 			$widget_type = ! empty( $settings['widgetType'] ) ? $settings['widgetType'] : 'grid';
 			
 			if ( 'masonry' === $widget_type ) {
 				$css .= '.ugcify-reviews-grid.ugcify-layout-masonry { column-count: ' . esc_attr( $columns ) . ' !important; display: block !important; }';
-				$css .= '@media (max-width: 768px) {.ugcify-reviews-grid.ugcify-layout-masonry { column-count: ' . esc_attr( $tablet_columns ) . ' !important; }}';
-				$css .= '@media (max-width: 640px) {.ugcify-reviews-grid.ugcify-layout-masonry { column-count: 1 !important; }}';
-				$css .= '@container (max-width: 640px) {.ugcify-reviews-grid.ugcify-layout-masonry { column-count: 1 !important; }}';
 				$css .= '.ugcify-reviews-grid.ugcify-layout-masonry .ugcify-review-card { break-inside: avoid !important; margin-bottom: 30px !important; display: inline-block !important; width: 100% !important; }';
 			} elseif ( 'list' === $widget_type ) {
 				$css .= '.ugcify-reviews-grid.ugcify-layout-list { display: flex !important; flex-direction: column !important; gap: 20px !important; }';
 				$css .= '.ugcify-reviews-grid.ugcify-layout-list .ugcify-review-card { width: 100% !important; }';
-			} elseif ( 'card_carousel' === $widget_type ) {
-				$css .= '.ugcify-reviews-grid.ugcify-layout-card-carousel { grid-template-columns: repeat(' . esc_attr( $columns ) . ', minmax(0, 1fr)) !important; }';
-				$css .= '@media (max-width: 1024px) {.ugcify-reviews-grid.ugcify-layout-card-carousel { grid-template-columns: repeat(' . esc_attr( $tablet_columns ) . ', minmax(0, 1fr)) !important; }}';
-				$css .= '@media (max-width: 640px) {.ugcify-reviews-grid.ugcify-layout-card-carousel { grid-template-columns: 1fr !important; }}';
-				$css .= '@container (max-width: 640px) {.ugcify-reviews-grid.ugcify-layout-card-carousel { grid-template-columns: 1fr !important; }}';
-				$css .= '.ugcify-review-card.ugcify-card-carousel-card .ugcify-card-media { aspect-ratio: 1 / 1 !important; height: auto !important; }';
-				$css .= '.ugcify-review-card.ugcify-card-carousel-card .ugcify-card-content, .ugcify-review-card.ugcify-card-carousel-card .ugcify-card-text, .ugcify-review-card.ugcify-card-carousel-card .ugcify-card-date { text-align: center !important; }';
-				$css .= '.ugcify-review-card.ugcify-card-carousel-card .ugcify-card-rating { justify-content: center !important; margin-top: auto; }';
-				$css .= '.ugcify-review-card.ugcify-card-carousel-card .ugcify-card-author { justify-content: center !important; }';
-			} elseif ( 'testimonial_carousel' === $widget_type ) {
-				$css .= '.ugcify-reviews-grid.ugcify-layout-testimonial-carousel { grid-template-columns: repeat(' . esc_attr( $columns ) . ', minmax(0, 1fr)) !important; }';
-				$css .= '@media (max-width: 1024px) {.ugcify-reviews-grid.ugcify-layout-testimonial-carousel { grid-template-columns: repeat(' . esc_attr( $tablet_columns ) . ', minmax(0, 1fr)) !important; }}';
-				$css .= '@media (max-width: 640px) {.ugcify-reviews-grid.ugcify-layout-testimonial-carousel { grid-template-columns: 1fr !important; }}';
-				$css .= '@container (max-width: 640px) {.ugcify-reviews-grid.ugcify-layout-testimonial-carousel { grid-template-columns: 1fr !important; }}';
-				$css .= '.ugcify-review-card.ugcify-testimonial-carousel-card { background-color: ' . esc_attr( $settings['cardBgColor'] ?? '#FFFFFF' ) . ' !important; border-radius: ' . esc_attr( isset( $settings['reviewCardBorderRadius'] ) ? intval( $settings['reviewCardBorderRadius'] ) : 10 ) . 'px !important; }';
-				$css .= '.ugcify-review-card.ugcify-testimonial-carousel-card, .ugcify-review-card.ugcify-testimonial-carousel-card .ugcify-card-text, .ugcify-review-card.ugcify-testimonial-carousel-card .ugcify-card-date { text-align: center !important; }';
-				$css .= '.ugcify-review-card.ugcify-testimonial-carousel-card .ugcify-card-rating, .ugcify-review-card.ugcify-testimonial-carousel-card .ugcify-card-author { justify-content: center !important; }';
-				if ( ! empty( $settings['primaryColor'] ) ) {
-					$css .= '.ugcify-testimonial-nav { color: ' . esc_attr( $settings['primaryColor'] ) . ' !important; }';
-				}
-			} elseif ( 'media_mosaic' === $widget_type ) {
-				$media_mosaic_style = isset( $settings['mediaMosaicStyle'] ) ? sanitize_key( (string) $settings['mediaMosaicStyle'] ) : 'grid';
-				if ( 'masonry' === $media_mosaic_style ) {
-					$css .= '.ugcify-reviews-grid.ugcify-layout-media-mosaic { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; grid-auto-flow: row !important; grid-auto-rows: 8px !important; align-items: start !important; }';
-					$css .= '.ugcify-review-card.ugcify-media-mosaic-card { grid-row-end: span var(--ugcify-mosaic-row-span, 32) !important; }';
-					$css .= '@media (max-width: 1024px) {.ugcify-reviews-grid.ugcify-layout-media-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }}';
-					$css .= '@media (max-width: 640px) {.ugcify-reviews-grid.ugcify-layout-media-mosaic { grid-template-columns: 1fr !important; }}';
-					$css .= '@container (max-width: 640px) {.ugcify-reviews-grid.ugcify-layout-media-mosaic { grid-template-columns: 1fr !important; }}';
-				} else {
-					$css .= '.ugcify-reviews-grid.ugcify-layout-media-mosaic { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; }';
-					$css .= '@media (max-width: 1024px) {.ugcify-reviews-grid.ugcify-layout-media-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }}';
-					$css .= '@media (max-width: 640px) {.ugcify-reviews-grid.ugcify-layout-media-mosaic { grid-template-columns: 1fr !important; }}';
-					$css .= '@container (max-width: 640px) {.ugcify-reviews-grid.ugcify-layout-media-mosaic { grid-template-columns: 1fr !important; }}';
-				}
-				$css .= '.ugcify-review-card.ugcify-media-mosaic-card .ugcify-card-author, .ugcify-review-card.ugcify-media-mosaic-card .ugcify-card-author-main { align-items: flex-start !important; }';
-				$css .= '.ugcify-review-card.ugcify-media-mosaic-card .ugcify-card-date, .ugcify-review-card.ugcify-media-mosaic-card .ugcify-card-text { text-align: left !important; }';
-				$css .= '.ugcify-review-card.ugcify-media-mosaic-card .ugcify-card-rating { justify-content: flex-start !important; margin-top: 6px !important; }';
 			} else {
 				$css .= '.ugcify-reviews-grid { grid-template-columns: repeat(' . esc_attr( $columns ) . ', 1fr) !important; }';
-				$css .= '@media (max-width: 768px) {.ugcify-reviews-grid { grid-template-columns: repeat(' . esc_attr( $tablet_columns ) . ', 1fr) !important; }}';
-				$css .= '@media (max-width: 640px) {.ugcify-reviews-grid { grid-template-columns: 1fr !important; }}';
-				$css .= '@container (max-width: 640px) {.ugcify-reviews-grid { grid-template-columns: 1fr !important; }}';
 			}
 		}
 

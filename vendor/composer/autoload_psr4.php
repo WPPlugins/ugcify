@@ -7,7 +7,5 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'Ugcify\\' => array($baseDir . '/includes'),
-    'PostHog\\' => array($vendorDir . '/posthog/posthog-php/lib'),
-    'LinnoSDK\\Telemetry\\' => array($vendorDir . '/linno/telemetry/src'),
     'Composer\\Installers\\' => array($vendorDir . '/composer/installers/src/Composer/Installers'),
 );

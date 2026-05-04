@@ -77,10 +77,6 @@ class ReviewAPI extends WP_REST_Controller {
 	 * @return bool|WP_Error
 	 */
 	public function check_create_permission() {
-		if ( current_user_can( 'manage_options' ) || current_user_can( 'manage_woocommerce' ) ) {
-			return true;
-		}
-
 		// Get settings.
 		$settings = get_option( 'ugcify_review_form_settings', array(
 			'formVisibility' => 'logged-in',
@@ -200,9 +196,8 @@ class ReviewAPI extends WP_REST_Controller {
 			$product_name = $this->resolve_product_name_for_upload( $product_id, $product_name );
 			$review_id    = absint( $request->get_param( 'review_id' ) );
 			$date_folder  = $this->resolve_review_date_folder_for_upload( $review_id );
-			$is_admin    = current_user_can( 'manage_options' ) || current_user_can( 'manage_woocommerce' );
-			$replace_url = $is_admin ? esc_url_raw( (string) $request->get_param( 'replace_source_url' ) ) : '';
-			$replace_key = '' !== $replace_url ? $this->extract_replace_object_key_from_url( $storage, $replace_url ) : '';
+			$replace_url  = esc_url_raw( (string) $request->get_param( 'replace_source_url' ) );
+			$replace_key  = $this->extract_replace_object_key_from_url( $storage, $replace_url );
 
 			if ( '' !== $replace_key ) {
 				$result = $storage->upload_with_object_key( $file, $replace_key );

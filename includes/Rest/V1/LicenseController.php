@@ -146,7 +146,7 @@ class LicenseController extends WP_REST_Controller {
 			);
 		}
 
-		$needs_pro_install = Licensing::needs_pro_install();
+		$needs_pro_install = (bool) get_option( 'ugcify_needs_pro_install' );
 
 		return new WP_REST_Response(
 			array(
@@ -204,10 +204,8 @@ class LicenseController extends WP_REST_Controller {
 				'success' => true,
 				'message' => $result['message'],
 				'data'    => array(
-					'status'             => $result['status'],
-					'is_dev_override'    => ! empty( $result['data']['is_dev_override'] ),
-					'needs_free_install' => false,
-					'free_install_nonce' => '',
+					'status'          => $result['status'],
+					'is_dev_override' => ! empty( $result['data']['is_dev_override'] ),
 				),
 			),
 			200
@@ -230,7 +228,7 @@ class LicenseController extends WP_REST_Controller {
 		$is_valid       = Licensing::is_license_valid();
 		$plan           = isset( $license_data['plan'] ) ? $license_data['plan'] : '';
 
-		$needs_pro_install = Licensing::needs_pro_install();
+		$needs_pro_install = (bool) get_option( 'ugcify_needs_pro_install' );
 
 		$response_data = array(
 			'license_key'        => ! empty( $license_key ) ? ProFunctions::encrypt_key( $license_key ) : '',

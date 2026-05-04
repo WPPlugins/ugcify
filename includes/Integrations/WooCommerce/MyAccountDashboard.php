@@ -187,7 +187,7 @@ class MyAccountDashboard {
 							<?php foreach ( $ledger as $tx ) : ?>
 								<tr>
 									<td><?php echo esc_html( date_i18n( get_option( 'date_format' ), strtotime( $tx->created_at ) ) ); ?></td>
-									<td><?php echo esc_html( $this->format_transaction_description( $tx ) ); ?></td>
+									<td><?php echo esc_html( $tx->description ); ?></td>
 									<td class="<?php echo (int) $tx->points >= 0 ? 'ugcify-rewards-dashboard__points--positive' : 'ugcify-rewards-dashboard__points--negative'; ?>">
 										<?php echo (int) $tx->points >= 0 ? '+' : ''; ?><?php echo esc_html( number_format_i18n( (int) $tx->points ) ); ?>
 									</td>
@@ -199,31 +199,6 @@ class MyAccountDashboard {
 			<?php endif; ?>
 		</div>
 		<?php
-	}
-
-	/**
-	 * Format point ledger descriptions for display.
-	 *
-	 * @param object $transaction Transaction row.
-	 * @return string
-	 */
-	private function format_transaction_description( $transaction ): string {
-		$description = (string) ( $transaction->description ?? '' );
-		$action      = (string) ( $transaction->action ?? '' );
-
-		if ( 0 === strpos( $description, 'social_share_click:' ) || ( '' === $description && 'pts_share_click' === $action ) ) {
-			return __( 'Social share link clicked', 'ugcify' );
-		}
-
-		if ( 0 === strpos( $description, 'social_share_reviewer_conversion:' ) ) {
-			return __( 'Social share purchase completed for your review', 'ugcify' );
-		}
-
-		if ( 0 === strpos( $description, 'social_share_conversion:' ) || ( '' === $description && 'pts_share_conversion' === $action ) ) {
-			return __( 'Social share purchase completed', 'ugcify' );
-		}
-
-		return $description;
 	}
 
 	/**

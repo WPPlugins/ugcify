@@ -167,12 +167,12 @@ class RewardSettingsAPI extends WP_REST_Controller {
 
 		$current  = self::get_reward_settings();
 		$settings = array(
-			'enabled'             => isset( $params['enabled'] ) ? (bool) $params['enabled'] : (bool) $current['enabled'],
-			'reward_type'         => $current['reward_type'] ?? 'coupon',
+			'enabled'             => isset( $params['enabled'] ) ? (bool) $params['enabled'] : false,
+			'reward_type'         => 'coupon',
 			'coupon_type'         => isset( $params['coupon_type'] ) && in_array( $params['coupon_type'], $this->allowed_coupon_types, true )
 				? $params['coupon_type']
-				: $current['coupon_type'],
-			'coupon_value'        => isset( $params['coupon_value'] ) ? abs( floatval( $params['coupon_value'] ) ) : $current['coupon_value'],
+				: 'fixed_cart',
+			'coupon_value'        => isset( $params['coupon_value'] ) ? abs( floatval( $params['coupon_value'] ) ) : 0,
 			// Global Settings — Point Distribution.
 			'pts_text_review'        => absint( $params['pts_text_review'] ?? $current['pts_text_review'] ),
 			'pts_review_attachment'  => absint( $params['pts_review_attachment'] ?? $current['pts_review_attachment'] ),
@@ -182,13 +182,9 @@ class RewardSettingsAPI extends WP_REST_Controller {
 			'min_redeem_amount'      => abs( floatval( $params['min_redeem_amount'] ?? $current['min_redeem_amount'] ) ),
 			'max_redeem_threshold'   => absint( $params['max_redeem_threshold'] ?? $current['max_redeem_threshold'] ),
 			// Legacy point keys (kept for backward compat).
-			'pts_photo'             => absint( $params['pts_photo'] ?? $current['pts_photo'] ),
-			'pts_referral'          => absint( $params['pts_referral'] ?? $current['pts_referral'] ),
-			'pts_social_share'      => absint( $params['pts_social_share'] ?? $current['pts_social_share'] ),
-			// Social sharing.
-			'social_share_enabled'  => ! empty( $params['social_share_enabled'] ?? $current['social_share_enabled'] ),
-			'pts_share_click'       => absint( $params['pts_share_click'] ?? $current['pts_share_click'] ),
-			'pts_share_conversion'  => absint( $params['pts_share_conversion'] ?? $current['pts_share_conversion'] ),
+			'pts_photo'           => absint( $params['pts_photo'] ?? $current['pts_photo'] ),
+			'pts_referral'        => absint( $params['pts_referral'] ?? $current['pts_referral'] ),
+			'pts_social_share'    => absint( $params['pts_social_share'] ?? $current['pts_social_share'] ),
 			'max_discount_cap'    => isset( $params['max_discount_cap'] ) ? min( 100, absint( $params['max_discount_cap'] ) ) : $current['max_discount_cap'],
 			'retry_delay_seconds' => isset( $params['retry_delay_seconds'] ) ? max( 10, absint( $params['retry_delay_seconds'] ) ) : $current['retry_delay_seconds'],
 			'tiers_enabled'       => ! empty( $params['tiers_enabled'] ?? $current['tiers_enabled'] ),
@@ -199,9 +195,7 @@ class RewardSettingsAPI extends WP_REST_Controller {
 			'free_product_threshold' => absint( $params['free_product_threshold'] ?? $current['free_product_threshold'] ),
 			'free_product_sku'       => sanitize_text_field( $params['free_product_sku'] ?? $current['free_product_sku'] ),
 			// Badge settings.
-			'badges'              => array_key_exists( 'badges', $params ) && is_array( $params['badges'] )
-				? self::sanitize_badges( $params['badges'] )
-				: $current['badges'],
+			'badges'              => self::sanitize_badges( $params['badges'] ?? $current['badges'] ),
 		);
 
 		$result = update_option( self::OPTION_NAME, $settings, true );
@@ -231,9 +225,6 @@ class RewardSettingsAPI extends WP_REST_Controller {
 	public static function get_reward_settings() {
 		$defaults = self::default_settings();
 		$settings = get_option( self::OPTION_NAME, $defaults );
-		if ( isset( $settings['pts_social_share'] ) && ! isset( $settings['pts_share_click'] ) ) {
-			$settings['pts_share_click'] = absint( $settings['pts_social_share'] );
-		}
 
 		return wp_parse_args( $settings, $defaults );
 	}
@@ -262,10 +253,6 @@ class RewardSettingsAPI extends WP_REST_Controller {
 			'pts_photo'             => 20,
 			'pts_referral'          => 15,
 			'pts_social_share'      => 5,
-			// Social sharing.
-			'social_share_enabled'  => false,
-			'pts_share_click'       => 0,
-			'pts_share_conversion'  => 0,
 			// Safety.
 			'max_discount_cap'      => 20,
 			'retry_delay_seconds'   => 60,
@@ -380,15 +367,5 @@ class RewardSettingsAPI extends WP_REST_Controller {
 	public static function is_enabled(): bool {
 		$settings = self::get_reward_settings();
 		return ! empty( $settings['enabled'] );
-	}
-
-	/**
-	 * Check if social sharing is enabled.
-	 *
-	 * @return bool
-	 */
-	public static function is_social_share_enabled(): bool {
-		$settings = self::get_reward_settings();
-		return ! empty( $settings['social_share_enabled'] );
 	}
 }

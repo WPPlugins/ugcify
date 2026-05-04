@@ -16,19 +16,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Class ReviewShortcode
  */
 class ReviewShortcode {
-	/**
-	 * Allowed social review types.
-	 *
-	 * @var array<int,string>
-	 */
-	private const SOCIAL_TYPES = array( 'instagram', 'youtube', 'tiktok' );
-
-	/**
-	 * Non-social review types.
-	 *
-	 * @var array<int,string>
-	 */
-	private const MANUAL_TYPES = array( 'text', 'image', 'video', 'mixed' );
 
 	/**
 	 * Form renderer instance
@@ -76,8 +63,6 @@ class ReviewShortcode {
 				'tags'        => '',
 				'categories'  => '',
 				'instance_id' => '',
-				'source'      => 'all',
-				'platforms'   => '',
 			),
 			$raw_atts,
 			'ugcify_reviews'
@@ -86,7 +71,6 @@ class ReviewShortcode {
 		$product_id = intval( $atts['product_id'] );
 		$shortcode_tags = $this->normalize_slug_csv( $atts['tags'] );
 		$shortcode_categories = $this->normalize_slug_csv( $atts['categories'] );
-		$shortcode_type_filter = $this->resolve_shortcode_type_filter( $raw_atts );
 		
 		// If product_id is not provided, try to get it from global product if on a single product page.
 		if ( 0 === $product_id ) {
@@ -104,7 +88,6 @@ class ReviewShortcode {
 			$template_settings,
 			$this->extract_template_settings_from_atts( $raw_atts )
 		);
-		$template_settings = $this->normalize_shortcode_template_selection( $template_settings );
 
 
 		$template = UGCIFY_PATH . 'templates/reviews-listing.php';
@@ -127,71 +110,11 @@ class ReviewShortcode {
 			wp_register_style( $style_handle, false ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters
 			wp_enqueue_style( $style_handle );
 			wp_add_inline_style( $style_handle, $dynamic_css );
-			printf(
-				'<style id="%1$s-inline-css">%2$s</style>',
-				esc_attr( $style_handle ),
-				wp_strip_all_tags( $dynamic_css ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			);
 		}
 		
 		// Extract variables to be available in the template.
 		include $template;
 		return ob_get_clean();
-	}
-
-	/**
-	 * Resolve effective type filter from shortcode attributes.
-	 *
-	 * @param array $atts Shortcode attributes.
-	 * @return string CSV of review types or empty string for no type filter.
-	 */
-	private function resolve_shortcode_type_filter( $atts ) {
-		$source_raw = $this->get_shortcode_att_value( $atts, 'source' );
-		$source     = sanitize_key( is_string( $source_raw ) ? $source_raw : 'all' );
-		if ( ! in_array( $source, array( 'all', 'social', 'manual' ), true ) ) {
-			$source = 'all';
-		}
-
-		$platforms_raw = $this->get_shortcode_att_value( $atts, 'platforms' );
-		$platforms     = $this->normalize_allowed_platform_csv( $platforms_raw );
-
-		if ( 'manual' === $source ) {
-			return implode( ',', self::MANUAL_TYPES );
-		}
-
-		if ( ! empty( $platforms ) ) {
-			return implode( ',', $platforms );
-		}
-
-		if ( 'social' === $source ) {
-			return implode( ',', self::SOCIAL_TYPES );
-		}
-
-		return '';
-	}
-
-	/**
-	 * Normalize a comma-separated platform list to allowed social platforms.
-	 *
-	 * @param mixed $raw Raw shortcode value.
-	 * @return array<int,string>
-	 */
-	private function normalize_allowed_platform_csv( $raw ) {
-		$values = $this->normalize_slug_csv( $raw );
-		if ( empty( $values ) ) {
-			return array();
-		}
-
-		$values = array_values(
-			array_filter(
-				$values,
-				function ( $value ) {
-					return in_array( $value, self::SOCIAL_TYPES, true );
-				}
-			)
-		);
-
-		return array_values( array_unique( $values ) );
 	}
 
 	/**
@@ -226,7 +149,6 @@ class ReviewShortcode {
 			// General.
 			'enableWidget'            => false,
 			'widgetType'              => 'grid',
-			'mediaMosaicStyle'        => 'grid',
 
 			// Header Area.
 			'showHeaderTitle'         => true,
@@ -234,8 +156,6 @@ class ReviewShortcode {
 			'titleFontWeight'         => '600',
 			'titleFontSize'           => 'medium',
 			'emptyReviewText'         => 'No customer review yet.',
-			'showMediaCarousel'       => true,
-			'mediaCarouselItemsToShow' => '10',
 
 			// Colors and Styles.
 			'primaryColor'            => '#201CFE',
@@ -248,30 +168,19 @@ class ReviewShortcode {
 			'filterStrokeColor'       => '#201CFE',
 			'filterIconColor'         => '#292D32',
 			'readMoreColor'           => '#000000',
-			'loadMoreTextColor'       => '#201CFE',
-			'loadMoreBgColor'         => '#FFFFFF',
-			'loadMoreBorderColor'     => '#201CFE',
 
 			// Review Section.
 			'reviewerNameFormat'      => 'full',
 			'reviewerNameFontSize'    => 'medium',
 			'showVerifiedCheck'       => true,
 			'showInfluencerBadge'     => true,
-			'showCustomerAvatar'      => true,
 			'reviewDateFormat'        => 'd M, Y',
 			'starRatingSize'          => 'medium',
 			'reviewTextSize'          => 'medium',
 			'reviewTextLength'        => 'large',
-			'showReviews'             => true,
 			'reviewCardBorderRadius'  => '10',
-			'testimonialQuoteSize'    => 'medium',
-			'testimonialQuoteColor'   => '#322EFE',
-			'testimonialQuoteOpacity' => '1',
 			'reviewColumn'            => '3',
 			'reviewsPerPage'          => '3',
-			'showLoadMoreButton'      => true,
-			'loadMoreTextSize'        => 'medium',
-			'loadMoreBorderRadius'    => '10',
 			'paginationType'          => 'page_number',
 
 			// Advanced.
@@ -291,7 +200,6 @@ class ReviewShortcode {
 			'tagStyle'                => 'pulsing_dot',
 			'directAddToCart'         => true,
 			// Interactions
-			'enableHelpfulVotes'      => false,
 			'enableUpvotes'           => false,
 			'socialShareButtons'      => false,
 			'customersAlsoBought'     => false,
@@ -306,9 +214,7 @@ class ReviewShortcode {
 	private function get_template_customization_settings() {
 		$defaults = self::get_default_template_customization_settings();
 
-		$gallery_settings = get_option( 'ugcify_review_template_settings', array() );
-		$active_id        = isset( $gallery_settings['activeTemplateId'] ) ? sanitize_key( (string) $gallery_settings['activeTemplateId'] ) : '';
-		$saved            = get_option( 'ugcify_template_customization', array() );
+		$saved = get_option( 'ugcify_template_customization', array() );
 		if ( is_array( $saved ) ) {
 			unset( $saved['tagStyle'] );
 		}
@@ -319,58 +225,18 @@ class ReviewShortcode {
 			$settings = $defaults;
 		}
 
-		if ( 'card_carousel' === $active_id ) {
-			$card_carousel_saved = get_option( 'ugcify_template_customization_card_carousel', array() );
-			if ( is_array( $card_carousel_saved ) ) {
-				unset( $card_carousel_saved['tagStyle'] );
-			}
-			$settings = array_merge(
-				$settings,
-				is_array( $card_carousel_saved ) ? $card_carousel_saved : array()
-			);
-		}
-
-		if ( 'testimonial_carousel' === $active_id ) {
-			$testimonial_saved = get_option( 'ugcify_template_customization_testimonial_carousel', array() );
-			if ( is_array( $testimonial_saved ) ) {
-				unset( $testimonial_saved['tagStyle'] );
-			}
-			$settings = array_merge(
-				$settings,
-				array(
-					'reviewColumn'   => '2',
-					'reviewsPerPage' => '2',
-				),
-				is_array( $testimonial_saved ) ? $testimonial_saved : array()
-			);
-		}
-
-		if ( 'media_mosaic' === $active_id ) {
-			$media_mosaic_saved = get_option( 'ugcify_template_customization_media_mosaic', array() );
-			if ( is_array( $media_mosaic_saved ) ) {
-				unset( $media_mosaic_saved['tagStyle'] );
-			}
-			$settings = array_merge(
-				$settings,
-				is_array( $media_mosaic_saved ) ? $media_mosaic_saved : array()
-			);
-		}
-
 		// Gallery template selection overrides widgetType.
 		// Maps activeTemplateId → widgetType so enabling a gallery template
 		// immediately takes effect on the frontend without a separate setting.
 		$gallery_template_map = array(
-			'reels'                  => 'reels',
-			'gallery'                => 'gallery',
-			'card_carousel'          => 'card_carousel',
-			'media_mosaic'           => 'media_mosaic',
-			'testimonial_carousel'   => 'testimonial_carousel',
+			'reels' => 'reels',
 		);
+
+		$gallery_settings = get_option( 'ugcify_review_template_settings', array() );
+		$active_id        = isset( $gallery_settings['activeTemplateId'] ) ? $gallery_settings['activeTemplateId'] : '';
 
 		if ( '' !== $active_id && isset( $gallery_template_map[ $active_id ] ) ) {
 			$settings['widgetType'] = $gallery_template_map[ $active_id ];
-		} elseif ( in_array( $settings['widgetType'], array( 'gallery', 'reels', 'media_mosaic', 'testimonial_carousel' ), true ) ) {
-			$settings['widgetType'] = 'masonry' === ( $settings['gridStyle'] ?? '' ) ? 'masonry' : 'grid';
 		}
 
 		// When reels is active, merge reels-specific settings so the template can
@@ -397,7 +263,6 @@ class ReviewShortcode {
 			'communityTitle'     => 'Community Reviews',
 			'communitySubtitle'  => 'See what our customers are saying',
 			'showShareBtn'       => true,
-			'enableHelpfulVotes' => false,
 			'reviewerNameFormat' => 'first_last_initial',
 			'reviewDateFormat'   => 'd M, Y',
 			'showVerifiedCheck'  => true,
@@ -427,43 +292,6 @@ class ReviewShortcode {
 	}
 
 	/**
-	 * Normalize explicit template selections passed by builders.
-	 *
-	 * @param array $settings Template settings.
-	 * @return array
-	 */
-	private function normalize_shortcode_template_selection( $settings ) {
-		if ( ! is_array( $settings ) ) {
-			return array();
-		}
-
-		$block_template = ! empty( $settings['blockTemplate'] ) ? sanitize_key( (string) $settings['blockTemplate'] ) : '';
-
-		if ( 'carousel' === $block_template ) {
-			$settings['widgetType'] = 'gallery';
-			unset( $settings['mediaMosaicStyle'] );
-			return $settings;
-		}
-
-		if ( in_array( $block_template, array( 'card_carousel', 'media_mosaic', 'testimonial_carousel' ), true ) ) {
-			$settings['widgetType'] = $block_template;
-			return $settings;
-		}
-
-		if ( 'reels' === $block_template ) {
-			$settings['widgetType'] = 'reels';
-			return $settings;
-		}
-
-		if ( 'minimal_gallery' === $block_template ) {
-			$widget_type = ! empty( $settings['widgetType'] ) ? sanitize_key( (string) $settings['widgetType'] ) : 'grid';
-			$settings['widgetType'] = in_array( $widget_type, array( 'grid', 'masonry', 'slider' ), true ) ? $widget_type : 'grid';
-		}
-
-		return $settings;
-	}
-
-	/**
 	 * Generate dynamic CSS for template customization.
 	 *
 	 * Returns only the CSS rules string (no wrapping <style> tag).
@@ -481,30 +309,6 @@ class ReviewShortcode {
 		}
 
 		$css = '';
-		$widget_type_for_css = ! empty( $settings['widgetType'] ) ? sanitize_key( (string) $settings['widgetType'] ) : 'grid';
-		$css_variables = array(
-			'primaryColor'        => '--ugcify-primary-color',
-			'titleColor'          => '--ugcify-title-color',
-			'bodyFontColor'       => '--ugcify-body-color',
-			'cardBgColor'         => '--ugcify-card-background',
-			'buttonTextColor'     => '--ugcify-button-text-color',
-			'filterFillColor'     => '--ugcify-filter-background',
-			'filterStrokeColor'   => '--ugcify-filter-border-color',
-			'filterIconColor'     => '--ugcify-filter-icon-color',
-			'readMoreColor'       => '--ugcify-read-more-color',
-			'loadMoreTextColor'   => '--ugcify-load-more-text-color',
-			'loadMoreBgColor'     => '--ugcify-load-more-background',
-			'loadMoreBorderColor' => '--ugcify-load-more-border-color',
-		);
-		$variable_declarations = '';
-		foreach ( $css_variables as $setting_key => $variable_name ) {
-			if ( ! empty( $settings[ $setting_key ] ) ) {
-				$variable_declarations .= $variable_name . ':' . esc_attr( $settings[ $setting_key ] ) . ';';
-			}
-		}
-		if ( '' !== $variable_declarations ) {
-			$css .= $scope . '{' . $variable_declarations . '}';
-		}
 
 		// Font sizes mapping for titles.
 		$title_font_sizes = array(
@@ -551,7 +355,7 @@ class ReviewShortcode {
 		}
 
 		// Card background color.
-		if ( 'gallery' !== $widget_type_for_css && ! empty( $settings['cardBgColor'] ) ) {
+		if ( ! empty( $settings['cardBgColor'] ) ) {
 			$css .= $scope . ' .ugcify-review-card { background-color: ' . esc_attr( $settings['cardBgColor'] ) . ' !important; }';
 		}
 
@@ -576,68 +380,23 @@ class ReviewShortcode {
 		}
 
 		// Review card border radius.
-		if ( 'gallery' !== $widget_type_for_css && ! empty( $settings['reviewCardBorderRadius'] ) ) {
+		if ( ! empty( $settings['reviewCardBorderRadius'] ) ) {
 			$css .= $scope . ' .ugcify-review-card { border-radius: ' . esc_attr( $settings['reviewCardBorderRadius'] ) . 'px !important; }';
 		}
 
 		// Grid/Masonry columns and layout.
-		if ( 'gallery' !== $widget_type_for_css && ! empty( $settings['reviewColumn'] ) ) {
-			$columns        = max( 1, min( 6, intval( $settings['reviewColumn'] ) ) );
-			$tablet_columns = min( 2, $columns );
-			$widget_type = $widget_type_for_css;
+		if ( ! empty( $settings['reviewColumn'] ) ) {
+			$columns = intval( $settings['reviewColumn'] );
+			$widget_type = ! empty( $settings['widgetType'] ) ? $settings['widgetType'] : 'grid';
 			
 			if ( 'masonry' === $widget_type ) {
 				$css .= $scope . ' .ugcify-reviews-grid.ugcify-layout-masonry { column-count: ' . esc_attr( $columns ) . ' !important; display: block !important; }';
-				$css .= '@media (max-width: 768px) {' . $scope . ' .ugcify-reviews-grid.ugcify-layout-masonry { column-count: ' . esc_attr( $tablet_columns ) . ' !important; }}';
-				$css .= '@media (max-width: 640px) {' . $scope . ' .ugcify-reviews-grid.ugcify-layout-masonry { column-count: 1 !important; }}';
-				$css .= '@container (max-width: 640px) {' . $scope . ' .ugcify-reviews-grid.ugcify-layout-masonry { column-count: 1 !important; }}';
 				$css .= $scope . ' .ugcify-reviews-grid.ugcify-layout-masonry .ugcify-review-card { break-inside: avoid !important; margin-bottom: 30px !important; display: inline-block !important; width: 100% !important; }';
 			} elseif ( 'list' === $widget_type ) {
 				$css .= $scope . ' .ugcify-reviews-grid.ugcify-layout-list { display: flex !important; flex-direction: column !important; gap: 20px !important; }';
 				$css .= $scope . ' .ugcify-reviews-grid.ugcify-layout-list .ugcify-review-card { width: 100% !important; }';
-			} elseif ( 'card_carousel' === $widget_type ) {
-				$css .= $scope . ' .ugcify-reviews-grid.ugcify-layout-card-carousel { grid-template-columns: repeat(' . esc_attr( $columns ) . ', minmax(0, 1fr)) !important; }';
-				$css .= '@media (max-width: 1024px) {' . $scope . ' .ugcify-reviews-grid.ugcify-layout-card-carousel { grid-template-columns: repeat(' . esc_attr( $tablet_columns ) . ', minmax(0, 1fr)) !important; }}';
-				$css .= '@media (max-width: 640px) {' . $scope . ' .ugcify-reviews-grid.ugcify-layout-card-carousel { grid-template-columns: 1fr !important; }}';
-				$css .= '@container (max-width: 640px) {' . $scope . ' .ugcify-reviews-grid.ugcify-layout-card-carousel { grid-template-columns: 1fr !important; }}';
-				$css .= $scope . ' .ugcify-review-card.ugcify-card-carousel-card .ugcify-card-media { aspect-ratio: 1 / 1 !important; height: auto !important; }';
-				$css .= $scope . ' .ugcify-review-card.ugcify-card-carousel-card .ugcify-card-content, ' . $scope . ' .ugcify-review-card.ugcify-card-carousel-card .ugcify-card-text, ' . $scope . ' .ugcify-review-card.ugcify-card-carousel-card .ugcify-card-date { text-align: center !important; }';
-				$css .= $scope . ' .ugcify-review-card.ugcify-card-carousel-card .ugcify-card-rating { justify-content: center !important; margin: 20px 0 14px !important; }';
-				$css .= $scope . ' .ugcify-review-card.ugcify-card-carousel-card .ugcify-card-author { justify-content: center !important; }';
-			} elseif ( 'testimonial_carousel' === $widget_type ) {
-				$css .= $scope . ' .ugcify-reviews-grid.ugcify-layout-testimonial-carousel { grid-template-columns: repeat(' . esc_attr( $columns ) . ', minmax(0, 1fr)) !important; }';
-				$css .= '@media (max-width: 1024px) {' . $scope . ' .ugcify-reviews-grid.ugcify-layout-testimonial-carousel { grid-template-columns: repeat(' . esc_attr( $tablet_columns ) . ', minmax(0, 1fr)) !important; }}';
-				$css .= '@media (max-width: 640px) {' . $scope . ' .ugcify-reviews-grid.ugcify-layout-testimonial-carousel { grid-template-columns: 1fr !important; }}';
-				$css .= '@container (max-width: 640px) {' . $scope . ' .ugcify-reviews-grid.ugcify-layout-testimonial-carousel { grid-template-columns: 1fr !important; }}';
-				$css .= $scope . ' .ugcify-review-card.ugcify-testimonial-carousel-card { background-color: ' . esc_attr( $settings['cardBgColor'] ?? '#FFFFFF' ) . ' !important; border-radius: ' . esc_attr( isset( $settings['reviewCardBorderRadius'] ) ? intval( $settings['reviewCardBorderRadius'] ) : 10 ) . 'px !important; }';
-				$css .= $scope . ' .ugcify-review-card.ugcify-testimonial-carousel-card, ' . $scope . ' .ugcify-review-card.ugcify-testimonial-carousel-card .ugcify-card-text, ' . $scope . ' .ugcify-review-card.ugcify-testimonial-carousel-card .ugcify-card-date { text-align: center !important; }';
-				$css .= $scope . ' .ugcify-review-card.ugcify-testimonial-carousel-card .ugcify-card-rating, ' . $scope . ' .ugcify-review-card.ugcify-testimonial-carousel-card .ugcify-card-author { justify-content: center !important; }';
-				if ( ! empty( $settings['primaryColor'] ) ) {
-					$css .= $scope . ' .ugcify-testimonial-nav { color: ' . esc_attr( $settings['primaryColor'] ) . ' !important; }';
-				}
-			} elseif ( 'media_mosaic' === $widget_type ) {
-				$media_mosaic_style = isset( $settings['mediaMosaicStyle'] ) ? sanitize_key( (string) $settings['mediaMosaicStyle'] ) : 'grid';
-				if ( 'masonry' === $media_mosaic_style ) {
-					$css .= $scope . ' .ugcify-reviews-grid.ugcify-layout-media-mosaic { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; grid-auto-flow: row !important; grid-auto-rows: 8px !important; align-items: start !important; }';
-					$css .= $scope . ' .ugcify-review-card.ugcify-media-mosaic-card { grid-row-end: span var(--ugcify-mosaic-row-span, 32) !important; }';
-					$css .= '@media (max-width: 1024px) {' . $scope . ' .ugcify-reviews-grid.ugcify-layout-media-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }}';
-					$css .= '@media (max-width: 640px) {' . $scope . ' .ugcify-reviews-grid.ugcify-layout-media-mosaic { grid-template-columns: 1fr !important; }}';
-					$css .= '@container (max-width: 640px) {' . $scope . ' .ugcify-reviews-grid.ugcify-layout-media-mosaic { grid-template-columns: 1fr !important; }}';
-				} else {
-					$css .= $scope . ' .ugcify-reviews-grid.ugcify-layout-media-mosaic { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; }';
-					$css .= '@media (max-width: 1024px) {' . $scope . ' .ugcify-reviews-grid.ugcify-layout-media-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }}';
-					$css .= '@media (max-width: 640px) {' . $scope . ' .ugcify-reviews-grid.ugcify-layout-media-mosaic { grid-template-columns: 1fr !important; }}';
-					$css .= '@container (max-width: 640px) {' . $scope . ' .ugcify-reviews-grid.ugcify-layout-media-mosaic { grid-template-columns: 1fr !important; }}';
-				}
-				$css .= $scope . ' .ugcify-review-card.ugcify-media-mosaic-card { background-color: ' . esc_attr( $settings['cardBgColor'] ?? '#FFFFFF' ) . ' !important; border-radius: ' . esc_attr( isset( $settings['reviewCardBorderRadius'] ) ? intval( $settings['reviewCardBorderRadius'] ) : 10 ) . 'px !important; }';
-				$css .= $scope . ' .ugcify-review-card.ugcify-media-mosaic-card .ugcify-card-author, ' . $scope . ' .ugcify-review-card.ugcify-media-mosaic-card .ugcify-card-author-main { align-items: flex-start !important; }';
-				$css .= $scope . ' .ugcify-review-card.ugcify-media-mosaic-card .ugcify-card-date, ' . $scope . ' .ugcify-review-card.ugcify-media-mosaic-card .ugcify-card-text { text-align: left !important; }';
-				$css .= $scope . ' .ugcify-review-card.ugcify-media-mosaic-card .ugcify-card-rating { justify-content: flex-start !important; margin-top: 6px !important; }';
 			} else {
 				$css .= $scope . ' .ugcify-reviews-grid { grid-template-columns: repeat(' . esc_attr( $columns ) . ', 1fr) !important; }';
-				$css .= '@media (max-width: 768px) {' . $scope . ' .ugcify-reviews-grid { grid-template-columns: repeat(' . esc_attr( $tablet_columns ) . ', 1fr) !important; }}';
-				$css .= '@media (max-width: 640px) {' . $scope . ' .ugcify-reviews-grid { grid-template-columns: 1fr !important; }}';
-				$css .= '@container (max-width: 640px) {' . $scope . ' .ugcify-reviews-grid { grid-template-columns: 1fr !important; }}';
 			}
 		}
 
@@ -692,12 +451,7 @@ class ReviewShortcode {
 
 		$boolean_keys = array(
 			'showHeaderTitle',
-			'showCustomerAvatar',
 			'showVerifiedCheck',
-			'showInfluencerBadge',
-			'showReviews',
-			'showLoadMoreButton',
-			'showMediaCarousel',
 			'lazyLoadImages',
 			'autoplayVideo',
 			'enableLightbox',
@@ -754,9 +508,6 @@ class ReviewShortcode {
 			strtolower( $canonical_key ),
 			strtolower( preg_replace( '/([a-z])([A-Z])/', '$1_$2', $canonical_key ) ),
 		);
-		if ( 'blockTemplate' === $canonical_key ) {
-			$aliases[] = 'template';
-		}
 		$aliases = array_values( array_unique( array_filter( $aliases ) ) );
 
 		foreach ( $aliases as $alias ) {

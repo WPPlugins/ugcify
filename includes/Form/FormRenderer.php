@@ -85,40 +85,12 @@ class FormRenderer {
 		if ( ! $this->should_load_form() ) {
 			return;
 		}
-		$script_file       = UGCIFY_PATH . 'assets/frontend/review-form.js';
-		$script_asset_file = UGCIFY_PATH . 'assets/frontend/review-form.asset.php';
-		$script_asset      = array(
-			'dependencies' => array(),
-			'version'      => file_exists( $script_file ) ? (string) filemtime( $script_file ) : UGCIFY_VERSION,
-		);
-		if ( file_exists( $script_asset_file ) ) {
-			$loaded_asset = require $script_asset_file;
-			if ( is_array( $loaded_asset ) ) {
-				$script_asset = array_merge( $script_asset, $loaded_asset );
-			}
-		}
-
-		$style_file       = UGCIFY_PATH . 'assets/frontend/styles.css';
-		$style_asset_file = UGCIFY_PATH . 'assets/frontend/styles.asset.php';
-		$style_asset      = array(
-			'version' => file_exists( $style_file ) ? (string) filemtime( $style_file ) : UGCIFY_VERSION,
-		);
-		if ( file_exists( $style_asset_file ) ) {
-			$loaded_asset = require $style_asset_file;
-			if ( is_array( $loaded_asset ) ) {
-				$style_asset = array_merge( $style_asset, $loaded_asset );
-			}
-		}
-		if ( file_exists( $style_file ) ) {
-			$style_asset['version'] = (string) filemtime( $style_file );
-		}
-
 		// Enqueue review form script (vanilla JS).
 		wp_enqueue_script(
 			'ugcify-review-form',
 			UGCIFY_URL . 'assets/frontend/review-form.js',
-			$script_asset['dependencies'],
-			$script_asset['version'],
+			array(), // No React dependencies!
+			UGCIFY_VERSION,
 			true
 		);
 
@@ -127,7 +99,7 @@ class FormRenderer {
 			'ugcify-review-form',
 			UGCIFY_URL . 'assets/frontend/styles.css',
 			array(),
-			$style_asset['version']
+			UGCIFY_VERSION
 		);
 
 		// Get settings.

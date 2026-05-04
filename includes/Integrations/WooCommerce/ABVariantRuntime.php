@@ -145,12 +145,8 @@ class ABVariantRuntime {
 			'variant'                => isset( $context['variant'] ) ? sanitize_key( (string) $context['variant'] ) : 'original',
 			'can_override_images'    => ! empty( $context['can_override_images'] ),
 			'featured_attachment_id' => isset( $context['featured_attachment_id'] ) ? absint( $context['featured_attachment_id'] ) : 0,
-			'featured_image_url'     => isset( $context['featured_image_url'] ) ? esc_url_raw( (string) $context['featured_image_url'] ) : '',
 			'gallery_attachment_ids' => isset( $context['gallery_attachment_ids'] ) && is_array( $context['gallery_attachment_ids'] )
 				? array_values( array_filter( array_map( 'absint', $context['gallery_attachment_ids'] ) ) )
-				: array(),
-			'gallery_image_urls'     => isset( $context['gallery_image_urls'] ) && is_array( $context['gallery_image_urls'] )
-				? array_values( array_filter( array_map( 'esc_url_raw', $context['gallery_image_urls'] ) ) )
 				: array(),
 		);
 	}
@@ -164,7 +160,7 @@ class ABVariantRuntime {
 	 */
 	public function resolve_widget_type( $product_id, $fallback_widget_type ) {
 		$fallback_widget_type = sanitize_key( (string) $fallback_widget_type );
-		if ( ! in_array( $fallback_widget_type, array( 'grid', 'masonry', 'slider', 'list', 'reels', 'gallery', 'card_carousel', 'media_mosaic', 'testimonial_carousel' ), true ) ) {
+		if ( ! in_array( $fallback_widget_type, array( 'grid', 'masonry', 'slider', 'list', 'reels' ), true ) ) {
 			$fallback_widget_type = 'grid';
 		}
 
@@ -194,7 +190,7 @@ class ABVariantRuntime {
 		}
 
 		$gallery_layout = sanitize_key( isset( $variation_defaults['gallery_layout'] ) ? (string) $variation_defaults['gallery_layout'] : '' );
-		if ( in_array( $gallery_layout, array( 'grid', 'masonry', 'slider', 'gallery', 'reels', 'card_carousel', 'media_mosaic', 'testimonial_carousel' ), true ) ) {
+		if ( in_array( $gallery_layout, array( 'grid', 'masonry', 'slider' ), true ) ) {
 			return $gallery_layout;
 		}
 
@@ -263,15 +259,11 @@ class ABVariantRuntime {
 			'tab_key'                => '',
 			'can_override_images'    => false,
 			'featured_attachment_id' => 0,
-			'featured_image_url'     => '',
 			'gallery_attachment_ids' => array(),
-			'gallery_image_urls'     => array(),
 		);
 
 		// Avoid AB assignment writes in wp-admin screens, but keep AJAX/REST requests supported.
-		$is_rest_request = ( defined( 'REST_REQUEST' ) && REST_REQUEST )
-			|| ( function_exists( 'wp_is_json_request' ) && wp_is_json_request() );
-		if ( is_admin() && ! wp_doing_ajax() && ! $is_rest_request ) {
+		if ( is_admin() && ! wp_doing_ajax() && ! ( function_exists( 'wp_is_json_request' ) && wp_is_json_request() ) ) {
 			$this->ab_runtime_context[ $product_id ] = $context;
 			return $context;
 		}
@@ -319,13 +311,12 @@ class ABVariantRuntime {
 		$featured_url = isset( $variation2_images[0]['url'] ) ? esc_url_raw( (string) $variation2_images[0]['url'] ) : '';
 		$featured_id  = $featured_url ? absint( attachment_url_to_postid( $featured_url ) ) : 0;
 
-		if ( '' === $featured_url ) {
+		if ( $featured_id < 1 ) {
 			$this->ab_runtime_context[ $product_id ] = $context;
 			return $context;
 		}
 
-		$gallery_ids  = array();
-		$gallery_urls = array();
+		$gallery_ids = array();
 		if ( count( $variation2_images ) > 1 ) {
 			foreach ( array_slice( $variation2_images, 1 ) as $variation_image ) {
 				$image_url = '';
@@ -337,7 +328,6 @@ class ABVariantRuntime {
 					continue;
 				}
 
-				$gallery_urls[] = $image_url;
 				$attachment_id = absint( attachment_url_to_postid( $image_url ) );
 				if ( $attachment_id > 0 ) {
 					$gallery_ids[] = $attachment_id;
@@ -346,9 +336,7 @@ class ABVariantRuntime {
 		}
 
 		$context['featured_attachment_id'] = $featured_id;
-		$context['featured_image_url']     = $featured_url;
 		$context['gallery_attachment_ids'] = array_values( array_unique( $gallery_ids ) );
-		$context['gallery_image_urls']     = array_values( array_unique( $gallery_urls ) );
 		$context['can_override_images']    = true;
 
 		$this->ab_runtime_context[ $product_id ] = $context;

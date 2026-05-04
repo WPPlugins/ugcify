@@ -143,27 +143,15 @@ class AnalyticsAPI extends WP_REST_Controller {
 	/**
 	 * Validate YYYY-MM-DD date string.
 	 *
-	 * @param mixed           $value   Raw param value.
-	 * @param WP_REST_Request $request Request object.
-	 * @param string          $param   Param name.
+	 * @param mixed $value Raw param value.
 	 * @return bool
 	 */
-	public function validate_date_param( $value, $request, $param ) {
-		unset( $request, $param );
-
+	public function validate_date_param( $value ) {
 		if ( null === $value || '' === $value ) {
 			return true;
 		}
 
-		$value = (string) $value;
-
-		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $value ) ) {
-			return false;
-		}
-
-		$date = \DateTime::createFromFormat( 'Y-m-d', $value );
-
-		return $date instanceof \DateTime && $date->format( 'Y-m-d' ) === $value;
+		return (bool) preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $value );
 	}
 
 	// ─────────────────────────────────────────────────────────────────
@@ -490,10 +478,7 @@ class AnalyticsAPI extends WP_REST_Controller {
 	}
 
 	/**
-	 * Build chart data (views + clicks) for the given date range.
-	 *
-	 * Short ranges are returned daily. Larger ranges are aggregated monthly so
-	 * the dashboard chart remains readable and representative.
+	 * Build daily chart data (views + clicks) for the given date range.
 	 *
 	 * @param string $start_date YYYY-MM-DD.
 	 * @param string $end_date   YYYY-MM-DD.
@@ -521,49 +506,6 @@ class AnalyticsAPI extends WP_REST_Controller {
 			ARRAY_A
 		);
 
-		$start_ts    = strtotime( $start_date );
-		$end_ts      = strtotime( $end_date );
-		$period_days = (int) round( ( $end_ts - $start_ts ) / DAY_IN_SECONDS ) + 1;
-
-		// For large ranges, aggregate by month instead of plotting dense daily points.
-		if ( $period_days > 62 ) {
-			$monthly_map = array();
-
-			foreach ( (array) $rows as $row ) {
-				$month_key = substr( (string) $row['event_date'], 0, 7 );
-				if ( ! isset( $monthly_map[ $month_key ] ) ) {
-					$monthly_map[ $month_key ] = array( 'views' => 0, 'clicks' => 0 );
-				}
-
-				if ( 'view' === $row['event_type'] ) {
-					$monthly_map[ $month_key ]['views'] += (int) $row['cnt'];
-				} elseif ( 'click' === $row['event_type'] ) {
-					$monthly_map[ $month_key ]['clicks'] += (int) $row['cnt'];
-				}
-			}
-
-			$result          = array();
-			$cursor_month_ts = strtotime( gmdate( 'Y-m-01', $start_ts ) );
-			$end_month_ts    = strtotime( gmdate( 'Y-m-01', $end_ts ) );
-			$max_months      = 36;
-			$month_idx       = 0;
-
-			while ( $cursor_month_ts <= $end_month_ts && $month_idx < $max_months ) {
-				$month_key = gmdate( 'Y-m', $cursor_month_ts );
-				$result[]  = array(
-					'date'   => $month_key . '-01',
-					'label'  => gmdate( 'M Y', $cursor_month_ts ),
-					'views'  => isset( $monthly_map[ $month_key ] ) ? $monthly_map[ $month_key ]['views'] : 0,
-					'clicks' => isset( $monthly_map[ $month_key ] ) ? $monthly_map[ $month_key ]['clicks'] : 0,
-				);
-
-				$cursor_month_ts = strtotime( '+1 month', $cursor_month_ts );
-				++$month_idx;
-			}
-
-			return $result;
-		}
-
 		// Build a map date => {views, clicks}.
 		$map = array();
 		foreach ( (array) $rows as $row ) {
@@ -580,7 +522,8 @@ class AnalyticsAPI extends WP_REST_Controller {
 
 		// Fill every day in the range so the chart has no gaps.
 		$result    = array();
-		$cursor    = $start_ts;
+		$cursor    = strtotime( $start_date );
+		$end_ts    = strtotime( $end_date );
 		$day_names = array( 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat' );
 
 		// Limit to 90 days to keep response size reasonable.
@@ -593,6 +536,7 @@ class AnalyticsAPI extends WP_REST_Controller {
 			$month_day   = gmdate( 'M j', $cursor );
 
 			// Use day-of-week labels when range ≤ 7 days, otherwise short date.
+			$period_days = (int) round( ( $end_ts - strtotime( $start_date ) ) / DAY_IN_SECONDS ) + 1;
 			$label       = $period_days <= 7 ? $day_names[ $day_of_week ] : $month_day;
 
 			$result[] = array(

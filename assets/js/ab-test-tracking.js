@@ -33,34 +33,7 @@
 		formData.append('product_id', data.productId);
 		formData.append('variant', data.variant);
 
-		if (navigator.sendBeacon && navigator.sendBeacon(ajaxUrl, formData)) {
-			return;
-		}
-
-		if (window.fetch) {
-			window.fetch(ajaxUrl, {
-				method: 'POST',
-				body: formData,
-				credentials: 'same-origin',
-				keepalive: true
-			}).catch(function() {});
-		}
-	}
-
-	/**
-	 * Normalize a URL for click matching.
-	 *
-	 * @param {string} url URL to normalize.
-	 * @return {string} Normalized URL.
-	 */
-	function normalizeUrl(url) {
-		try {
-			var parsed = new URL(url, window.location.href);
-			parsed.hash = '';
-			return parsed.href.replace(/\/$/, '');
-		} catch (error) {
-			return String(url || '').replace(/#.*$/, '').replace(/\/$/, '');
-		}
+		navigator.sendBeacon && navigator.sendBeacon(ajaxUrl, formData);
 	}
 
 	/**
@@ -97,7 +70,7 @@
 			return;
 		}
 
-		var markers = document.querySelectorAll('.ugcify-ab-shop-click-marker');
+		var markers = document.querySelectorAll('.ugc-ab-shop-click-marker');
 		if (!markers.length) {
 			return;
 		}
@@ -108,7 +81,7 @@
 			var productUrl = marker.getAttribute('data-product-url');
 			var trackingData = getTrackingDataFromMarker(marker);
 			if (productUrl && trackingData) {
-				productTrackingMap[normalizeUrl(productUrl)] = trackingData;
+				productTrackingMap[productUrl] = trackingData;
 			}
 		});
 
@@ -121,7 +94,7 @@
 				return;
 			}
 
-			var href = normalizeUrl(link.href || link.getAttribute('href'));
+			var href = link.getAttribute('href');
 			if (!href || !productTrackingMap[href]) {
 				return;
 			}
@@ -139,7 +112,7 @@
 			return;
 		}
 
-		var marker = document.querySelector('.ugcify-ab-product-marker');
+		var marker = document.querySelector('.ugc-ab-product-marker');
 		var trackingData = getTrackingDataFromMarker(marker);
 
 		if (!trackingData) {
@@ -147,11 +120,9 @@
 		}
 
 		// Track add-to-cart via AJAX
-		if (window.jQuery) {
-			window.jQuery(document).on('added_to_cart', function() {
-				sendTrackingRequest(productPageAddToCartAction, trackingData);
-			});
-		}
+		jQuery(document).on('added_to_cart', function() {
+			sendTrackingRequest(productPageAddToCartAction, trackingData);
+		});
 
 		// Track add-to-cart via form submission (fallback)
 		document.addEventListener('submit', function(e) {
@@ -171,11 +142,7 @@
 		}
 
 		// Track add-to-cart via AJAX on shop pages
-		if (!window.jQuery) {
-			return;
-		}
-
-		window.jQuery(document).on('added_to_cart', function(event, fragments, cartHash, button) {
+		jQuery(document).on('added_to_cart', function(event, fragments, cartHash, button) {
 			if (!button) {
 				return;
 			}
@@ -186,7 +153,7 @@
 				return;
 			}
 
-			var marker = productContainer.querySelector('.ugcify-ab-shop-click-marker');
+			var marker = productContainer.querySelector('.ugc-ab-shop-click-marker');
 			var trackingData = getTrackingDataFromMarker(marker);
 
 			if (trackingData) {
@@ -203,7 +170,7 @@
 			return;
 		}
 
-		var marker = document.querySelector('.ugcify-ab-product-marker');
+		var marker = document.querySelector('.ugc-ab-product-marker');
 		var trackingData = getTrackingDataFromMarker(marker);
 
 		if (!trackingData) {

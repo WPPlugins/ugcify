@@ -4,24 +4,12 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit31e29d209c785969adc333478a42c397
+class ComposerStaticInit5275d5a073272e0e1cd82b823ec64e98
 {
-    public static $files = array (
-        'aed659f3655c497c30e044c41fa917c6' => __DIR__ . '/..' . '/linno/telemetry/src/helpers.php',
-    );
-
     public static $prefixLengthsPsr4 = array (
         'U' =>
         array (
             'Ugcify\\' => 7,
-        ),
-        'P' =>
-        array (
-            'PostHog\\' => 8,
-        ),
-        'L' =>
-        array (
-            'LinnoSDK\\Telemetry\\' => 19,
         ),
         'C' =>
         array (
@@ -33,14 +21,6 @@ class ComposerStaticInit31e29d209c785969adc333478a42c397
         'Ugcify\\' =>
         array (
             0 => __DIR__ . '/../..' . '/includes',
-        ),
-        'PostHog\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/posthog/posthog-php/lib',
-        ),
-        'LinnoSDK\\Telemetry\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/linno/telemetry/src',
         ),
         'Composer\\Installers\\' =>
         array (
@@ -149,50 +129,20 @@ class ComposerStaticInit31e29d209c785969adc333478a42c397
         'Composer\\Installers\\YawikInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/YawikInstaller.php',
         'Composer\\Installers\\ZendInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/ZendInstaller.php',
         'Composer\\Installers\\ZikulaInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/ZikulaInstaller.php',
-        'LinnoSDK\\Telemetry\\Client' => __DIR__ . '/..' . '/linno/telemetry/src/Client.php',
-        'LinnoSDK\\Telemetry\\Consent' => __DIR__ . '/..' . '/linno/telemetry/src/Consent.php',
-        'LinnoSDK\\Telemetry\\Deactivation' => __DIR__ . '/..' . '/linno/telemetry/src/Deactivation.php',
-        'LinnoSDK\\Telemetry\\Drivers\\DriverInterface' => __DIR__ . '/..' . '/linno/telemetry/src/Drivers/DriverInterface.php',
-        'LinnoSDK\\Telemetry\\Drivers\\NullDriver' => __DIR__ . '/..' . '/linno/telemetry/src/Drivers/NullDriver.php',
-        'LinnoSDK\\Telemetry\\Drivers\\OpenPanelDriver' => __DIR__ . '/..' . '/linno/telemetry/src/Drivers/OpenPanelDriver.php',
-        'LinnoSDK\\Telemetry\\Drivers\\PostHogDriver' => __DIR__ . '/..' . '/linno/telemetry/src/Drivers/PostHogDriver.php',
-        'LinnoSDK\\Telemetry\\EventDispatcher' => __DIR__ . '/..' . '/linno/telemetry/src/EventDispatcher.php',
-        'LinnoSDK\\Telemetry\\Helpers\\Utils' => __DIR__ . '/..' . '/linno/telemetry/src/Helpers/Utils.php',
-        'LinnoSDK\\Telemetry\\Queue' => __DIR__ . '/..' . '/linno/telemetry/src/Queue.php',
-        'LinnoSDK\\Telemetry\\ReviewPrompt' => __DIR__ . '/..' . '/linno/telemetry/src/ReviewPrompt.php',
-        'LinnoSDK\\Telemetry\\TriggerManager' => __DIR__ . '/..' . '/linno/telemetry/src/TriggerManager.php',
-        'PostHog\\Client' => __DIR__ . '/..' . '/posthog/posthog-php/lib/Client.php',
-        'PostHog\\Consumer' => __DIR__ . '/..' . '/posthog/posthog-php/lib/Consumer.php',
-        'PostHog\\Consumer\\File' => __DIR__ . '/..' . '/posthog/posthog-php/lib/Consumer/File.php',
-        'PostHog\\Consumer\\ForkCurl' => __DIR__ . '/..' . '/posthog/posthog-php/lib/Consumer/ForkCurl.php',
-        'PostHog\\Consumer\\LibCurl' => __DIR__ . '/..' . '/posthog/posthog-php/lib/Consumer/LibCurl.php',
-        'PostHog\\Consumer\\Socket' => __DIR__ . '/..' . '/posthog/posthog-php/lib/Consumer/Socket.php',
-        'PostHog\\HttpClient' => __DIR__ . '/..' . '/posthog/posthog-php/lib/HttpClient.php',
-        'PostHog\\HttpResponse' => __DIR__ . '/..' . '/posthog/posthog-php/lib/HttpResponse.php',
-        'PostHog\\PostHog' => __DIR__ . '/..' . '/posthog/posthog-php/lib/PostHog.php',
-        'PostHog\\QueueConsumer' => __DIR__ . '/..' . '/posthog/posthog-php/lib/QueueConsumer.php',
-        'Ugcify\\AI\\AIJobRepository' => __DIR__ . '/../..' . '/includes/AI/AIJobRepository.php',
-        'Ugcify\\AI\\AIProviderFactory' => __DIR__ . '/../..' . '/includes/AI/AIProviderFactory.php',
-        'Ugcify\\AI\\AIProviderInterface' => __DIR__ . '/../..' . '/includes/AI/AIProviderInterface.php',
-        'Ugcify\\AI\\AISettings' => __DIR__ . '/../..' . '/includes/AI/AISettings.php',
-        'Ugcify\\AI\\AbstractAIProvider' => __DIR__ . '/../..' . '/includes/AI/AbstractAIProvider.php',
-        'Ugcify\\AI\\AnthropicClient' => __DIR__ . '/../..' . '/includes/AI/AnthropicClient.php',
-        'Ugcify\\AI\\AnthropicProvider' => __DIR__ . '/../..' . '/includes/AI/AnthropicProvider.php',
-        'Ugcify\\AI\\CandidateProductService' => __DIR__ . '/../..' . '/includes/AI/CandidateProductService.php',
-        'Ugcify\\AI\\GeminiProvider' => __DIR__ . '/../..' . '/includes/AI/GeminiProvider.php',
-        'Ugcify\\AI\\HotspotSuggestionService' => __DIR__ . '/../..' . '/includes/AI/HotspotSuggestionService.php',
-        'Ugcify\\AI\\OpenAIProvider' => __DIR__ . '/../..' . '/includes/AI/OpenAIProvider.php',
-        'Ugcify\\AI\\ProductDescriptorService' => __DIR__ . '/../..' . '/includes/AI/ProductDescriptorService.php',
-        'Ugcify\\AI\\WordPressAIProvider' => __DIR__ . '/../..' . '/includes/AI/WordPressAIProvider.php',
         'Ugcify\\Admin\\API' => __DIR__ . '/../..' . '/includes/Admin/API.php',
-        'Ugcify\\Admin\\API\\AIHotspotAPI' => __DIR__ . '/../..' . '/includes/Admin/API/AIHotspotAPI.php',
+        'Ugcify\\Admin\\API\\ABTestingAPI' => __DIR__ . '/../..' . '/includes/Admin/API/ABTestingAPI.php',
         'Ugcify\\Admin\\API\\AnalyticsAPI' => __DIR__ . '/../..' . '/includes/Admin/API/AnalyticsAPI.php',
+        'Ugcify\\Admin\\API\\AutomationAPI' => __DIR__ . '/../..' . '/includes/Admin/API/AutomationAPI.php',
         'Ugcify\\Admin\\API\\BlockDataAPI' => __DIR__ . '/../..' . '/includes/Admin/API/BlockDataAPI.php',
         'Ugcify\\Admin\\API\\DashboardAPI' => __DIR__ . '/../..' . '/includes/Admin/API/DashboardAPI.php',
         'Ugcify\\Admin\\API\\EmailSettingsAPI' => __DIR__ . '/../..' . '/includes/Admin/API/EmailSettingsAPI.php',
-        'Ugcify\\Admin\\API\\HelpfulVotesAPI' => __DIR__ . '/../..' . '/includes/Admin/API/HelpfulVotesAPI.php',
-        'Ugcify\\Admin\\API\\OnboardingTourAPI' => __DIR__ . '/../..' . '/includes/Admin/API/OnboardingTourAPI.php',
+        'Ugcify\\Admin\\API\\InfluencerCreatorsAPI' => __DIR__ . '/../..' . '/includes/Admin/API/InfluencerCreatorsAPI.php',
+        'Ugcify\\Admin\\API\\InfluencerInvitationsAPI' => __DIR__ . '/../..' . '/includes/Admin/API/InfluencerInvitationsAPI.php',
+        'Ugcify\\Admin\\API\\InfluencerSettingsAPI' => __DIR__ . '/../..' . '/includes/Admin/API/InfluencerSettingsAPI.php',
+        'Ugcify\\Admin\\API\\LinkerAPI' => __DIR__ . '/../..' . '/includes/Admin/API/LinkerAPI.php',
         'Ugcify\\Admin\\API\\PluginsAPI' => __DIR__ . '/../..' . '/includes/Admin/API/PluginsAPI.php',
+        'Ugcify\\Admin\\API\\PortalAPI' => __DIR__ . '/../..' . '/includes/Admin/API/PortalAPI.php',
+        'Ugcify\\Admin\\API\\ProductTagsAPI' => __DIR__ . '/../..' . '/includes/Admin/API/ProductTagsAPI.php',
         'Ugcify\\Admin\\API\\ReviewAPI' => __DIR__ . '/../..' . '/includes/Admin/API/ReviewAPI.php',
         'Ugcify\\Admin\\API\\ReviewMigrationAPI' => __DIR__ . '/../..' . '/includes/Admin/API/ReviewMigrationAPI.php',
         'Ugcify\\Admin\\API\\ReviewsAPI' => __DIR__ . '/../..' . '/includes/Admin/API/ReviewsAPI.php',
@@ -200,21 +150,20 @@ class ComposerStaticInit31e29d209c785969adc333478a42c397
         'Ugcify\\Admin\\API\\RewardSettingsAPI' => __DIR__ . '/../..' . '/includes/Admin/API/RewardSettingsAPI.php',
         'Ugcify\\Admin\\API\\SettingsAPI' => __DIR__ . '/../..' . '/includes/Admin/API/SettingsAPI.php',
         'Ugcify\\Admin\\API\\SetupWizardAPI' => __DIR__ . '/../..' . '/includes/Admin/API/SetupWizardAPI.php',
-        'Ugcify\\Admin\\API\\SocialShareAPI' => __DIR__ . '/../..' . '/includes/Admin/API/SocialShareAPI.php',
+        'Ugcify\\Admin\\API\\SocialAPI' => __DIR__ . '/../..' . '/includes/Admin/API/SocialAPI.php',
         'Ugcify\\Admin\\API\\SpamSettingsAPI' => __DIR__ . '/../..' . '/includes/Admin/API/SpamSettingsAPI.php',
+        'Ugcify\\Admin\\API\\StorageMigrationAPI' => __DIR__ . '/../..' . '/includes/Admin/API/StorageMigrationAPI.php',
+        'Ugcify\\Admin\\API\\StorageSettingsAPI' => __DIR__ . '/../..' . '/includes/Admin/API/StorageSettingsAPI.php',
         'Ugcify\\Admin\\API\\UgcLibraryAPI' => __DIR__ . '/../..' . '/includes/Admin/API/UgcLibraryAPI.php',
+        'Ugcify\\Admin\\API\\UserRewardsAPI' => __DIR__ . '/../..' . '/includes/Admin/API/UserRewardsAPI.php',
         'Ugcify\\Admin\\AdminNoticeSuppressor' => __DIR__ . '/../..' . '/includes/Admin/AdminNoticeSuppressor.php',
         'Ugcify\\Admin\\Menu' => __DIR__ . '/../..' . '/includes/Admin/Menu.php',
         'Ugcify\\Admin\\RewardFailureNotice' => __DIR__ . '/../..' . '/includes/Admin/RewardFailureNotice.php',
         'Ugcify\\Blocks\\ReviewsBlock' => __DIR__ . '/../..' . '/includes/Blocks/ReviewsBlock.php',
         'Ugcify\\Bootstrap' => __DIR__ . '/../..' . '/includes/Bootstrap.php',
-        'Ugcify\\Bricks\\Elements\\UGCGalleryElement' => __DIR__ . '/../..' . '/includes/Bricks/Elements/UGCGalleryElement.php',
-        'Ugcify\\Bricks\\Integration' => __DIR__ . '/../..' . '/includes/Bricks/Integration.php',
         'Ugcify\\Database\\InvitationRepository' => __DIR__ . '/../..' . '/includes/Database/InvitationRepository.php',
         'Ugcify\\Database\\Migrations\\AddActionToPointsTable' => __DIR__ . '/../..' . '/includes/Database/Migrations/AddActionToPointsTable.php',
         'Ugcify\\Database\\Migrations\\AlterPointsTableAddTransactionFields' => __DIR__ . '/../..' . '/includes/Database/Migrations/AlterPointsTableAddTransactionFields.php',
-        'Ugcify\\Database\\Migrations\\AlterProductTagsTableAddAIColumns' => __DIR__ . '/../..' . '/includes/Database/Migrations/AlterProductTagsTableAddAIColumns.php',
-        'Ugcify\\Database\\Migrations\\CreateAIJobsTable' => __DIR__ . '/../..' . '/includes/Database/Migrations/CreateAIJobsTable.php',
         'Ugcify\\Database\\Migrations\\CreateAnalyticsTable' => __DIR__ . '/../..' . '/includes/Database/Migrations/CreateAnalyticsTable.php',
         'Ugcify\\Database\\Migrations\\CreateAutomationLogsTable' => __DIR__ . '/../..' . '/includes/Database/Migrations/CreateAutomationLogsTable.php',
         'Ugcify\\Database\\Migrations\\CreateInfluencerInvitationsTable' => __DIR__ . '/../..' . '/includes/Database/Migrations/CreateInfluencerInvitationsTable.php',
@@ -238,7 +187,6 @@ class ComposerStaticInit31e29d209c785969adc333478a42c397
         'Ugcify\\Email\\ReviewRequestSettings' => __DIR__ . '/../..' . '/includes/Email/ReviewRequestSettings.php',
         'Ugcify\\Form\\FormRenderer' => __DIR__ . '/../..' . '/includes/Form/FormRenderer.php',
         'Ugcify\\Form\\FormShortcode' => __DIR__ . '/../..' . '/includes/Form/FormShortcode.php',
-        'Ugcify\\Frontend\\ShareMetaInjector' => __DIR__ . '/../..' . '/includes/Frontend/ShareMetaInjector.php',
         'Ugcify\\Helpers\\Encryption' => __DIR__ . '/../..' . '/includes/Helpers/Encryption.php',
         'Ugcify\\Helpers\\FeatureGate' => __DIR__ . '/../..' . '/includes/Helpers/FeatureGate.php',
         'Ugcify\\Integrations\\WooCommerce\\ABVariantRuntime' => __DIR__ . '/../..' . '/includes/Integrations/WooCommerce/ABVariantRuntime.php',
@@ -254,7 +202,6 @@ class ComposerStaticInit31e29d209c785969adc333478a42c397
         'Ugcify\\Migration\\ReviewMigrationService' => __DIR__ . '/../..' . '/includes/Migration/ReviewMigrationService.php',
         'Ugcify\\Plugin' => __DIR__ . '/../..' . '/includes/Plugin.php',
         'Ugcify\\Rest\\V1\\LicenseController' => __DIR__ . '/../..' . '/includes/Rest/V1/LicenseController.php',
-        'Ugcify\\Review\\HelpfulVotes' => __DIR__ . '/../..' . '/includes/Review/HelpfulVotes.php',
         'Ugcify\\Review\\Review' => __DIR__ . '/../..' . '/includes/Review/Review.php',
         'Ugcify\\Review\\ReviewMeta' => __DIR__ . '/../..' . '/includes/Review/ReviewMeta.php',
         'Ugcify\\Review\\ReviewShortcode' => __DIR__ . '/../..' . '/includes/Review/ReviewShortcode.php',
@@ -265,15 +212,14 @@ class ComposerStaticInit31e29d209c785969adc333478a42c397
         'Ugcify\\Storage\\StorageDriverInterface' => __DIR__ . '/../..' . '/includes/Storage/StorageDriverInterface.php',
         'Ugcify\\Storage\\StorageManager' => __DIR__ . '/../..' . '/includes/Storage/StorageManager.php',
         'Ugcify\\Storage\\StorageValidator' => __DIR__ . '/../..' . '/includes/Storage/StorageValidator.php',
-        'Ugcify\\Tracking\\Telemetry' => __DIR__ . '/../..' . '/includes/Tracking/Telemetry.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit31e29d209c785969adc333478a42c397::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit31e29d209c785969adc333478a42c397::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit31e29d209c785969adc333478a42c397::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit5275d5a073272e0e1cd82b823ec64e98::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit5275d5a073272e0e1cd82b823ec64e98::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit5275d5a073272e0e1cd82b823ec64e98::$classMap;
 
         }, null, ClassLoader::class);
     }

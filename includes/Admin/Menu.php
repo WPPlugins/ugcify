@@ -52,30 +52,13 @@ class Menu {
 			array( $this, 'render_admin_page' )
 		);
 
+		// Contents submenu
 		add_submenu_page(
 			'ugcify',
 			__( 'Review Queue', 'ugcify' ),
 			__( 'Review Queue', 'ugcify' ),
 			'manage_options',
 			'ugcify#/contents',
-			array( $this, 'render_admin_page' )
-		);
-
-		add_submenu_page(
-			'ugcify',
-			__( 'Form & Layout', 'ugcify' ),
-			__( 'Form & Layout', 'ugcify' ),
-			'manage_options',
-			'ugcify#/review-layout-design/block-studio',
-			array( $this, 'render_admin_page' )
-		);
-
-		add_submenu_page(
-			'ugcify',
-			__( 'Emails & Automation', 'ugcify' ),
-			__( 'Emails & Automation', 'ugcify' ),
-			'manage_options',
-			'ugcify#/emails-automation/default-emails',
 			array( $this, 'render_admin_page' )
 		);
 
@@ -89,40 +72,93 @@ class Menu {
 			array( $this, 'render_admin_page' )
 		);
 
+		// Block Studio submenu
 		add_submenu_page(
 			'ugcify',
-			__( 'Import & Migration', 'ugcify' ),
-			__( 'Import & Migration', 'ugcify' ),
+			__( 'Block Studio', 'ugcify' ),
+			__( 'Block Studio', 'ugcify' ),
 			'manage_options',
-			'ugcify#/import-migration/social-ugc-import',
+			'ugcify#/settings/review-templates',
 			array( $this, 'render_admin_page' )
 		);
 
+		// UGC Form submenu
 		add_submenu_page(
 			'ugcify',
-			__( 'Rewards & Referrals', 'ugcify' ),
-			__( 'Rewards & Referrals', 'ugcify' ),
+			__( 'UGC Form', 'ugcify' ),
+			__( 'UGC Form', 'ugcify' ),
 			'manage_options',
-			'ugcify#/rewards-referrals/global-settings',
+			'ugcify#/settings/review-form',
 			array( $this, 'render_admin_page' )
 		);
 
+		// Email submenu
+		add_submenu_page(
+			'ugcify',
+			__( 'Emails', 'ugcify' ),
+			__( 'Emails', 'ugcify' ),
+			'manage_options',
+			'ugcify#/settings/email',
+			array( $this, 'render_admin_page' )
+		);
+
+		// Import & Curations submenu
+		add_submenu_page(
+			'ugcify',
+			__( 'Import & Curations', 'ugcify' ),
+			__( 'Import & Curations', 'ugcify' ),
+			'manage_options',
+			'ugcify#/settings/social',
+			array( $this, 'render_admin_page' )
+		);
+
+		// A/B Testing submenu
 		add_submenu_page(
 			'ugcify',
 			__( 'A/B Testing', 'ugcify' ),
 			__( 'A/B Testing', 'ugcify' ),
 			'manage_options',
-			'ugcify#/ab-testing',
+			'ugcify#/settings/ab-testing',
 			array( $this, 'render_admin_page' )
 		);
 
+		// Automation submenu
+		add_submenu_page(
+			'ugcify',
+			__( 'Automation', 'ugcify' ),
+			__( 'Automation', 'ugcify' ),
+			'manage_options',
+			'ugcify#/settings/automation',
+			array( $this, 'render_admin_page' )
+		);
+
+		// Rewards submenu
+		add_submenu_page(
+			'ugcify',
+			__( 'Rewards', 'ugcify' ),
+			__( 'Rewards', 'ugcify' ),
+			'manage_options',
+			'ugcify#/settings/rewards',
+			array( $this, 'render_admin_page' )
+		);
+
+		// Settings submenu
 		add_submenu_page(
 			'ugcify',
 			__( 'Settings', 'ugcify' ),
 			__( 'Settings', 'ugcify' ),
 			'manage_options',
-			'ugcify#/settings/ai-hotspots',
+			'ugcify#/settings/spam-management',
 			array( $this, 'render_admin_page' )
+		);
+
+		add_submenu_page(
+			'ugcify',
+			__( 'Help & Feedback', 'ugcify' ),
+			'<span class="ugcify-open-new-tab">' . __( 'Help & Feedback', 'ugcify' ) . '</span>',
+			'manage_options',
+			'https://rextheme.com/contact-us/',
+			null
 		);
 
 		// License submenu — available in both free and pro builds
@@ -137,15 +173,6 @@ class Menu {
 				'__return_true'
 			);
 		}
-
-		add_submenu_page(
-			'ugcify',
-			__( 'Help & Support', 'ugcify' ),
-			'<span class="ugcify-open-new-tab">' . __( 'Help & Support', 'ugcify' ) . '</span>',
-			'manage_options',
-			'https://rextheme.com/contact-us/',
-			null
-		);
 	}
 
 	public function enqueue_menu_scripts(): void {

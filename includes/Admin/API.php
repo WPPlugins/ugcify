@@ -20,14 +20,9 @@ class API {
 	 */
 	public function register_routes() {
 		// Reviews API.
-		require_once UGCIFY_PATH . 'includes/Review/HelpfulVotes.php';
 		require_once UGCIFY_PATH . 'includes/Admin/API/ReviewsAPI.php';
 		$reviews_api = new API\ReviewsAPI();
 		$reviews_api->register_routes();
-
-		require_once UGCIFY_PATH . 'includes/Admin/API/HelpfulVotesAPI.php';
-		$helpful_votes_api = new API\HelpfulVotesAPI();
-		$helpful_votes_api->register_routes();
 
 		// Reviews Bulk API.
 		require_once UGCIFY_PATH . 'includes/Admin/API/ReviewsBulkAPI.php';
@@ -81,11 +76,6 @@ class API {
 		$setup_wizard_api = new API\SetupWizardAPI();
 		$setup_wizard_api->register_routes();
 
-		// Onboarding Tour API.
-		require_once UGCIFY_PATH . 'includes/Admin/API/OnboardingTourAPI.php';
-		$onboarding_tour_api = new API\OnboardingTourAPI();
-		$onboarding_tour_api->register_routes();
-
 		// Plugins API (wizard install/activate).
 		require_once UGCIFY_PATH . 'includes/Admin/API/PluginsAPI.php';
 		$plugins_api = new API\PluginsAPI();
@@ -103,11 +93,6 @@ class API {
 			$social_api->register_routes();
 		}
 
-		// Social share API (public share token create/track).
-		require_once UGCIFY_PATH . 'includes/Admin/API/SocialShareAPI.php';
-		$social_share_api = new API\SocialShareAPI();
-		$social_share_api->register_routes();
-
 		// GROWTH: review ↔ product linker API.
 		if ( FeatureGate::is_enabled( 'product_tagging' ) && file_exists( UGCIFY_PATH . 'includes/Admin/API/LinkerAPI.php' ) ) {
 			require_once UGCIFY_PATH . 'includes/Admin/API/LinkerAPI.php';
@@ -118,24 +103,6 @@ class API {
 			require_once UGCIFY_PATH . 'includes/Admin/API/ProductTagsAPI.php';
 			$product_tags_api = new API\ProductTagsAPI();
 			$product_tags_api->register_routes();
-
-			// AI-assisted hotspot suggestions API.
-			require_once UGCIFY_PATH . 'includes/AI/AIJobRepository.php';
-			require_once UGCIFY_PATH . 'includes/AI/AIProviderInterface.php';
-			require_once UGCIFY_PATH . 'includes/AI/AISettings.php';
-			require_once UGCIFY_PATH . 'includes/AI/AbstractAIProvider.php';
-			require_once UGCIFY_PATH . 'includes/AI/WordPressAIProvider.php';
-			require_once UGCIFY_PATH . 'includes/AI/AnthropicProvider.php';
-			require_once UGCIFY_PATH . 'includes/AI/OpenAIProvider.php';
-			require_once UGCIFY_PATH . 'includes/AI/GeminiProvider.php';
-			require_once UGCIFY_PATH . 'includes/AI/AIProviderFactory.php';
-			require_once UGCIFY_PATH . 'includes/AI/AnthropicClient.php';
-			require_once UGCIFY_PATH . 'includes/AI/ProductDescriptorService.php';
-			require_once UGCIFY_PATH . 'includes/AI/CandidateProductService.php';
-			require_once UGCIFY_PATH . 'includes/AI/HotspotSuggestionService.php';
-			require_once UGCIFY_PATH . 'includes/Admin/API/AIHotspotAPI.php';
-			$ai_hotspot_api = new API\AIHotspotAPI();
-			$ai_hotspot_api->register_routes();
 		}
 
 		// GROWTH: automation API (post-purchase email triggers).
@@ -167,13 +134,7 @@ class API {
 		}
 
 		// GROWTH: S3 storage settings API (autoloaded via Composer PSR-4).
-		// Guard on file_exists: in the FREE build these files are stripped, but an
-		// active pro license still passes the gate — without the guard PHP fatals
-		// with "Class StorageSettingsAPI not found" until the pro build is installed.
-		if ( FeatureGate::is_enabled( 's3_storage' )
-			&& file_exists( UGCIFY_PATH . 'includes/Admin/API/StorageSettingsAPI.php' )
-		) {
-			require_once UGCIFY_PATH . 'includes/Admin/API/StorageSettingsAPI.php';
+		if ( FeatureGate::is_enabled( 's3_storage' ) ) {
 			$storage_api = new API\StorageSettingsAPI();
 			$storage_api->register_routes();
 
