@@ -197,6 +197,7 @@ if ( 'anyone' === $form_visibility ) {
 } elseif ( in_array( $form_visibility, array( 'logged-in', 'verified-buyers' ), true ) && is_user_logged_in() ) {
 	$can_share_review = true;
 }
+$instance_id = wp_unique_id( 'ugcify-reviews-' );
 
 $show_verified     = ! empty( $template_settings['showVerifiedCheck'] );
 $reels_section_id  = 'ugcify-reels-' . $instance_id;

@@ -13,6 +13,7 @@ use Ugcify\License\Licensing;
 use Ugcify\License\LicenseHelper;
 use Ugcify\License\Updater;
 use Ugcify\Rest\V1\LicenseController;
+use Ugcify\Tracking\Telemetry;
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -76,6 +77,9 @@ class Plugin {
 			new Updater( UGCIFY_BASENAME );
 		}
 
+		// Boot telemetry (PostHog-backed via linno/telemetry SDK).
+		Telemetry::init();
+		
 		// Load admin menu and notice suppressor.
 		if ( is_admin() ) {
 			require_once UGCIFY_PATH . 'includes/Admin/Menu.php';

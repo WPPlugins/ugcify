@@ -4,12 +4,24 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit5275d5a073272e0e1cd82b823ec64e98
+class ComposerStaticInit31e29d209c785969adc333478a42c397
 {
+    public static $files = array (
+        'aed659f3655c497c30e044c41fa917c6' => __DIR__ . '/..' . '/linno/telemetry/src/helpers.php',
+    );
+
     public static $prefixLengthsPsr4 = array (
         'U' =>
         array (
             'Ugcify\\' => 7,
+        ),
+        'P' =>
+        array (
+            'PostHog\\' => 8,
+        ),
+        'L' =>
+        array (
+            'LinnoSDK\\Telemetry\\' => 19,
         ),
         'C' =>
         array (
@@ -21,6 +33,14 @@ class ComposerStaticInit5275d5a073272e0e1cd82b823ec64e98
         'Ugcify\\' =>
         array (
             0 => __DIR__ . '/../..' . '/includes',
+        ),
+        'PostHog\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/posthog/posthog-php/lib',
+        ),
+        'LinnoSDK\\Telemetry\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/linno/telemetry/src',
         ),
         'Composer\\Installers\\' =>
         array (
@@ -129,6 +149,28 @@ class ComposerStaticInit5275d5a073272e0e1cd82b823ec64e98
         'Composer\\Installers\\YawikInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/YawikInstaller.php',
         'Composer\\Installers\\ZendInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/ZendInstaller.php',
         'Composer\\Installers\\ZikulaInstaller' => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers/ZikulaInstaller.php',
+        'LinnoSDK\\Telemetry\\Client' => __DIR__ . '/..' . '/linno/telemetry/src/Client.php',
+        'LinnoSDK\\Telemetry\\Consent' => __DIR__ . '/..' . '/linno/telemetry/src/Consent.php',
+        'LinnoSDK\\Telemetry\\Deactivation' => __DIR__ . '/..' . '/linno/telemetry/src/Deactivation.php',
+        'LinnoSDK\\Telemetry\\Drivers\\DriverInterface' => __DIR__ . '/..' . '/linno/telemetry/src/Drivers/DriverInterface.php',
+        'LinnoSDK\\Telemetry\\Drivers\\NullDriver' => __DIR__ . '/..' . '/linno/telemetry/src/Drivers/NullDriver.php',
+        'LinnoSDK\\Telemetry\\Drivers\\OpenPanelDriver' => __DIR__ . '/..' . '/linno/telemetry/src/Drivers/OpenPanelDriver.php',
+        'LinnoSDK\\Telemetry\\Drivers\\PostHogDriver' => __DIR__ . '/..' . '/linno/telemetry/src/Drivers/PostHogDriver.php',
+        'LinnoSDK\\Telemetry\\EventDispatcher' => __DIR__ . '/..' . '/linno/telemetry/src/EventDispatcher.php',
+        'LinnoSDK\\Telemetry\\Helpers\\Utils' => __DIR__ . '/..' . '/linno/telemetry/src/Helpers/Utils.php',
+        'LinnoSDK\\Telemetry\\Queue' => __DIR__ . '/..' . '/linno/telemetry/src/Queue.php',
+        'LinnoSDK\\Telemetry\\ReviewPrompt' => __DIR__ . '/..' . '/linno/telemetry/src/ReviewPrompt.php',
+        'LinnoSDK\\Telemetry\\TriggerManager' => __DIR__ . '/..' . '/linno/telemetry/src/TriggerManager.php',
+        'PostHog\\Client' => __DIR__ . '/..' . '/posthog/posthog-php/lib/Client.php',
+        'PostHog\\Consumer' => __DIR__ . '/..' . '/posthog/posthog-php/lib/Consumer.php',
+        'PostHog\\Consumer\\File' => __DIR__ . '/..' . '/posthog/posthog-php/lib/Consumer/File.php',
+        'PostHog\\Consumer\\ForkCurl' => __DIR__ . '/..' . '/posthog/posthog-php/lib/Consumer/ForkCurl.php',
+        'PostHog\\Consumer\\LibCurl' => __DIR__ . '/..' . '/posthog/posthog-php/lib/Consumer/LibCurl.php',
+        'PostHog\\Consumer\\Socket' => __DIR__ . '/..' . '/posthog/posthog-php/lib/Consumer/Socket.php',
+        'PostHog\\HttpClient' => __DIR__ . '/..' . '/posthog/posthog-php/lib/HttpClient.php',
+        'PostHog\\HttpResponse' => __DIR__ . '/..' . '/posthog/posthog-php/lib/HttpResponse.php',
+        'PostHog\\PostHog' => __DIR__ . '/..' . '/posthog/posthog-php/lib/PostHog.php',
+        'PostHog\\QueueConsumer' => __DIR__ . '/..' . '/posthog/posthog-php/lib/QueueConsumer.php',
         'Ugcify\\Admin\\API' => __DIR__ . '/../..' . '/includes/Admin/API.php',
         'Ugcify\\Admin\\API\\ABTestingAPI' => __DIR__ . '/../..' . '/includes/Admin/API/ABTestingAPI.php',
         'Ugcify\\Admin\\API\\AnalyticsAPI' => __DIR__ . '/../..' . '/includes/Admin/API/AnalyticsAPI.php',
@@ -212,14 +254,15 @@ class ComposerStaticInit5275d5a073272e0e1cd82b823ec64e98
         'Ugcify\\Storage\\StorageDriverInterface' => __DIR__ . '/../..' . '/includes/Storage/StorageDriverInterface.php',
         'Ugcify\\Storage\\StorageManager' => __DIR__ . '/../..' . '/includes/Storage/StorageManager.php',
         'Ugcify\\Storage\\StorageValidator' => __DIR__ . '/../..' . '/includes/Storage/StorageValidator.php',
+        'Ugcify\\Tracking\\Telemetry' => __DIR__ . '/../..' . '/includes/Tracking/Telemetry.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit5275d5a073272e0e1cd82b823ec64e98::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit5275d5a073272e0e1cd82b823ec64e98::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit5275d5a073272e0e1cd82b823ec64e98::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit31e29d209c785969adc333478a42c397::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit31e29d209c785969adc333478a42c397::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit31e29d209c785969adc333478a42c397::$classMap;
 
         }, null, ClassLoader::class);
     }

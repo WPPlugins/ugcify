@@ -5,7 +5,7 @@ Requires at least: 6.1
 Tested up to: 6.9
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -170,7 +170,10 @@ Pro licence holders receive plugin updates from RexTheme's own update server ins
 
 == Changelog ==
 
-= 1.0.0 =
+= 1.0.1 (2026-05-05) =
+* Fix: Resolved API calling issue on pro features
+
+= 1.0.0 (2026-05-04) =
 * Initial release
 * Photo and video review collection with drag-and-drop upload
 * Shoppable UGC gallery with masonry, grid, and list layouts

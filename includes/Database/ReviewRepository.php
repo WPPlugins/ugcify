@@ -318,11 +318,15 @@ class ReviewRepository {
 		}
 
 		// Filter by type(s).
+		// When priority flags are active, pinned/featured reviews must always show
+		// regardless of the type filter — they are exempt from the type restriction.
 		if ( ! empty( $filters['type'] ) ) {
 			$types = $filters['type'];
 			if ( is_string( $types ) && strpos( $types, ',' ) !== false ) {
 				$types = explode( ',', $types );
 			}
+
+			$priority_exempt = ! empty( $filters['prioritize_pinned'] ) || ! empty( $filters['prioritize_featured'] );
 
 			if ( is_array( $types ) ) {
 				// If filtering for image or video, include mixed type.
@@ -331,18 +335,30 @@ class ReviewRepository {
 					$types   = array_unique( $types );
 				}
 
-				$placeholders    = implode( ',', array_fill( 0, count( $types ), '%s' ) );
-				$where_clauses[] = "r.type IN ($placeholders)";
+				$placeholders = implode( ',', array_fill( 0, count( $types ), '%s' ) );
+				if ( $priority_exempt ) {
+					$where_clauses[] = "(r.type IN ($placeholders) OR r.is_pinned = 1 OR r.is_featured = 1)";
+				} else {
+					$where_clauses[] = "r.type IN ($placeholders)";
+				}
 				foreach ( $types as $t ) {
 					$values[] = $t;
 				}
 			} else {
 				if ( $types === 'image' || $types === 'video' ) {
-					$where_clauses[] = "r.type IN ('%s', 'mixed')";
-					$values[]        = $types;
+					if ( $priority_exempt ) {
+						$where_clauses[] = "(r.type IN ('%s', 'mixed') OR r.is_pinned = 1 OR r.is_featured = 1)";
+					} else {
+						$where_clauses[] = "r.type IN ('%s', 'mixed')";
+					}
+					$values[] = $types;
 				} else {
-					$where_clauses[] = 'r.type = %s';
-					$values[]        = $types;
+					if ( $priority_exempt ) {
+						$where_clauses[] = '(r.type = %s OR r.is_pinned = 1 OR r.is_featured = 1)';
+					} else {
+						$where_clauses[] = 'r.type = %s';
+					}
+					$values[] = $types;
 				}
 			}
 		}
@@ -641,11 +657,15 @@ class ReviewRepository {
 		}
 
 		// Filter by type(s).
+		// When priority flags are active, pinned/featured reviews must always show
+		// regardless of the type filter — they are exempt from the type restriction.
 		if ( ! empty( $filters['type'] ) ) {
 			$types = $filters['type'];
 			if ( is_string( $types ) && strpos( $types, ',' ) !== false ) {
 				$types = explode( ',', $types );
 			}
+
+			$priority_exempt = ! empty( $filters['prioritize_pinned'] ) || ! empty( $filters['prioritize_featured'] );
 
 			if ( is_array( $types ) ) {
 				// If filtering for image or video, include mixed type.
@@ -654,18 +674,30 @@ class ReviewRepository {
 					$types   = array_unique( $types );
 				}
 
-				$placeholders    = implode( ',', array_fill( 0, count( $types ), '%s' ) );
-				$where_clauses[] = "r.type IN ($placeholders)";
+				$placeholders = implode( ',', array_fill( 0, count( $types ), '%s' ) );
+				if ( $priority_exempt ) {
+					$where_clauses[] = "(r.type IN ($placeholders) OR r.is_pinned = 1 OR r.is_featured = 1)";
+				} else {
+					$where_clauses[] = "r.type IN ($placeholders)";
+				}
 				foreach ( $types as $t ) {
 					$values[] = $t;
 				}
 			} else {
 				if ( $types === 'image' || $types === 'video' ) {
-					$where_clauses[] = "r.type IN ('%s', 'mixed')";
-					$values[]        = $types;
+					if ( $priority_exempt ) {
+						$where_clauses[] = "(r.type IN ('%s', 'mixed') OR r.is_pinned = 1 OR r.is_featured = 1)";
+					} else {
+						$where_clauses[] = "r.type IN ('%s', 'mixed')";
+					}
+					$values[] = $types;
 				} else {
-					$where_clauses[] = 'r.type = %s';
-					$values[]        = $types;
+					if ( $priority_exempt ) {
+						$where_clauses[] = '(r.type = %s OR r.is_pinned = 1 OR r.is_featured = 1)';
+					} else {
+						$where_clauses[] = 'r.type = %s';
+					}
+					$values[] = $types;
 				}
 			}
 		}

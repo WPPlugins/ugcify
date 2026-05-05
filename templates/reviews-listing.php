@@ -95,9 +95,9 @@ $paged      = isset( $_GET['ugcify_paged'] ) ? max( 1, intval( $_GET['ugcify_pag
 $per_page   = ! empty( $template_settings['reviewsPerPage'] ) ? intval( $template_settings['reviewsPerPage'] ) : 3;
 
 $widget_type                     = ! empty( $template_settings['widgetType'] ) ? strtolower( $template_settings['widgetType'] ) : 'grid';
-$ugcify_default_order_by            = 'id';
+$ugcify_default_order_by            = 'created_at';
 $ugcify_default_order               = 'DESC';
-$ugcify_prioritize_featured_reviews = false;
+$ugcify_prioritize_featured_reviews = true;
 $reels_section_style             = '';
 $reels_inline_css                = '';
 $ugcify_lazy_load_enabled           = ! isset( $template_settings['lazyLoadImages'] ) || ! empty( $template_settings['lazyLoadImages'] );
@@ -107,15 +107,16 @@ $ugcify_lightbox_enabled            = ! isset( $template_settings['enableLightbo
 // Fetch reviews for this product or global.
 $repository     = new \Ugcify\Database\ReviewRepository();
 $review_filters = array(
-	'product_id'         => $product_id,
-	'status'             => 'approved',
-	'tags'               => $shortcode_tags,
-	'categories'         => $shortcode_categories,
-	'per_page'           => $per_page,
-	'page'               => $paged,
-	'prioritize_pinned'  => true,
-	'order_by'           => 'id',
-	'order'              => 'DESC',
+	'product_id'          => $product_id,
+	'status'              => 'approved',
+	'tags'                => $shortcode_tags,
+	'categories'          => $shortcode_categories,
+	'per_page'            => $per_page,
+	'page'                => $paged,
+	'prioritize_pinned'   => true,
+	'prioritize_featured' => true,
+	'order_by'            => 'created_at',
+	'order'               => 'DESC',
 );
 $avg_rating     = $repository->get_average_rating(
 	$product_id,
@@ -126,15 +127,16 @@ $avg_rating     = $repository->get_average_rating(
 	)
 );
 $result         = $repository->get_paginated( array(
-	'product_id' => $review_filters['product_id'],
-	'status'     => $review_filters['status'],
-	'tags'       => $review_filters['tags'],
-	'categories' => $review_filters['categories'],
-	'per_page'   => $review_filters['per_page'],
-	'page'       => $review_filters['page'],
-	'prioritize_pinned' => $review_filters['prioritize_pinned'],
-	'order_by'   => $review_filters['order_by'],
-	'order'      => $review_filters['order'],
+	'product_id'          => $review_filters['product_id'],
+	'status'              => $review_filters['status'],
+	'tags'                => $review_filters['tags'],
+	'categories'          => $review_filters['categories'],
+	'per_page'            => $review_filters['per_page'],
+	'page'                => $review_filters['page'],
+	'prioritize_pinned'   => $review_filters['prioritize_pinned'],
+	'prioritize_featured' => $review_filters['prioritize_featured'],
+	'order_by'            => $review_filters['order_by'],
+	'order'               => $review_filters['order'],
 ) );
 
 $reviews       = $result['items'];
@@ -320,14 +322,14 @@ if ( '' === $product_name_for_alt && function_exists( 'wc_get_product' ) && $pro
 							<div class="ugcify-sort-dropdown">
 								<div class="ugcify-sort-header"><?php esc_html_e( 'Sort By', 'ugcify' ); ?></div>
 								<div class="ugcify-sort-options">
-										<div class="ugcify-sort-item" data-sort="id" data-order="ASC">
-											<span><?php esc_html_e( 'Oldest', 'ugcify' ); ?></span>
-											<span class="ugcify-check-icon"><img src="<?php echo esc_url( UGCIFY_URL . 'assets/images/check-icon.svg' ); ?>" alt="" aria-hidden="true"></span>
-										</div>
-										<div class="ugcify-sort-item active" data-sort="id" data-order="DESC">
-											<span><?php esc_html_e( 'Newest', 'ugcify' ); ?></span>
-											<span class="ugcify-check-icon"><img src="<?php echo esc_url( UGCIFY_URL . 'assets/images/check-icon.svg' ); ?>" alt="" aria-hidden="true"></span>
-										</div>
+										<div class="ugcify-sort-item" data-sort="created_at" data-order="ASC">
+										<span><?php esc_html_e( 'Oldest', 'ugcify' ); ?></span>
+										<span class="ugcify-check-icon"><img src="<?php echo esc_url( UGCIFY_URL . 'assets/images/check-icon.svg' ); ?>" alt="" aria-hidden="true"></span>
+									</div>
+									<div class="ugcify-sort-item active" data-sort="created_at" data-order="DESC">
+										<span><?php esc_html_e( 'Newest', 'ugcify' ); ?></span>
+										<span class="ugcify-check-icon"><img src="<?php echo esc_url( UGCIFY_URL . 'assets/images/check-icon.svg' ); ?>" alt="" aria-hidden="true"></span>
+									</div>
 
 									<div class="ugcify-sort-divider"></div>
 										<div class="ugcify-sort-item" data-sort="rating" data-order="DESC">
