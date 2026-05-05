@@ -162,6 +162,7 @@ if ( '' === $product_name_for_alt && function_exists( 'wc_get_product' ) && $pro
 		$product_name_for_alt = $product_for_alt->get_name();
 	}
 }
+$instance_id = wp_unique_id( 'ugcify-reviews-' );
 ?>
 <div class="wp-block-woocommerce-product-details alignwide is-style-minimal">
 	<div class="ugcify-reviews-divider"></div>
