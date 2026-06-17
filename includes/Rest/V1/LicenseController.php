@@ -199,13 +199,20 @@ class LicenseController extends WP_REST_Controller {
 			);
 		}
 
+		// The pro build is detectable by the presence of License/Updater.php, which is
+		// stripped from the free build. When it's present we offer to restore the free
+		// build from WordPress.org so the site stops running pro-only files.
+		$needs_free_install = file_exists( UGCIFY_PATH . 'includes/License/Updater.php' );
+
 		return new WP_REST_Response(
 			array(
 				'success' => true,
 				'message' => $result['message'],
 				'data'    => array(
-					'status'          => $result['status'],
-					'is_dev_override' => ! empty( $result['data']['is_dev_override'] ),
+					'status'             => $result['status'],
+					'is_dev_override'    => ! empty( $result['data']['is_dev_override'] ),
+					'needs_free_install' => $needs_free_install,
+					'free_install_nonce' => $needs_free_install ? wp_create_nonce( 'ugcify_install_free_build' ) : '',
 				),
 			),
 			200

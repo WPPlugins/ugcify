@@ -8,6 +8,7 @@
 namespace Ugcify\Elementor;
 
 use Ugcify\Elementor\Widgets\UGCGalleryWidget;
+use Ugcify\Helpers\FeatureGate;
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -96,8 +97,16 @@ class Integration {
 			$this->editor_script_handle,
 			'ugcCommerceElementor',
 			array(
-				'defaults' => UGCGalleryWidget::get_default_settings(),
-				'i18n'     => array(
+				'defaults'    => UGCGalleryWidget::get_default_settings(),
+				'features'    => array(
+					'block_studio_advanced' => FeatureGate::is_enabled( 'block_studio_advanced' ),
+					'block_studio_reels'    => FeatureGate::is_enabled( 'block_studio_reels' ),
+					'block_studio_gallery'  => FeatureGate::is_enabled( 'block_studio_gallery' ),
+				),
+				'isProActive' => (bool) apply_filters( 'ugcify_is_pro_active', false ),
+				'licensePlan' => (string) apply_filters( 'ugcify_license_plan', '' ),
+				'upgradeUrl'  => esc_url( apply_filters( 'ugcify_upgrade_url', admin_url( 'admin.php?page=ugcify#/license' ) ) ),
+				'i18n'        => array(
 					'resetSuccess' => __( 'Settings reset to defaults.', 'ugcify' ),
 				),
 			)

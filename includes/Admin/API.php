@@ -76,6 +76,11 @@ class API {
 		$setup_wizard_api = new API\SetupWizardAPI();
 		$setup_wizard_api->register_routes();
 
+		// Onboarding Tour API.
+		require_once UGCIFY_PATH . 'includes/Admin/API/OnboardingTourAPI.php';
+		$onboarding_tour_api = new API\OnboardingTourAPI();
+		$onboarding_tour_api->register_routes();
+
 		// Plugins API (wizard install/activate).
 		require_once UGCIFY_PATH . 'includes/Admin/API/PluginsAPI.php';
 		$plugins_api = new API\PluginsAPI();
@@ -92,6 +97,11 @@ class API {
 			$social_api = new API\SocialAPI();
 			$social_api->register_routes();
 		}
+
+		// Social share API (public share token create/track).
+		require_once UGCIFY_PATH . 'includes/Admin/API/SocialShareAPI.php';
+		$social_share_api = new API\SocialShareAPI();
+		$social_share_api->register_routes();
 
 		// GROWTH: review ↔ product linker API.
 		if ( FeatureGate::is_enabled( 'product_tagging' ) && file_exists( UGCIFY_PATH . 'includes/Admin/API/LinkerAPI.php' ) ) {
@@ -134,7 +144,13 @@ class API {
 		}
 
 		// GROWTH: S3 storage settings API (autoloaded via Composer PSR-4).
-		if ( FeatureGate::is_enabled( 's3_storage' ) ) {
+		// Guard on file_exists: in the FREE build these files are stripped, but an
+		// active pro license still passes the gate — without the guard PHP fatals
+		// with "Class StorageSettingsAPI not found" until the pro build is installed.
+		if ( FeatureGate::is_enabled( 's3_storage' )
+			&& file_exists( UGCIFY_PATH . 'includes/Admin/API/StorageSettingsAPI.php' )
+		) {
+			require_once UGCIFY_PATH . 'includes/Admin/API/StorageSettingsAPI.php';
 			$storage_api = new API\StorageSettingsAPI();
 			$storage_api->register_routes();
 

@@ -104,6 +104,11 @@ class Licensing {
 	 * @return bool
 	 */
 	private static function is_local_environment() {
+		return false;
+		if( self::is_beta_environment() ) {
+			return true;
+		}
+
 		$environment = \defined( 'WP_ENVIRONMENT_TYPE' )
 			? \constant( 'WP_ENVIRONMENT_TYPE' )
 			: ( \function_exists( 'wp_get_environment_type' ) ? \wp_get_environment_type() : 'production' );
@@ -139,6 +144,15 @@ class Licensing {
 			return true;
 		}
 
+		return false;
+	}
+
+	/**
+	 * Whether the current environment is the beta testing environment.
+	 *
+	 * @return bool
+	 */
+	private static function is_beta_environment() {
 		return false;
 	}
 
@@ -205,9 +219,14 @@ class Licensing {
 		$price_id_map = apply_filters(
 			'ugcify_edd_price_id_plan_map',
 			array(
-				'0' => 'growth',
-				'1' => 'pro',
-				'2' => 'business',
+				'1' => 'growth-lifetime',
+				'2' => 'pro-lifetime',
+				'3' => 'business-lifetime',
+				'4' => 'growth-annual',
+				'5' => 'pro-annual',
+				'6' => 'business-annual',
+				'7' => 'business-annual',
+				'8' => 'business-lifetime',
 			)
 		);
 
@@ -278,17 +297,19 @@ class Licensing {
 				'data'    => $license_data,
 			);
 		}
-
-		$plan = self::get_local_plan_for_key( $license_key );
-
-		if ( empty( $plan ) ) {
-			return array(
-				'success' => false,
-				'message' => __( 'Invalid local development license key.', 'ugcify' ),
-				'status'  => 'deactivate',
-				'data'    => array(),
-			);
+		
+		if ( self::is_local_environment() )  {
+			$plan = self::get_local_plan_for_key( $license_key );
+			if ( empty( $plan ) ) {
+				return array(
+					'success' => false,
+					'message' => __( 'Invalid local development license key.', 'ugcify' ),
+					'status'  => 'deactivate',
+					'data'    => array(),
+				);
+			}
 		}
+		
 
 		$license_data = array(
 			'key'             => $license_key,

@@ -3,7 +3,7 @@
         'name' => 'coderexltd/ugcify',
         'pretty_version' => 'dev-develop',
         'version' => 'dev-develop',
-        'reference' => '0422c623daf3e42de0938243089b919827f29695',
+        'reference' => '4ef78c1aaa00d568971b6fefadec15eea9bfbb64',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'coderexltd/ugcify' => array(
             'pretty_version' => 'dev-develop',
             'version' => 'dev-develop',
-            'reference' => '0422c623daf3e42de0938243089b919827f29695',
+            'reference' => '4ef78c1aaa00d568971b6fefadec15eea9bfbb64',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

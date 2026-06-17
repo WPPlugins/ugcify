@@ -31,7 +31,7 @@ class Telemetry {
 	 *
 	 * @var string
 	 */
-	private const POSTHOG_API_KEY = 'phc_ugccommerce_replace_with_real_key';
+	private const POSTHOG_API_KEY = 'phc_c1PKf0NEqy1gSDdX7OlQQDRtfn9QAHhmcOAyRPAl1zY';
 
 	/**
 	 * PostHog host URL.

@@ -596,6 +596,9 @@ class SettingsAPI extends WP_REST_Controller {
 				'reels'        => array(
 					'enabled' => false,
 				),
+				'gallery'      => array(
+					'enabled' => false,
+				),
 			),
 		);
 	}
@@ -615,8 +618,15 @@ class SettingsAPI extends WP_REST_Controller {
 			$guarded['templates']['reels']['enabled'] = false;
 		}
 
+		if ( ! FeatureGate::is_enabled( 'block_studio_gallery' ) ) {
+			$guarded['templates']['gallery']['enabled'] = false;
+		}
+
 		$active_id = isset( $guarded['activeTemplateId'] ) ? sanitize_key( (string) $guarded['activeTemplateId'] ) : '';
 		if ( 'reels' === $active_id && ! FeatureGate::is_enabled( 'block_studio_reels' ) ) {
+			$active_id = '';
+		}
+		if ( 'gallery' === $active_id && ! FeatureGate::is_enabled( 'block_studio_gallery' ) ) {
 			$active_id = '';
 		}
 
@@ -644,7 +654,7 @@ class SettingsAPI extends WP_REST_Controller {
 	 * @return true|WP_Error
 	 */
 	private function validate_review_template_feature_access( $settings ) {
-		if ( ! is_array( $settings ) || FeatureGate::is_enabled( 'block_studio_reels' ) ) {
+		if ( ! is_array( $settings ) ) {
 			return true;
 		}
 
@@ -652,15 +662,27 @@ class SettingsAPI extends WP_REST_Controller {
 			( isset( $settings['activeTemplateId'] ) && 'reels' === sanitize_key( (string) $settings['activeTemplateId'] ) )
 			|| ( isset( $settings['templates']['reels']['enabled'] ) && ! empty( $settings['templates']['reels']['enabled'] ) );
 
-		if ( ! $requests_reels_template ) {
-			return true;
+		if ( $requests_reels_template && ! FeatureGate::is_enabled( 'block_studio_reels' ) ) {
+			return new WP_Error(
+				'feature_locked',
+				__( 'The Reels template is not available on your current plan.', 'ugcify' ),
+				array( 'status' => 403 )
+			);
 		}
 
-		return new WP_Error(
-			'feature_locked',
-			__( 'The Reels template is not available on your current plan.', 'ugcify' ),
-			array( 'status' => 403 )
-		);
+		$requests_gallery_template =
+			( isset( $settings['activeTemplateId'] ) && 'gallery' === sanitize_key( (string) $settings['activeTemplateId'] ) )
+			|| ( isset( $settings['templates']['gallery']['enabled'] ) && ! empty( $settings['templates']['gallery']['enabled'] ) );
+
+		if ( $requests_gallery_template && ! FeatureGate::is_enabled( 'block_studio_gallery' ) ) {
+			return new WP_Error(
+				'feature_locked',
+				__( 'The Attachment Carousel template is not available on your current plan.', 'ugcify' ),
+				array( 'status' => 403 )
+			);
+		}
+
+		return true;
 	}
 
 	/**
@@ -932,6 +954,8 @@ class SettingsAPI extends WP_REST_Controller {
 			'titleFontWeight'         => '600',
 			'titleFontSize'           => 'medium',
 			'emptyReviewText'         => 'No customer review yet.',
+			'showMediaCarousel'       => true,
+			'mediaCarouselItemsToShow' => '10',
 
 			// Colors and Styles.
 			'primaryColor'            => '#201CFE',
@@ -944,6 +968,9 @@ class SettingsAPI extends WP_REST_Controller {
 			'filterStrokeColor'       => '#201CFE',
 			'filterIconColor'         => '#292D32',
 			'readMoreColor'           => '#000000',
+			'loadMoreTextColor'       => '#201CFE',
+			'loadMoreBgColor'         => '#FFFFFF',
+			'loadMoreBorderColor'     => '#201CFE',
 
 			// Review Section.
 			'reviewerNameFormat'      => 'full',
@@ -954,9 +981,13 @@ class SettingsAPI extends WP_REST_Controller {
 			'starRatingSize'          => 'medium',
 			'reviewTextSize'          => 'medium',
 			'reviewTextLength'        => 'large',
+			'showReviews'             => true,
 			'reviewCardBorderRadius'  => '10',
 			'reviewColumn'            => '3',
 			'reviewsPerPage'          => '3',
+			'showLoadMoreButton'      => true,
+			'loadMoreTextSize'        => 'medium',
+			'loadMoreBorderRadius'    => '10',
 			'paginationType'          => 'page_number',
 
 			// Advanced.
@@ -1001,6 +1032,9 @@ class SettingsAPI extends WP_REST_Controller {
 				'filterStrokeColor',
 				'filterIconColor',
 				'readMoreColor',
+				'loadMoreTextColor',
+				'loadMoreBgColor',
+				'loadMoreBorderColor',
 				'lazyLoadImages',
 				'autoplayVideo',
 				'enableLightbox',
@@ -1107,6 +1141,8 @@ class SettingsAPI extends WP_REST_Controller {
 			'showHeaderTitle',
 			'showVerifiedCheck',
 			'showInfluencerBadge',
+			'showReviews',
+			'showMediaCarousel',
 			'lazyLoadImages',
 			'autoplayVideo',
 			'enableLightbox',
@@ -1114,6 +1150,7 @@ class SettingsAPI extends WP_REST_Controller {
 			'enableUpvotes',
 			'socialShareButtons',
 			'customersAlsoBought',
+			'showLoadMoreButton',
 		);
 		foreach ( $boolean_fields as $field ) {
 			if ( isset( $settings[ $field ] ) ) {
@@ -1133,8 +1170,11 @@ class SettingsAPI extends WP_REST_Controller {
 			'starRatingSize',
 			'reviewTextSize',
 			'reviewTextLength',
+			'mediaCarouselItemsToShow',
 			'reviewColumn',
 			'reviewsPerPage',
+			'loadMoreTextSize',
+			'loadMoreBorderRadius',
 			'paginationType',
 			'customCSS',
 			'shortcode',
@@ -1150,7 +1190,7 @@ class SettingsAPI extends WP_REST_Controller {
 
 		if ( isset( $settings['widgetType'] ) ) {
 			$widget_type = sanitize_key( (string) $settings['widgetType'] );
-			if ( in_array( $widget_type, array( 'grid', 'masonry', 'slider', 'list', 'reels' ), true ) ) {
+			if ( in_array( $widget_type, array( 'grid', 'masonry', 'slider', 'list', 'reels', 'gallery' ), true ) ) {
 				$sanitized['widgetType'] = $widget_type;
 			}
 		}
@@ -1167,6 +1207,9 @@ class SettingsAPI extends WP_REST_Controller {
 			'filterStrokeColor',
 			'filterIconColor',
 			'readMoreColor',
+			'loadMoreTextColor',
+			'loadMoreBgColor',
+			'loadMoreBorderColor',
 		);
 		foreach ( $color_fields as $field ) {
 			if ( isset( $settings[ $field ] ) ) {

@@ -269,13 +269,14 @@ class ReviewsAPI extends WP_REST_Controller {
 			'order',
 			'prioritize_pinned',
 			'prioritize_featured',
+			'priority_exempt_type',
 		);
 
 		foreach ( $filter_params as $param ) {
 			$value = $request->get_param( $param );
 			if ( null !== $value ) {
 				// Convert boolean strings to actual booleans.
-				if ( in_array( $param, array( 'has_image', 'has_video', 'prioritize_pinned', 'prioritize_featured' ), true ) ) {
+				if ( in_array( $param, array( 'has_image', 'has_video', 'prioritize_pinned', 'prioritize_featured', 'priority_exempt_type' ), true ) ) {
 					$filters[ $param ] = filter_var( $value, FILTER_VALIDATE_BOOLEAN );
 				} else {
 					$filters[ $param ] = $value;
@@ -554,6 +555,10 @@ class ReviewsAPI extends WP_REST_Controller {
 
 		// Fire review submitted action for email triggers.
 		do_action( 'ugcify_review_submitted', $id, $response_data );
+
+		if ( 'approved' === ( $response_data['status'] ?? '' ) ) {
+			do_action( 'ugcify_review_status_changed', $id, 'approved', 'pending' );
+		}
 
 		return new WP_REST_Response( $response_data, 201 );
 	}
@@ -1272,6 +1277,8 @@ class ReviewsAPI extends WP_REST_Controller {
 			if ( $resolved_thumbnail ) {
 				$thumbnail_url = $resolved_thumbnail;
 			}
+		} elseif ( ! empty( $ab_image_ctx['can_override_images'] ) && ! empty( $ab_image_ctx['featured_image_url'] ) ) {
+			$thumbnail_url = esc_url_raw( (string) $ab_image_ctx['featured_image_url'] );
 		}
 
 		$current_price_raw = $product->get_price();

@@ -71,6 +71,7 @@ class Bootstrap {
 
 		// Remove the license revalidation cron.
 		License\LicenseCron::clear_schedule();
+		wp_clear_scheduled_hook( 'ugcify_cleanup_share_tokens' );
 
 		// Flush rewrite rules.
 		flush_rewrite_rules();

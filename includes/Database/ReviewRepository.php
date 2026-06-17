@@ -326,7 +326,9 @@ class ReviewRepository {
 				$types = explode( ',', $types );
 			}
 
-			$priority_exempt = ! empty( $filters['prioritize_pinned'] ) || ! empty( $filters['prioritize_featured'] );
+			$priority_exempt = isset( $filters['priority_exempt_type'] )
+				? filter_var( $filters['priority_exempt_type'], FILTER_VALIDATE_BOOLEAN )
+				: ( ! empty( $filters['prioritize_pinned'] ) || ! empty( $filters['prioritize_featured'] ) );
 
 			if ( is_array( $types ) ) {
 				// If filtering for image or video, include mixed type.
@@ -665,7 +667,9 @@ class ReviewRepository {
 				$types = explode( ',', $types );
 			}
 
-			$priority_exempt = ! empty( $filters['prioritize_pinned'] ) || ! empty( $filters['prioritize_featured'] );
+			$priority_exempt = isset( $filters['priority_exempt_type'] )
+				? filter_var( $filters['priority_exempt_type'], FILTER_VALIDATE_BOOLEAN )
+				: ( ! empty( $filters['prioritize_pinned'] ) || ! empty( $filters['prioritize_featured'] ) );
 
 			if ( is_array( $types ) ) {
 				// If filtering for image or video, include mixed type.
@@ -1003,6 +1007,38 @@ class ReviewRepository {
 	}
 
 	/**
+	 * Normalize review type filters from CSV string or array.
+	 *
+	 * @param mixed $raw Raw type filter value.
+	 * @return array<int,string>
+	 */
+	private function normalize_type_filter( $raw ) {
+		if ( is_string( $raw ) ) {
+			$raw = explode( ',', $raw );
+		}
+
+		if ( ! is_array( $raw ) ) {
+			$raw = array( $raw );
+		}
+
+		$types = array_map(
+			function ( $value ) {
+				return sanitize_key( trim( (string) $value ) );
+			},
+			$raw
+		);
+		$types = array_values( array_unique( array_filter( $types ) ) );
+
+		// Keep parity with query()/count(): image/video filters include mixed.
+		if ( in_array( 'image', $types, true ) || in_array( 'video', $types, true ) ) {
+			$types[] = 'mixed';
+			$types   = array_values( array_unique( $types ) );
+		}
+
+		return $types;
+	}
+
+	/**
 	 * Check if hotspot product tags table exists.
 	 *
 	 * @return bool
@@ -1079,11 +1115,20 @@ class ReviewRepository {
 			}
 		}
 
+		$type_filters = $this->normalize_type_filter( isset( $filters['type'] ) ? $filters['type'] : array() );
+		if ( ! empty( $type_filters ) ) {
+			$placeholders  = implode( ',', array_fill( 0, count( $type_filters ), '%s' ) );
+			$where_parts[] = "r.type IN ({$placeholders})";
+			foreach ( $type_filters as $type_value ) {
+				$values[] = $type_value;
+			}
+		}
+
 		$where_parts[] = 'rating IS NOT NULL';
 		$where_parts[] = 'rating >= 1';
 
 		$social_placeholders = implode( ',', array_fill( 0, count( self::UNRATED_SOCIAL_TYPES ), '%s' ) );
-		$where_parts[]       = "type NOT IN ({$social_placeholders})";
+		$where_parts[]       = "r.type NOT IN ({$social_placeholders})";
 		$values              = array_merge( $values, self::UNRATED_SOCIAL_TYPES );
 
 		$where = ! empty( $where_parts ) ? 'WHERE ' . implode( ' AND ', $where_parts ) : '';
@@ -1194,11 +1239,20 @@ class ReviewRepository {
 			}
 		}
 
+		$type_filters = $this->normalize_type_filter( isset( $filters['type'] ) ? $filters['type'] : array() );
+		if ( ! empty( $type_filters ) ) {
+			$placeholders  = implode( ',', array_fill( 0, count( $type_filters ), '%s' ) );
+			$where_parts[] = "r.type IN ({$placeholders})";
+			foreach ( $type_filters as $type_value ) {
+				$values[] = $type_value;
+			}
+		}
+
 		$where_parts[] = 'rating IS NOT NULL';
 		$where_parts[] = 'rating >= 1';
 
 		$social_placeholders = implode( ',', array_fill( 0, count( self::UNRATED_SOCIAL_TYPES ), '%s' ) );
-		$where_parts[]       = "type NOT IN ({$social_placeholders})";
+		$where_parts[]       = "r.type NOT IN ({$social_placeholders})";
 		$values              = array_merge( $values, self::UNRATED_SOCIAL_TYPES );
 
 		$where = ! empty( $where_parts ) ? 'WHERE ' . implode( ' AND ', $where_parts ) : '';
@@ -1225,5 +1279,190 @@ class ReviewRepository {
 		}
 
 		return $distribution;
+	}
+
+	/**
+	 * Create social share token meta row.
+	 *
+	 * @param int    $review_id Review ID.
+	 * @param string $token Share token.
+	 * @param string $channel Channel key.
+	 * @param int    $author_id Share creator user ID.
+	 * @param int    $product_id Product ID.
+	 * @return bool
+	 */
+	public function create_share_token( $review_id, $token, $channel, $author_id, $product_id = 0 ) {
+		global $wpdb;
+
+		$review_id = absint( $review_id );
+		$author_id = absint( $author_id );
+		$product_id = absint( $product_id );
+		$token     = sanitize_key( (string) $token );
+		$channel   = sanitize_key( (string) $channel );
+
+		if ( $review_id < 1 || '' === $token || '' === $channel ) {
+			return false;
+		}
+
+		$meta_key   = '_ugcify_share_token_' . $token;
+		$meta_table = $wpdb->prefix . 'ugcify_review_meta';
+		$created_at = current_time( 'mysql', true );
+		$expires_at = gmdate( 'Y-m-d H:i:s', strtotime( '+30 days', strtotime( $created_at ) ) );
+
+		$meta_payload = array(
+			'token'         => $token,
+			'review_id'     => $review_id,
+			'author_id'     => $author_id,
+			'product_id'    => $product_id,
+			'channel'       => $channel,
+			'created_at'    => $created_at,
+			'expires_at'    => $expires_at,
+			'clicks'        => 0,
+			'last_click_at' => '',
+			'awarded'       => array(
+				'initiate'    => false,
+				'click'       => false,
+				'add_to_cart' => false,
+				'conversion'  => false,
+			),
+		);
+
+		return false !== $wpdb->insert(
+			$meta_table,
+			array(
+				'review_id'  => $review_id,
+				'meta_key'   => $meta_key,
+				'meta_value' => wp_json_encode( $meta_payload ),
+			),
+			array( '%d', '%s', '%s' )
+		);
+	}
+
+	/**
+	 * Find share token meta payload.
+	 *
+	 * @param string $token Share token.
+	 * @return array|null
+	 */
+	public function find_by_share_token( $token ) {
+		global $wpdb;
+
+		$token = sanitize_key( (string) $token );
+		if ( '' === $token ) {
+			return null;
+		}
+
+		$meta_key   = '_ugcify_share_token_' . $token;
+		$meta_table = $wpdb->prefix . 'ugcify_review_meta';
+		$row        = $wpdb->get_row(
+			$wpdb->prepare(
+				"SELECT meta_value FROM {$meta_table} WHERE meta_key = %s ORDER BY meta_id DESC LIMIT 1",
+				$meta_key
+			),
+			ARRAY_A
+		);
+
+		if ( empty( $row['meta_value'] ) ) {
+			return null;
+		}
+
+		$decoded = json_decode( (string) $row['meta_value'], true );
+		return is_array( $decoded ) ? $decoded : null;
+	}
+
+	/**
+	 * Increment share click counter.
+	 *
+	 * @param string $token Share token.
+	 * @return bool
+	 */
+	public function increment_share_click( $token ) {
+		$meta = $this->find_by_share_token( $token );
+		if ( ! is_array( $meta ) ) {
+			return false;
+		}
+
+		$meta['clicks']        = absint( $meta['clicks'] ?? 0 ) + 1;
+		$meta['last_click_at'] = current_time( 'mysql', true );
+
+		return $this->update_share_token_meta( $token, $meta );
+	}
+
+	/**
+	 * Update share token payload.
+	 *
+	 * @param string $token Share token.
+	 * @param array  $meta Payload.
+	 * @return bool
+	 */
+	public function update_share_token_meta( $token, array $meta ) {
+		global $wpdb;
+
+		$token = sanitize_key( (string) $token );
+		if ( '' === $token ) {
+			return false;
+		}
+
+		$meta_key   = '_ugcify_share_token_' . $token;
+		$meta_table = $wpdb->prefix . 'ugcify_review_meta';
+
+		return false !== $wpdb->update(
+			$meta_table,
+			array(
+				'meta_value' => wp_json_encode( $meta ),
+			),
+			array(
+				'meta_key' => $meta_key,
+			),
+			array( '%s' ),
+			array( '%s' )
+		);
+	}
+
+	/**
+	 * Delete expired share token rows.
+	 *
+	 * @return int
+	 */
+	public function delete_expired_share_tokens() {
+		global $wpdb;
+
+		$meta_table = $wpdb->prefix . 'ugcify_review_meta';
+		$rows       = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT meta_id, meta_value FROM {$meta_table} WHERE meta_key LIKE %s",
+				'_ugcify_share_token_%'
+			),
+			ARRAY_A
+		);
+
+		if ( empty( $rows ) ) {
+			return 0;
+		}
+
+		$deleted = 0;
+		$now     = current_time( 'mysql', true );
+
+		foreach ( $rows as $row ) {
+			$meta = json_decode( (string) ( $row['meta_value'] ?? '' ), true );
+			if ( ! is_array( $meta ) || empty( $meta['expires_at'] ) || ! is_string( $meta['expires_at'] ) ) {
+				continue;
+			}
+
+			if ( strtotime( $meta['expires_at'] ) >= strtotime( $now ) ) {
+				continue;
+			}
+
+			$result = $wpdb->delete(
+				$meta_table,
+				array( 'meta_id' => absint( $row['meta_id'] ?? 0 ) ),
+				array( '%d' )
+			);
+			if ( false !== $result ) {
+				++$deleted;
+			}
+		}
+
+		return $deleted;
 	}
 }
