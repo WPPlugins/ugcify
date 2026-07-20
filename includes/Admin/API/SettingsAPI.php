@@ -54,6 +54,27 @@ class SettingsAPI extends WP_REST_Controller {
 	private $template_customization_option = 'ugcify_template_customization';
 
 	/**
+	 * Option name for card carousel template customization
+	 *
+	 * @var string
+	 */
+	private $card_carousel_template_customization_option = 'ugcify_template_customization_card_carousel';
+
+	/**
+	 * Option name for media mosaic template customization
+	 *
+	 * @var string
+	 */
+	private $media_mosaic_template_customization_option = 'ugcify_template_customization_media_mosaic';
+
+	/**
+	 * Option name for testimonial carousel template customization
+	 *
+	 * @var string
+	 */
+	private $testimonial_carousel_template_customization_option = 'ugcify_template_customization_testimonial_carousel';
+
+	/**
 	 * Option name for reels template customization settings
 	 *
 	 * @var string
@@ -599,6 +620,15 @@ class SettingsAPI extends WP_REST_Controller {
 				'gallery'      => array(
 					'enabled' => false,
 				),
+				'card_carousel' => array(
+					'enabled' => false,
+				),
+				'media_mosaic' => array(
+					'enabled' => false,
+				),
+				'testimonial_carousel' => array(
+					'enabled' => false,
+				),
 			),
 		);
 	}
@@ -620,6 +650,9 @@ class SettingsAPI extends WP_REST_Controller {
 
 		if ( ! FeatureGate::is_enabled( 'block_studio_gallery' ) ) {
 			$guarded['templates']['gallery']['enabled'] = false;
+			$guarded['templates']['card_carousel']['enabled'] = false;
+			$guarded['templates']['media_mosaic']['enabled'] = false;
+			$guarded['templates']['testimonial_carousel']['enabled'] = false;
 		}
 
 		$active_id = isset( $guarded['activeTemplateId'] ) ? sanitize_key( (string) $guarded['activeTemplateId'] ) : '';
@@ -627,6 +660,15 @@ class SettingsAPI extends WP_REST_Controller {
 			$active_id = '';
 		}
 		if ( 'gallery' === $active_id && ! FeatureGate::is_enabled( 'block_studio_gallery' ) ) {
+			$active_id = '';
+		}
+		if ( 'card_carousel' === $active_id && ! FeatureGate::is_enabled( 'block_studio_gallery' ) ) {
+			$active_id = '';
+		}
+		if ( 'media_mosaic' === $active_id && ! FeatureGate::is_enabled( 'block_studio_gallery' ) ) {
+			$active_id = '';
+		}
+		if ( 'testimonial_carousel' === $active_id && ! FeatureGate::is_enabled( 'block_studio_gallery' ) ) {
 			$active_id = '';
 		}
 
@@ -674,10 +716,22 @@ class SettingsAPI extends WP_REST_Controller {
 			( isset( $settings['activeTemplateId'] ) && 'gallery' === sanitize_key( (string) $settings['activeTemplateId'] ) )
 			|| ( isset( $settings['templates']['gallery']['enabled'] ) && ! empty( $settings['templates']['gallery']['enabled'] ) );
 
-		if ( $requests_gallery_template && ! FeatureGate::is_enabled( 'block_studio_gallery' ) ) {
+		$requests_card_carousel_template =
+			( isset( $settings['activeTemplateId'] ) && 'card_carousel' === sanitize_key( (string) $settings['activeTemplateId'] ) )
+			|| ( isset( $settings['templates']['card_carousel']['enabled'] ) && ! empty( $settings['templates']['card_carousel']['enabled'] ) );
+
+		$requests_media_mosaic_template =
+			( isset( $settings['activeTemplateId'] ) && 'media_mosaic' === sanitize_key( (string) $settings['activeTemplateId'] ) )
+			|| ( isset( $settings['templates']['media_mosaic']['enabled'] ) && ! empty( $settings['templates']['media_mosaic']['enabled'] ) );
+
+		$requests_testimonial_carousel_template =
+			( isset( $settings['activeTemplateId'] ) && 'testimonial_carousel' === sanitize_key( (string) $settings['activeTemplateId'] ) )
+			|| ( isset( $settings['templates']['testimonial_carousel']['enabled'] ) && ! empty( $settings['templates']['testimonial_carousel']['enabled'] ) );
+
+		if ( ( $requests_gallery_template || $requests_card_carousel_template || $requests_media_mosaic_template || $requests_testimonial_carousel_template ) && ! FeatureGate::is_enabled( 'block_studio_gallery' ) ) {
 			return new WP_Error(
 				'feature_locked',
-				__( 'The Attachment Carousel template is not available on your current plan.', 'ugcify' ),
+				__( 'This carousel template is not available on your current plan.', 'ugcify' ),
 				array( 'status' => 403 )
 			);
 		}
@@ -841,20 +895,22 @@ class SettingsAPI extends WP_REST_Controller {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function get_template_customization( $request ) {
-		$saved           = get_option( $this->template_customization_option, array() );
+		$template_id     = $this->get_template_customization_template_id( $request );
+		$option_name     = $this->get_template_customization_option_name( $template_id );
+		$saved           = $this->get_template_customization_option_value( $template_id );
 		$stored_settings = is_array( $saved ) ? $saved : array();
 
 		if ( isset( $stored_settings['tagStyle'] ) ) {
 			unset( $stored_settings['tagStyle'] );
 		}
 
-		$settings = array_merge( $this->get_default_template_customization(), $stored_settings );
+		$settings = array_merge( $this->get_default_template_customization( $template_id ), $stored_settings );
 		$settings = $this->apply_template_customization_feature_gates(
 			$this->sanitize_template_customization( $settings )
 		);
 
 		if ( is_array( $saved ) && $settings !== $stored_settings ) {
-			update_option( $this->template_customization_option, $settings );
+			update_option( $option_name, $settings );
 		}
 
 		return rest_ensure_response(
@@ -882,13 +938,20 @@ class SettingsAPI extends WP_REST_Controller {
 			);
 		}
 
+		$template_id = $this->get_template_customization_template_id( $request, $params );
+		$option_name = $this->get_template_customization_option_name( $template_id );
+
+		if ( isset( $params['templateId'] ) ) {
+			unset( $params['templateId'] );
+		}
+
 		$feature_validation = $this->validate_template_customization_feature_access( $params );
 
 		if ( is_wp_error( $feature_validation ) ) {
 			return $feature_validation;
 		}
 
-		$current_settings = get_option( $this->template_customization_option, array() );
+		$current_settings = $this->get_template_customization_option_value( $template_id );
 
 		if ( is_array( $current_settings ) && isset( $current_settings['tagStyle'] ) ) {
 			unset( $current_settings['tagStyle'] );
@@ -897,13 +960,13 @@ class SettingsAPI extends WP_REST_Controller {
 		$current_settings = $this->apply_template_customization_feature_gates(
 			$this->sanitize_template_customization(
 				array_merge(
-					$this->get_default_template_customization(),
+					$this->get_default_template_customization( $template_id ),
 					is_array( $current_settings ) ? $current_settings : array()
 				)
 			)
 		);
 		$new_settings     = array_merge(
-			$this->get_default_template_customization(),
+			$this->get_default_template_customization( $template_id ),
 			$current_settings,
 			$params
 		);
@@ -918,9 +981,9 @@ class SettingsAPI extends WP_REST_Controller {
 			return $validation_error;
 		}
 
-		$updated = update_option( $this->template_customization_option, $new_settings );
+		$updated = update_option( $option_name, $new_settings );
 
-		if ( ! $updated && get_option( $this->template_customization_option ) !== $new_settings ) {
+		if ( ! $updated && get_option( $option_name ) !== $new_settings ) {
 			return new WP_Error(
 				'update_failed',
 				__( 'Failed to update settings.', 'ugcify' ),
@@ -938,15 +1001,80 @@ class SettingsAPI extends WP_REST_Controller {
 	}
 
 	/**
-	 * Get default template customization settings.
+	 * Resolve template customization template id from request.
 	 *
+	 * @param WP_REST_Request $request Request object.
+	 * @param array           $params  Optional decoded params.
+	 * @return string
+	 */
+	private function get_template_customization_template_id( $request, $params = array() ) {
+		$template_id = '';
+
+		if ( $request instanceof WP_REST_Request ) {
+			$template_id = sanitize_key( (string) $request->get_param( 'templateId' ) );
+		}
+
+		if ( '' === $template_id && is_array( $params ) && isset( $params['templateId'] ) ) {
+			$template_id = sanitize_key( (string) $params['templateId'] );
+		}
+
+		return $template_id;
+	}
+
+	/**
+	 * Resolve option name for template customization storage.
+	 *
+	 * @param string $template_id Template id.
+	 * @return string
+	 */
+	private function get_template_customization_option_name( $template_id ) {
+		switch ( sanitize_key( (string) $template_id ) ) {
+			case 'card_carousel':
+				return $this->card_carousel_template_customization_option;
+			case 'media_mosaic':
+				return $this->media_mosaic_template_customization_option;
+			case 'testimonial_carousel':
+				return $this->testimonial_carousel_template_customization_option;
+			default:
+				return $this->template_customization_option;
+		}
+	}
+
+	/**
+	 * Get template customization option value with shared fallback.
+	 *
+	 * @param string $template_id Template id.
 	 * @return array
 	 */
-	private function get_default_template_customization() {
-		return array(
+	private function get_template_customization_option_value( $template_id ) {
+		$option_name = $this->get_template_customization_option_name( $template_id );
+		$saved       = get_option( $option_name, array() );
+
+		if ( ! empty( $saved ) || $option_name === $this->template_customization_option ) {
+			return is_array( $saved ) ? $saved : array();
+		}
+
+		if ( 'testimonial_carousel' === sanitize_key( (string) $template_id ) ) {
+			return array();
+		}
+
+		$shared_settings = get_option( $this->template_customization_option, array() );
+		return is_array( $shared_settings ) ? $shared_settings : array();
+	}
+
+	/**
+	 * Get default template customization settings.
+	 *
+	 * @param string $template_id Template id.
+	 * @return array
+	 */
+	private function get_default_template_customization( $template_id = '' ) {
+		$defaults = array(
 			// General.
 			'enableWidget'            => true,
 			'widgetType'              => 'grid',
+			'mediaMosaicStyle'        => 'grid',
+			'enableHelpfulVotes'      => false,
 
 			// Header Area.
 			'showHeaderTitle'         => true,
@@ -977,6 +1105,7 @@ class SettingsAPI extends WP_REST_Controller {
 			'reviewerNameFontSize'    => 'medium',
 			'showVerifiedCheck'       => true,
 			'showInfluencerBadge'     => true,
+			'showCustomerAvatar'      => true,
 			'reviewDateFormat'        => 'd M, Y',
 			'starRatingSize'          => 'medium',
 			'reviewTextSize'          => 'medium',
@@ -1012,6 +1141,13 @@ class SettingsAPI extends WP_REST_Controller {
 			'socialShareButtons'      => false,
 			'customersAlsoBought'     => false,
 		);
+
+		if ( 'testimonial_carousel' === sanitize_key( (string) $template_id ) ) {
+			$defaults['reviewColumn']   = '2';
+			$defaults['reviewsPerPage'] = '2';
+		}
+
+		return $defaults;
 	}
 
 	/**
@@ -1143,10 +1279,12 @@ class SettingsAPI extends WP_REST_Controller {
 			'showInfluencerBadge',
 			'showReviews',
 			'showMediaCarousel',
+			'showCustomerAvatar',
 			'lazyLoadImages',
 			'autoplayVideo',
 			'enableLightbox',
 			'directAddToCart',
+			'enableHelpfulVotes',
 			'enableUpvotes',
 			'socialShareButtons',
 			'customersAlsoBought',
@@ -1161,6 +1299,7 @@ class SettingsAPI extends WP_REST_Controller {
 		// String fields.
 		$string_fields = array(
 			'title',
+			'mediaMosaicStyle',
 			'titleFontWeight',
 			'titleFontSize',
 			'emptyReviewText',
@@ -1190,7 +1329,7 @@ class SettingsAPI extends WP_REST_Controller {
 
 		if ( isset( $settings['widgetType'] ) ) {
 			$widget_type = sanitize_key( (string) $settings['widgetType'] );
-			if ( in_array( $widget_type, array( 'grid', 'masonry', 'slider', 'list', 'reels', 'gallery' ), true ) ) {
+			if ( in_array( $widget_type, array( 'grid', 'masonry', 'slider', 'list', 'reels', 'gallery', 'card_carousel', 'media_mosaic', 'testimonial_carousel' ), true ) ) {
 				$sanitized['widgetType'] = $widget_type;
 			}
 		}
@@ -1472,6 +1611,9 @@ class SettingsAPI extends WP_REST_Controller {
 	 */
 	private function get_default_reels_settings() {
 		return array(
+			// General.
+			'enableHelpfulVotes' => false,
+
 			// Customer Stories section.
 			'showStories'       => true,
 			'storiesTitle'      => 'Customer Stories',
@@ -1525,7 +1667,7 @@ class SettingsAPI extends WP_REST_Controller {
 		$sanitized = $defaults;
 
 		// Boolean fields.
-		foreach ( array( 'showStories', 'showAddYours', 'showCommunity', 'showShareBtn', 'showVerifiedCheck', 'lazyLoadImages', 'autoplayVideo', 'enableLightbox', 'directAddToCart', 'enableUpvotes', 'socialShareButtons', 'customersAlsoBought' ) as $bool_key ) {
+		foreach ( array( 'enableHelpfulVotes', 'showStories', 'showAddYours', 'showCommunity', 'showShareBtn', 'showVerifiedCheck', 'lazyLoadImages', 'autoplayVideo', 'enableLightbox', 'directAddToCart', 'enableUpvotes', 'socialShareButtons', 'customersAlsoBought' ) as $bool_key ) {
 			if ( array_key_exists( $bool_key, $settings ) ) {
 				$sanitized[ $bool_key ] = (bool) $settings[ $bool_key ];
 			}

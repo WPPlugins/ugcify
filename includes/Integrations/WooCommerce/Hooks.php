@@ -2766,6 +2766,7 @@ class Hooks {
 			// General.
 			'enableWidget'            => false,
 			'widgetType'              => 'grid',
+			'mediaMosaicStyle'        => 'grid',
 
 			// Header Area.
 			'showHeaderTitle'         => true,
@@ -2791,6 +2792,7 @@ class Hooks {
 			'reviewerNameFontSize'    => 'medium',
 			'showVerifiedCheck'       => true,
 			'showInfluencerBadge'     => true,
+			'showCustomerAvatar'      => true,
 			'reviewDateFormat'        => 'd M, Y',
 			'starRatingSize'          => 'medium',
 			'reviewTextSize'          => 'medium',
@@ -2803,9 +2805,12 @@ class Hooks {
 			// Advanced.
 			'customCSS'               => '',
 			'shortcode'               => '[ugcify_reviews product_id="123"]',
+			'enableHelpfulVotes'      => false,
 		);
 
-		$saved = get_option( 'ugcify_template_customization', array() );
+		$gallery_settings = get_option( 'ugcify_review_template_settings', array() );
+		$active_id        = isset( $gallery_settings['activeTemplateId'] ) ? sanitize_key( (string) $gallery_settings['activeTemplateId'] ) : '';
+		$saved            = get_option( 'ugcify_template_customization', array() );
 		if ( is_array( $saved ) ) {
 			unset( $saved['tagStyle'] );
 		}
@@ -2816,8 +2821,42 @@ class Hooks {
 			$settings = $defaults;
 		}
 
-		$gallery_settings = get_option( 'ugcify_review_template_settings', array() );
-		$active_id        = isset( $gallery_settings['activeTemplateId'] ) ? $gallery_settings['activeTemplateId'] : '';
+		if ( 'card_carousel' === $active_id ) {
+			$card_carousel_saved = get_option( 'ugcify_template_customization_card_carousel', array() );
+			if ( is_array( $card_carousel_saved ) ) {
+				unset( $card_carousel_saved['tagStyle'] );
+			}
+			$settings = array_merge(
+				$settings,
+				is_array( $card_carousel_saved ) ? $card_carousel_saved : array()
+			);
+		}
+
+		if ( 'testimonial_carousel' === $active_id ) {
+			$testimonial_saved = get_option( 'ugcify_template_customization_testimonial_carousel', array() );
+			if ( is_array( $testimonial_saved ) ) {
+				unset( $testimonial_saved['tagStyle'] );
+			}
+			$settings = array_merge(
+				$settings,
+				array(
+					'reviewColumn'   => '2',
+					'reviewsPerPage' => '2',
+				),
+				is_array( $testimonial_saved ) ? $testimonial_saved : array()
+			);
+		}
+
+		if ( 'media_mosaic' === $active_id ) {
+			$media_mosaic_saved = get_option( 'ugcify_template_customization_media_mosaic', array() );
+			if ( is_array( $media_mosaic_saved ) ) {
+				unset( $media_mosaic_saved['tagStyle'] );
+			}
+			$settings = array_merge(
+				$settings,
+				is_array( $media_mosaic_saved ) ? $media_mosaic_saved : array()
+			);
+		}
 
 		// Template selection can force dedicated widget types.
 		// The grid template keeps using the saved sub-style (grid, masonry, slider, list).
@@ -2825,7 +2864,13 @@ class Hooks {
 			$settings['widgetType'] = 'reels';
 		} elseif ( 'gallery' === $active_id ) {
 			$settings['widgetType'] = 'gallery';
-		} elseif ( 'gallery' === $settings['widgetType'] || 'reels' === $settings['widgetType'] ) {
+		} elseif ( 'card_carousel' === $active_id ) {
+			$settings['widgetType'] = 'card_carousel';
+		} elseif ( 'media_mosaic' === $active_id ) {
+			$settings['widgetType'] = 'media_mosaic';
+		} elseif ( 'testimonial_carousel' === $active_id ) {
+			$settings['widgetType'] = 'testimonial_carousel';
+		} elseif ( in_array( $settings['widgetType'], array( 'gallery', 'reels', 'media_mosaic', 'testimonial_carousel' ), true ) ) {
 			$settings['widgetType'] = 'masonry' === ( $settings['gridStyle'] ?? '' ) ? 'masonry' : 'grid';
 		}
 
@@ -2851,6 +2896,7 @@ class Hooks {
 			'communityTitle'     => 'Community Reviews',
 			'communitySubtitle'  => 'See what our customers are saying',
 			'showShareBtn'       => true,
+			'enableHelpfulVotes' => false,
 			'reviewerNameFormat' => 'first_last_initial',
 			'reviewDateFormat'   => 'd M, Y',
 			'showVerifiedCheck'  => true,
@@ -2966,6 +3012,43 @@ class Hooks {
 			} elseif ( 'list' === $widget_type ) {
 				$css .= '.ugcify-reviews-grid.ugcify-layout-list { display: flex !important; flex-direction: column !important; gap: 20px !important; }';
 				$css .= '.ugcify-reviews-grid.ugcify-layout-list .ugcify-review-card { width: 100% !important; }';
+			} elseif ( 'card_carousel' === $widget_type ) {
+				$css .= '.ugcify-reviews-grid.ugcify-layout-card-carousel { grid-template-columns: repeat(' . esc_attr( $columns ) . ', minmax(0, 1fr)) !important; }';
+				$css .= '@media (max-width: 1024px) {.ugcify-reviews-grid.ugcify-layout-card-carousel { grid-template-columns: repeat(' . esc_attr( $tablet_columns ) . ', minmax(0, 1fr)) !important; }}';
+				$css .= '@media (max-width: 640px) {.ugcify-reviews-grid.ugcify-layout-card-carousel { grid-template-columns: 1fr !important; }}';
+				$css .= '@container (max-width: 640px) {.ugcify-reviews-grid.ugcify-layout-card-carousel { grid-template-columns: 1fr !important; }}';
+				$css .= '.ugcify-review-card.ugcify-card-carousel-card .ugcify-card-media { aspect-ratio: 1 / 1 !important; height: auto !important; }';
+				$css .= '.ugcify-review-card.ugcify-card-carousel-card .ugcify-card-content, .ugcify-review-card.ugcify-card-carousel-card .ugcify-card-text, .ugcify-review-card.ugcify-card-carousel-card .ugcify-card-date { text-align: center !important; }';
+				$css .= '.ugcify-review-card.ugcify-card-carousel-card .ugcify-card-rating { justify-content: center !important; margin-top: auto; }';
+				$css .= '.ugcify-review-card.ugcify-card-carousel-card .ugcify-card-author { justify-content: center !important; }';
+			} elseif ( 'testimonial_carousel' === $widget_type ) {
+				$css .= '.ugcify-reviews-grid.ugcify-layout-testimonial-carousel { grid-template-columns: repeat(' . esc_attr( $columns ) . ', minmax(0, 1fr)) !important; }';
+				$css .= '@media (max-width: 1024px) {.ugcify-reviews-grid.ugcify-layout-testimonial-carousel { grid-template-columns: repeat(' . esc_attr( $tablet_columns ) . ', minmax(0, 1fr)) !important; }}';
+				$css .= '@media (max-width: 640px) {.ugcify-reviews-grid.ugcify-layout-testimonial-carousel { grid-template-columns: 1fr !important; }}';
+				$css .= '@container (max-width: 640px) {.ugcify-reviews-grid.ugcify-layout-testimonial-carousel { grid-template-columns: 1fr !important; }}';
+				$css .= '.ugcify-review-card.ugcify-testimonial-carousel-card { background-color: ' . esc_attr( $settings['cardBgColor'] ?? '#FFFFFF' ) . ' !important; border-radius: ' . esc_attr( isset( $settings['reviewCardBorderRadius'] ) ? intval( $settings['reviewCardBorderRadius'] ) : 10 ) . 'px !important; }';
+				$css .= '.ugcify-review-card.ugcify-testimonial-carousel-card, .ugcify-review-card.ugcify-testimonial-carousel-card .ugcify-card-text, .ugcify-review-card.ugcify-testimonial-carousel-card .ugcify-card-date { text-align: center !important; }';
+				$css .= '.ugcify-review-card.ugcify-testimonial-carousel-card .ugcify-card-rating, .ugcify-review-card.ugcify-testimonial-carousel-card .ugcify-card-author { justify-content: center !important; }';
+				if ( ! empty( $settings['primaryColor'] ) ) {
+					$css .= '.ugcify-testimonial-nav { color: ' . esc_attr( $settings['primaryColor'] ) . ' !important; }';
+				}
+			} elseif ( 'media_mosaic' === $widget_type ) {
+				$media_mosaic_style = isset( $settings['mediaMosaicStyle'] ) ? sanitize_key( (string) $settings['mediaMosaicStyle'] ) : 'grid';
+				if ( 'masonry' === $media_mosaic_style ) {
+					$css .= '.ugcify-reviews-grid.ugcify-layout-media-mosaic { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; grid-auto-flow: row !important; grid-auto-rows: 8px !important; align-items: start !important; }';
+					$css .= '.ugcify-review-card.ugcify-media-mosaic-card { grid-row-end: span var(--ugcify-mosaic-row-span, 32) !important; }';
+					$css .= '@media (max-width: 1024px) {.ugcify-reviews-grid.ugcify-layout-media-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }}';
+					$css .= '@media (max-width: 640px) {.ugcify-reviews-grid.ugcify-layout-media-mosaic { grid-template-columns: 1fr !important; }}';
+					$css .= '@container (max-width: 640px) {.ugcify-reviews-grid.ugcify-layout-media-mosaic { grid-template-columns: 1fr !important; }}';
+				} else {
+					$css .= '.ugcify-reviews-grid.ugcify-layout-media-mosaic { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; }';
+					$css .= '@media (max-width: 1024px) {.ugcify-reviews-grid.ugcify-layout-media-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }}';
+					$css .= '@media (max-width: 640px) {.ugcify-reviews-grid.ugcify-layout-media-mosaic { grid-template-columns: 1fr !important; }}';
+					$css .= '@container (max-width: 640px) {.ugcify-reviews-grid.ugcify-layout-media-mosaic { grid-template-columns: 1fr !important; }}';
+				}
+				$css .= '.ugcify-review-card.ugcify-media-mosaic-card .ugcify-card-author, .ugcify-review-card.ugcify-media-mosaic-card .ugcify-card-author-main { align-items: flex-start !important; }';
+				$css .= '.ugcify-review-card.ugcify-media-mosaic-card .ugcify-card-date, .ugcify-review-card.ugcify-media-mosaic-card .ugcify-card-text { text-align: left !important; }';
+				$css .= '.ugcify-review-card.ugcify-media-mosaic-card .ugcify-card-rating { justify-content: flex-start !important; margin-top: 6px !important; }';
 			} else {
 				$css .= '.ugcify-reviews-grid { grid-template-columns: repeat(' . esc_attr( $columns ) . ', 1fr) !important; }';
 				$css .= '@media (max-width: 768px) {.ugcify-reviews-grid { grid-template-columns: repeat(' . esc_attr( $tablet_columns ) . ', 1fr) !important; }}';

@@ -10,6 +10,7 @@ namespace Ugcify\Admin\API;
 use Ugcify\Review\Review;
 use Ugcify\Review\ReviewValidator;
 use Ugcify\Review\ReviewMeta;
+use Ugcify\Review\HelpfulVotes;
 use Ugcify\Database\ReviewRepository;
 use Ugcify\Email\EmailSender;
 use Ugcify\Integrations\WooCommerce\ABVariantRuntime;
@@ -61,12 +62,20 @@ class ReviewsAPI extends WP_REST_Controller {
 	private $meta;
 
 	/**
+	 * Helpful votes.
+	 *
+	 * @var HelpfulVotes
+	 */
+	private $helpful_votes;
+
+	/**
 	 * Constructor
 	 */
 	public function __construct() {
 		$this->repository = new ReviewRepository();
 		$this->validator  = new ReviewValidator();
 		$this->meta       = new ReviewMeta();
+		$this->helpful_votes = new HelpfulVotes();
 	}
 
 	/**
@@ -286,6 +295,16 @@ class ReviewsAPI extends WP_REST_Controller {
 
 		$reviews = $this->repository->query( $filters );
 		$total   = $this->repository->count( $filters );
+		$stats_product_id = isset( $filters['product_id'] ) ? absint( $filters['product_id'] ) : 0;
+		$stats_status     = isset( $filters['status'] ) ? sanitize_key( (string) $filters['status'] ) : null;
+		$stats_filters    = array(
+			'tags'       => isset( $filters['tags'] ) ? $filters['tags'] : array(),
+			'categories' => isset( $filters['categories'] ) ? $filters['categories'] : array(),
+			'type'       => isset( $filters['type'] ) ? $filters['type'] : array(),
+		);
+		$avg_rating       = $this->repository->get_average_rating( $stats_product_id, $stats_status, $stats_filters );
+		$distribution     = $this->repository->get_rating_distribution( $stats_product_id, $stats_status, $stats_filters );
+		$rated_count      = array_sum( $distribution );
 
 		$items = array();
 		foreach ( $reviews as $review ) {
@@ -358,6 +377,9 @@ class ReviewsAPI extends WP_REST_Controller {
 				$item['creator_display']  = array( 'is_creator_content' => false );
 			}
 
+			$item['helpful_votes'] = $this->helpful_votes->get_summary( $review->id, get_current_user_id() );
+			unset( $meta[ HelpfulVotes::META_KEY ] );
+
 			$item['meta'] = $meta;
 			$items[]      = $item;
 		}
@@ -366,6 +388,9 @@ class ReviewsAPI extends WP_REST_Controller {
 		$response->header( 'X-WP-Total', $total );
 		$response->header( 'X-Total-Count', $total );
 		$response->header( 'X-Total-Items', $total ); // Alternative header name.
+		$response->header( 'X-UGCIFY-Average-Rating', (string) $avg_rating );
+		$response->header( 'X-UGCIFY-Rated-Count', (string) $rated_count );
+		$response->header( 'X-UGCIFY-Rating-Distribution', wp_json_encode( $distribution ) );
 
 		return $response;
 	}
@@ -457,6 +482,9 @@ class ReviewsAPI extends WP_REST_Controller {
 			$data['contributor_type'] = '';
 			$data['creator_display']  = array( 'is_creator_content' => false );
 		}
+
+		$data['helpful_votes'] = $this->helpful_votes->get_summary( $review->id, get_current_user_id() );
+		unset( $meta[ HelpfulVotes::META_KEY ] );
 
 		$data['meta'] = $meta;
 

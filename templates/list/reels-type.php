@@ -152,8 +152,32 @@ $ugcify_reels_relative_time = function ( $date_string ) {
 $name_format = ! empty( $template_settings['reviewerNameFormat'] ) ? $template_settings['reviewerNameFormat'] : 'first_last_initial';
 $date_format = ! empty( $template_settings['reviewDateFormat'] ) ? $template_settings['reviewDateFormat'] : 'd M, Y';
 
+// -- Helper: stable reviewer key so stories show once per reviewer ------------
+$ugcify_reels_get_reviewer_key = function ( $review ) {
+	if ( ! empty( $review->user_id ) ) {
+		return 'user:' . absint( $review->user_id );
+	}
+
+	if ( ! empty( $review->guest_email ) ) {
+		return 'email:' . strtolower( sanitize_email( (string) $review->guest_email ) );
+	}
+
+	$name = '';
+	if ( ! empty( $review->guest_name ) ) {
+		$name = (string) $review->guest_name;
+	} elseif ( ! empty( $review->author_name ) ) {
+		$name = (string) $review->author_name;
+	}
+
+	$name = strtolower( trim( $name ) );
+	if ( '' !== $name ) {
+		return 'name:' . sanitize_title( $name );
+	}
+
+	return 'review:' . absint( $review->id );
+};
+
 // Separate reviews: stories = media-backed reviews, community = all reviews
-$stories_reviews   = array();
 $community_reviews = array();
 
 foreach ( $reviews as $review ) {
@@ -164,18 +188,38 @@ foreach ( $reviews as $review ) {
 	$review->_ugcify_meta      = $meta;
 	$review->_ugcify_thumbnail = $thumbnail;
 	$review->_ugcify_story_has_video = $has_story_video;
+	$review->_ugcify_reviewer_key = $ugcify_reels_get_reviewer_key( $review );
 
 	$community_reviews[] = $review;
+}
 
-	// Customer Stories surfaces reviews that include media.
-	if ( null !== $thumbnail ) {
-		$stories_reviews[] = $review;
+$ugcify_reels_review_ids_by_reviewer = array();
+foreach ( $community_reviews as $review ) {
+	$key = isset( $review->_ugcify_reviewer_key ) ? (string) $review->_ugcify_reviewer_key : $ugcify_reels_get_reviewer_key( $review );
+	if ( ! isset( $ugcify_reels_review_ids_by_reviewer[ $key ] ) ) {
+		$ugcify_reels_review_ids_by_reviewer[ $key ] = array();
 	}
+	$ugcify_reels_review_ids_by_reviewer[ $key ][] = (string) $review->id;
+}
+
+$stories_reviews = array();
+foreach ( $community_reviews as $review ) {
+	if ( null === $review->_ugcify_thumbnail ) {
+		continue;
+	}
+
+	$key = isset( $review->_ugcify_reviewer_key ) ? (string) $review->_ugcify_reviewer_key : $ugcify_reels_get_reviewer_key( $review );
+	if ( isset( $stories_reviews[ $key ] ) ) {
+		continue;
+	}
+
+	$review->_ugcify_story_review_ids = $ugcify_reels_review_ids_by_reviewer[ $key ] ?? array( (string) $review->id );
+	$stories_reviews[ $key ] = $review;
 }
 
 // Limit stories row to configured max (default 8)
 $stories_max    = isset( $template_settings['storiesMaxCount'] ) ? max( 1, intval( $template_settings['storiesMaxCount'] ) ) : 8;
-$stories_reviews = array_slice( $stories_reviews, 0, $stories_max );
+$stories_reviews = array_slice( array_values( $stories_reviews ), 0, $stories_max );
 
 $show_stories_section  = ! isset( $template_settings['showStories'] ) || ! empty( $template_settings['showStories'] );
 $show_community_section = ! isset( $template_settings['showCommunity'] ) || ! empty( $template_settings['showCommunity'] );
@@ -221,6 +265,7 @@ $should_render_stories      = $show_stories_section && ( $has_story_reviews || $
 	data-community-subtitle="<?php echo esc_attr( $community_subtitle ); ?>"
 	data-show-add-yours="<?php echo $show_add_yours_btn ? '1' : '0'; ?>"
 	data-show-share-btn="<?php echo $show_share_btn ? '1' : '0'; ?>"
+	data-helpful-votes="<?php echo ! empty( $ugcify_helpful_votes_enabled ) ? '1' : '0'; ?>"
 	data-can-share-review="<?php echo $can_share_review ? '1' : '0'; ?>"
 	data-show-verified="<?php echo $show_verified ? '1' : '0'; ?>"
 	data-name-format="<?php echo esc_attr( $name_format ); ?>"
@@ -266,11 +311,13 @@ $should_render_stories      = $show_stories_section && ( $has_story_reviews || $
 				$ugcify_story_is_featured   = ! empty( $ugcify_story->is_featured );
 				$ugcify_story_thumbnail_src = $ugcify_story_thumbnail ? $ugcify_story_thumbnail['src'] : '';
 				$ugcify_story_has_video    = ! empty( $ugcify_story->_ugcify_story_has_video );
+				$ugcify_story_review_ids   = ! empty( $ugcify_story->_ugcify_story_review_ids ) && is_array( $ugcify_story->_ugcify_story_review_ids ) ? $ugcify_story->_ugcify_story_review_ids : array( (string) $ugcify_story->id );
 			?>
 			<div
 				class="ugcify-story-item <?php echo $ugcify_story_is_featured ? 'is-featured' : ''; ?>"
 				role="listitem"
 				data-review-id="<?php echo esc_attr( $ugcify_story->id ); ?>"
+				data-story-review-ids="<?php echo esc_attr( implode( ',', array_map( 'absint', $ugcify_story_review_ids ) ) ); ?>"
 				aria-label="<?php /* translators: %s: reviewer's display name */ echo esc_attr( sprintf( __( 'Story by %s', 'ugcify' ), $ugcify_story_display_name ) ); ?>"
 				<?php echo $ugcify_lightbox_enabled ? 'tabindex="0"' : ''; ?>
 			>

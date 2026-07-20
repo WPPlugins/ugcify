@@ -19,7 +19,7 @@ class Bootstrap {
 	/**
 	 * Current database schema version.
 	 */
-	private const DB_SCHEMA_VERSION = '3';
+	private const DB_SCHEMA_VERSION = '4';
 
 	/**
 	 * Plugin instance.
@@ -237,10 +237,12 @@ class Bootstrap {
 		require_once UGCIFY_PATH . 'includes/Database/Migrations/CreateReviewMetaTable.php';
 		require_once UGCIFY_PATH . 'includes/Database/Migrations/CreateReviewSyncMapTable.php';
 		require_once UGCIFY_PATH . 'includes/Database/Migrations/CreateProductTagsTable.php';
+		require_once UGCIFY_PATH . 'includes/Database/Migrations/CreateAIJobsTable.php';
 		require_once UGCIFY_PATH . 'includes/Database/Migrations/CreatePointsTable.php';
 		require_once UGCIFY_PATH . 'includes/Database/Migrations/CreateAutomationLogsTable.php';
 		require_once UGCIFY_PATH . 'includes/Database/Migrations/AddActionToPointsTable.php';
 		require_once UGCIFY_PATH . 'includes/Database/Migrations/AlterPointsTableAddTransactionFields.php';
+		require_once UGCIFY_PATH . 'includes/Database/Migrations/AlterProductTagsTableAddAIColumns.php';
 		require_once UGCIFY_PATH . 'includes/Database/Migrations/CreateAnalyticsTable.php';
 		require_once UGCIFY_PATH . 'includes/Database/Migrations/CreateInfluencerInvitationsTable.php';
 
@@ -303,6 +305,21 @@ class Bootstrap {
 					'activeTemplateId' => '',
 					'templates'        => array(
 						'minimal_grid' => array(
+							'enabled' => false,
+						),
+						'reels'        => array(
+							'enabled' => false,
+						),
+						'gallery'      => array(
+							'enabled' => false,
+						),
+						'card_carousel' => array(
+							'enabled' => false,
+						),
+						'media_mosaic' => array(
+							'enabled' => false,
+						),
+						'testimonial_carousel' => array(
 							'enabled' => false,
 						),
 					),

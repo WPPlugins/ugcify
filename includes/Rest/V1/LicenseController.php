@@ -146,7 +146,7 @@ class LicenseController extends WP_REST_Controller {
 			);
 		}
 
-		$needs_pro_install = (bool) get_option( 'ugcify_needs_pro_install' );
+		$needs_pro_install = Licensing::needs_pro_install();
 
 		return new WP_REST_Response(
 			array(
@@ -199,11 +199,6 @@ class LicenseController extends WP_REST_Controller {
 			);
 		}
 
-		// The pro build is detectable by the presence of License/Updater.php, which is
-		// stripped from the free build. When it's present we offer to restore the free
-		// build from WordPress.org so the site stops running pro-only files.
-		$needs_free_install = file_exists( UGCIFY_PATH . 'includes/License/Updater.php' );
-
 		return new WP_REST_Response(
 			array(
 				'success' => true,
@@ -211,8 +206,8 @@ class LicenseController extends WP_REST_Controller {
 				'data'    => array(
 					'status'             => $result['status'],
 					'is_dev_override'    => ! empty( $result['data']['is_dev_override'] ),
-					'needs_free_install' => $needs_free_install,
-					'free_install_nonce' => $needs_free_install ? wp_create_nonce( 'ugcify_install_free_build' ) : '',
+					'needs_free_install' => false,
+					'free_install_nonce' => '',
 				),
 			),
 			200
@@ -235,7 +230,7 @@ class LicenseController extends WP_REST_Controller {
 		$is_valid       = Licensing::is_license_valid();
 		$plan           = isset( $license_data['plan'] ) ? $license_data['plan'] : '';
 
-		$needs_pro_install = (bool) get_option( 'ugcify_needs_pro_install' );
+		$needs_pro_install = Licensing::needs_pro_install();
 
 		$response_data = array(
 			'license_key'        => ! empty( $license_key ) ? ProFunctions::encrypt_key( $license_key ) : '',

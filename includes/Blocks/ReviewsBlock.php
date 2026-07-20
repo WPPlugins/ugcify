@@ -216,6 +216,7 @@ class ReviewsBlock {
 					$style_asset = array_merge( $style_asset, $loaded_asset );
 				}
 			}
+			$style_asset['version'] = (string) filemtime( $style_file );
 
 			wp_register_style( $style_handle, $style_src, $style_asset['dependencies'], $style_asset['version'] );
 		}
@@ -333,6 +334,7 @@ class ReviewsBlock {
 			'categories'            => array( 'type' => 'array', 'items' => array( 'type' => 'string' ), 'default' => array() ),
 			'tags'                  => array( 'type' => 'array', 'items' => array( 'type' => 'string' ), 'default' => array() ),
 			'widgetType'            => array( 'type' => 'string', 'default' => 'grid' ),
+			'mediaMosaicStyle'      => array( 'type' => 'string', 'default' => 'grid' ),
 			'showHeaderTitle'       => array( 'type' => 'boolean', 'default' => true ),
 			'title'                 => array( 'type' => 'string', 'default' => 'Customers are saying' ),
 			'titleFontWeight'       => array( 'type' => 'string', 'default' => '600' ),
@@ -353,6 +355,7 @@ class ReviewsBlock {
 			'loadMoreBorderColor'   => array( 'type' => 'string', 'default' => '#201CFE' ),
 			'reviewerNameFormat'    => array( 'type' => 'string', 'default' => 'full' ),
 			'reviewerNameFontSize'  => array( 'type' => 'string', 'default' => 'medium' ),
+			'showCustomerAvatar'    => array( 'type' => 'boolean', 'default' => true ),
 			'showVerifiedCheck'     => array( 'type' => 'boolean', 'default' => true ),
 			'showInfluencerBadge'   => array( 'type' => 'boolean', 'default' => true ),
 			'reviewDateFormat'      => array( 'type' => 'string', 'default' => 'd M, Y' ),
@@ -360,6 +363,9 @@ class ReviewsBlock {
 			'reviewTextSize'        => array( 'type' => 'string', 'default' => 'medium' ),
 			'reviewTextLength'      => array( 'type' => 'string', 'default' => 'large' ),
 			'reviewCardBorderRadius' => array( 'type' => 'string', 'default' => '10' ),
+			'testimonialQuoteSize'  => array( 'type' => 'string', 'default' => 'medium' ),
+			'testimonialQuoteColor' => array( 'type' => 'string', 'default' => '#322EFE' ),
+			'testimonialQuoteOpacity' => array( 'type' => 'string', 'default' => '1' ),
 			'reviewColumn'          => array( 'type' => 'string', 'default' => '3' ),
 			'reviewsPerPage'        => array( 'type' => 'string', 'default' => '3' ),
 			'paginationType'        => array( 'type' => 'string', 'default' => 'page_number' ),
@@ -408,7 +414,7 @@ class ReviewsBlock {
 		$normalized = array_merge( $defaults, $attributes );
 
 		$requested_template = isset( $normalized['blockTemplate'] ) ? sanitize_key( (string) $normalized['blockTemplate'] ) : 'minimal_gallery';
-		$allowed_templates  = array( 'minimal_gallery', 'reels', 'carousel' );
+		$allowed_templates  = array( 'minimal_gallery', 'reels', 'carousel', 'card_carousel', 'media_mosaic', 'testimonial_carousel' );
 		if ( ! in_array( $requested_template, $allowed_templates, true ) ) {
 			$requested_template = 'minimal_gallery';
 		}
@@ -417,7 +423,7 @@ class ReviewsBlock {
 			$requested_template = 'minimal_gallery';
 		}
 
-		if ( 'carousel' === $requested_template && ! FeatureGate::is_enabled( 'block_studio_gallery' ) ) {
+		if ( in_array( $requested_template, array( 'carousel', 'card_carousel', 'media_mosaic', 'testimonial_carousel' ), true ) && ! FeatureGate::is_enabled( 'block_studio_gallery' ) ) {
 			$requested_template = 'minimal_gallery';
 		}
 
@@ -457,6 +463,8 @@ class ReviewsBlock {
 			$normalized['widgetType'] = 'reels';
 		} elseif ( 'carousel' === $requested_template ) {
 			$normalized['widgetType'] = 'gallery';
+		} elseif ( in_array( $requested_template, array( 'card_carousel', 'media_mosaic', 'testimonial_carousel' ), true ) ) {
+			$normalized['widgetType'] = $requested_template;
 		} else {
 			$widget_type = isset( $normalized['widgetType'] ) ? sanitize_key( (string) $normalized['widgetType'] ) : 'grid';
 			$normalized['widgetType'] = in_array( $widget_type, array( 'grid', 'masonry', 'slider' ), true ) ? $widget_type : 'grid';

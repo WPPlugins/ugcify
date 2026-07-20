@@ -31,6 +31,7 @@ $instance_id = isset( $instance_id ) ? (string) $instance_id : wp_unique_id( 'ug
 	data-autoplay-video="<?php echo $ugcify_autoplay_video_enabled ? '1' : '0'; ?>"
 	data-lightbox="<?php echo $ugcify_lightbox_enabled ? '1' : '0'; ?>"
 	data-direct-add-to-cart="<?php echo $ugcify_direct_add_to_cart_enabled ? '1' : '0'; ?>"
+	data-helpful-votes="<?php echo ! empty( $ugcify_helpful_votes_enabled ) ? '1' : '0'; ?>"
 	data-slide-in-after="<?php echo esc_attr( $ugcify_slide_in_after_seconds ); ?>"
 	style="display:none;"
 	role="dialog"
@@ -39,20 +40,6 @@ $instance_id = isset( $instance_id ) ? (string) $instance_id : wp_unique_id( 'ug
 	aria-hidden="true"
 >
 	<div class="ugcify-reels-modal-backdrop" aria-hidden="true"></div>
-
-	<!-- Previous reel button -->
-	<button class="ugcify-reels-nav ugcify-reels-nav-prev" type="button" aria-label="<?php esc_attr_e( 'Previous review', 'ugcify' ); ?>" style="display:none;">
-		<svg width="10" height="18" viewBox="0 0 10 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-			<path d="M9 1L1 9l8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-		</svg>
-	</button>
-
-	<!-- Next reel button -->
-	<button class="ugcify-reels-nav ugcify-reels-nav-next" type="button" aria-label="<?php esc_attr_e( 'Next review', 'ugcify' ); ?>" style="display:none;">
-		<svg width="10" height="18" viewBox="0 0 10 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-			<path d="M1 1l8 8-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-		</svg>
-	</button>
 
 	<div class="ugcify-reels-modal-container">
 
@@ -73,6 +60,17 @@ $instance_id = isset( $instance_id ) ? (string) $instance_id : wp_unique_id( 'ug
 			<!-- JS injects <video>, <img>, or <iframe> here -->
 		</div>
 
+		<button class="ugcify-reels-media-nav ugcify-reels-media-nav-prev" type="button" aria-label="<?php esc_attr_e( 'Previous attachment', 'ugcify' ); ?>" style="display:none;">
+			<svg width="10" height="18" viewBox="0 0 10 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+				<path d="M9 1L1 9l8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+			</svg>
+		</button>
+		<button class="ugcify-reels-media-nav ugcify-reels-media-nav-next" type="button" aria-label="<?php esc_attr_e( 'Next attachment', 'ugcify' ); ?>" style="display:none;">
+			<svg width="10" height="18" viewBox="0 0 10 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+				<path d="M1 1l8 8-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+			</svg>
+		</button>
+
 		<!-- Video controls -->
 		<div class="ugcify-reels-video-controls" aria-label="<?php esc_attr_e( 'Video controls', 'ugcify' ); ?>" aria-hidden="true" data-label-play="<?php esc_attr_e( 'Play video', 'ugcify' ); ?>" data-label-mute="<?php esc_attr_e( 'Mute video', 'ugcify' ); ?>" data-label-unmute="<?php esc_attr_e( 'Unmute video', 'ugcify' ); ?>">
 			<div class="ugcify-reels-video-controls__overlay" aria-label="<?php esc_attr_e( 'Playback controls', 'ugcify' ); ?>">
@@ -92,29 +90,33 @@ $instance_id = isset( $instance_id ) ? (string) $instance_id : wp_unique_id( 'ug
 			</div>
 		</div>
 
-		<!-- Right-side share action -->
-		<div class="ugcify-reels-actions" style="display:none;" aria-label="<?php esc_attr_e( 'Review actions', 'ugcify' ); ?>">
-			<button type="button" class="ugcify-reels-action-item ugcify-reels-action-share ugcify-reels-share-btn" aria-label="<?php esc_attr_e( 'Share this review', 'ugcify' ); ?>">
-				<span class="ugcify-reels-action-icon" aria-hidden="true">
-					<svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-						<path d="M22 2L11 13" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-						<path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-					</svg>
-				</span>
-			</button>
-		</div>
-
-		<!-- Bottom overlay: author + review text -->
-		<div class="ugcify-reels-overlay-info" style="display:none;">
-			<div class="ugcify-reels-author-row">
-				<div class="ugcify-reels-author-avatar" aria-hidden="true"></div>
-				<div class="ugcify-reels-author-details">
-					<span class="ugcify-reels-author-name"></span>
-					<span class="ugcify-reels-review-time"></span>
+		<!-- Bottom overlay: review details + utility actions -->
+		<div class="ugcify-reels-bottom-layout" style="display:none;">
+			<div class="ugcify-reels-bottom-main">
+				<div class="ugcify-reels-overlay-info" style="display:none;">
+					<div class="ugcify-reels-author-row">
+						<div class="ugcify-reels-author-avatar" aria-hidden="true"></div>
+						<div class="ugcify-reels-author-details">
+							<span class="ugcify-reels-author-name"></span>
+							<span class="ugcify-reels-review-time"></span>
+						</div>
+					</div>
+					<div class="ugcify-reels-review-text"></div>
+					<div class="ugcify-reels-stars-row" aria-label="<?php esc_attr_e( 'Star rating', 'ugcify' ); ?>"></div>
 				</div>
 			</div>
-			<div class="ugcify-reels-review-text"></div>
-			<div class="ugcify-reels-stars-row" aria-label="<?php esc_attr_e( 'Star rating', 'ugcify' ); ?>"></div>
+			<div class="ugcify-reels-bottom-utilities">
+				<div class="ugcify-reels-actions" style="display:none;" aria-label="<?php esc_attr_e( 'Review actions', 'ugcify' ); ?>">
+					<div class="ugcify-reels-helpful-votes"></div>
+					<button type="button" class="ugcify-reels-action-item ugcify-reels-action-share ugcify-reels-share-btn" aria-label="<?php esc_attr_e( 'Share this review', 'ugcify' ); ?>">
+						<span class="ugcify-reels-action-icon" aria-hidden="true">
+							<svg width="20" height="20" viewBox="0 0 15 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<path fill-rule="evenodd" clip-rule="evenodd" d="M14.9996 6.02285C14.9931 6.20702 14.909 6.38036 14.7672 6.50171L9.31262 11.1684C9.11061 11.3412 8.8237 11.382 8.57967 11.2727C8.33564 11.1634 8.17991 10.9243 8.18183 10.6619L8.19879 8.34842C6.2869 8.43427 4.89912 8.87727 3.84807 9.45589C2.67083 10.104 1.8719 10.9459 1.21423 11.7498C1.03334 11.9708 0.729368 12.0561 0.456132 11.9624C0.182895 11.8687 -1.26571e-08 11.6164 0 11.3333C1.11745e-07 8.8337 0.917382 6.73509 2.51888 5.26409C3.97149 3.92985 5.94516 3.14965 8.20381 3.01946L8.20381 0.666683C8.20381 0.396798 8.37023 0.153538 8.62534 0.0505092C8.88046 -0.0525196 9.17394 0.00501139 9.36872 0.196234L14.8013 5.52954C14.9343 5.66011 15.0061 5.83868 14.9996 6.02285ZM9.56745 2.28076V3.66667C9.56745 3.84348 9.49561 4.01305 9.36775 4.13807C9.23988 4.26309 9.06646 4.33333 8.88563 4.33333C6.63382 4.33333 4.75874 5.03611 3.45253 6.23589C2.56417 7.05186 1.91545 8.11889 1.59304 9.40306C2.04562 9.01032 2.56737 8.6308 3.17905 8.29406C4.57939 7.52315 6.40711 6.99999 8.88563 6.99999C9.0673 6.99999 9.24147 7.07088 9.36947 7.19694C9.49747 7.323 9.56873 7.49379 9.56743 7.67143L9.55631 9.18817L13.3218 5.96657L9.56745 2.28076Z" fill="currentColor"/>
+							</svg>
+						</span>
+					</button>
+				</div>
+			</div>
 		</div>
 
 		<!-- Shared overlay layer: shows either the cart sheet OR the share sheet -->
@@ -185,7 +187,54 @@ $instance_id = isset( $instance_id ) ? (string) $instance_id : wp_unique_id( 'ug
 				<div class="ugcify-reels-share-error" aria-live="polite" hidden></div>
 			</div>
 
+			<!-- Read more sheet — toggled by JS, hidden by default -->
+			<div class="ugcify-reels-read-more-sheet" role="dialog" aria-label="<?php esc_attr_e( 'Full review text', 'ugcify' ); ?>" style="display:none;">
+				<div class="ugcify-reels-direct-cart-header">
+					<div class="ugcify-reels-direct-cart-header-copy">
+						<span class="ugcify-reels-direct-cart-kicker"><?php esc_html_e( 'Review Details', 'ugcify' ); ?></span>
+					</div>
+					<button type="button" class="ugcify-reels-read-more-close" aria-label="<?php esc_attr_e( 'Close review details panel', 'ugcify' ); ?>">
+						<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 21 21" fill="none" aria-hidden="true"><path d="M16.8889 5.83511L14.4316 3.37778L10.1334 7.676L5.83514 3.37778L3.37781 5.83511L7.67603 10.1333L3.37781 14.4316L5.83514 16.8889L10.1334 12.5907L14.4316 16.8889L16.8889 14.4316L12.5907 10.1333L16.8889 5.83511Z" fill="currentColor"/></svg>
+					</button>
+				</div>
+				<div class="ugcify-reels-read-more-body">
+					<div class="ugcify-reels-read-more-text"></div>
+					<div class="ugcify-reels-read-more-product" style="display:none;">
+						<div class="ugcify-reels-direct-cart-product">
+							<div class="ugcify-reels-read-more-product-thumb ugcify-reels-direct-cart-thumb" aria-hidden="true"></div>
+							<div class="ugcify-reels-direct-cart-summary">
+								<a href="#" class="ugcify-reels-read-more-product-title ugcify-reels-direct-cart-title"></a>
+								<div class="ugcify-reels-direct-cart-price">
+									<span class="ugcify-reels-read-more-price-current ugcify-reels-direct-cart-price-current"></span>
+									<span class="ugcify-reels-read-more-price-original ugcify-reels-direct-cart-price-original"></span>
+								</div>
+							</div>
+						</div>
+						<div class="ugcify-reels-read-more-variations ugcify-reels-direct-cart-variations" style="display:none;"></div>
+						<div class="ugcify-reels-direct-cart-actions">
+							<button type="button" class="ugcify-reels-read-more-cart-button ugcify-reels-direct-cart-button"><?php esc_html_e( 'Add To Cart', 'ugcify' ); ?></button>
+						</div>
+					</div>
+				</div>
+			</div>
+
 		</div><!-- .ugcify-reels-direct-cart-layer -->
 
 	</div><!-- .ugcify-reels-modal-container -->
+	<div class="ugcify-reels-review-nav" aria-label="<?php esc_attr_e( 'Review navigation', 'ugcify' ); ?>" style="display:none;">
+		<button class="ugcify-reels-nav ugcify-reels-nav-prev" type="button" aria-label="<?php esc_attr_e( 'Previous review', 'ugcify' ); ?>" style="display:none;">
+			<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+				<path d="M9.57 5.92993L3.5 11.9999L9.57 18.0699" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+				<path d="M20.5 12H3.67004" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+			</svg>
+			<span><?php esc_html_e( 'Previous', 'ugcify' ); ?></span>
+		</button>
+		<button class="ugcify-reels-nav ugcify-reels-nav-next" type="button" aria-label="<?php esc_attr_e( 'Next review', 'ugcify' ); ?>" style="display:none;">
+			<span><?php esc_html_e( 'Next', 'ugcify' ); ?></span>
+			<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+				<path d="M14.4301 5.92993L20.5001 11.9999L14.4301 18.0699" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+				<path d="M3.5 12H20.33" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+			</svg>
+		</button>
+	</div>
 </div><!-- .ugcify-reels-modal-overlay -->

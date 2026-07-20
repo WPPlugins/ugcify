@@ -164,7 +164,7 @@ class ABVariantRuntime {
 	 */
 	public function resolve_widget_type( $product_id, $fallback_widget_type ) {
 		$fallback_widget_type = sanitize_key( (string) $fallback_widget_type );
-		if ( ! in_array( $fallback_widget_type, array( 'grid', 'masonry', 'slider', 'list', 'reels', 'gallery' ), true ) ) {
+		if ( ! in_array( $fallback_widget_type, array( 'grid', 'masonry', 'slider', 'list', 'reels', 'gallery', 'card_carousel', 'media_mosaic', 'testimonial_carousel' ), true ) ) {
 			$fallback_widget_type = 'grid';
 		}
 
@@ -194,7 +194,7 @@ class ABVariantRuntime {
 		}
 
 		$gallery_layout = sanitize_key( isset( $variation_defaults['gallery_layout'] ) ? (string) $variation_defaults['gallery_layout'] : '' );
-		if ( in_array( $gallery_layout, array( 'grid', 'masonry', 'slider', 'gallery', 'reels' ), true ) ) {
+		if ( in_array( $gallery_layout, array( 'grid', 'masonry', 'slider', 'gallery', 'reels', 'card_carousel', 'media_mosaic', 'testimonial_carousel' ), true ) ) {
 			return $gallery_layout;
 		}
 

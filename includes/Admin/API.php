@@ -20,9 +20,14 @@ class API {
 	 */
 	public function register_routes() {
 		// Reviews API.
+		require_once UGCIFY_PATH . 'includes/Review/HelpfulVotes.php';
 		require_once UGCIFY_PATH . 'includes/Admin/API/ReviewsAPI.php';
 		$reviews_api = new API\ReviewsAPI();
 		$reviews_api->register_routes();
+
+		require_once UGCIFY_PATH . 'includes/Admin/API/HelpfulVotesAPI.php';
+		$helpful_votes_api = new API\HelpfulVotesAPI();
+		$helpful_votes_api->register_routes();
 
 		// Reviews Bulk API.
 		require_once UGCIFY_PATH . 'includes/Admin/API/ReviewsBulkAPI.php';
@@ -113,6 +118,24 @@ class API {
 			require_once UGCIFY_PATH . 'includes/Admin/API/ProductTagsAPI.php';
 			$product_tags_api = new API\ProductTagsAPI();
 			$product_tags_api->register_routes();
+
+			// AI-assisted hotspot suggestions API.
+			require_once UGCIFY_PATH . 'includes/AI/AIJobRepository.php';
+			require_once UGCIFY_PATH . 'includes/AI/AIProviderInterface.php';
+			require_once UGCIFY_PATH . 'includes/AI/AISettings.php';
+			require_once UGCIFY_PATH . 'includes/AI/AbstractAIProvider.php';
+			require_once UGCIFY_PATH . 'includes/AI/WordPressAIProvider.php';
+			require_once UGCIFY_PATH . 'includes/AI/AnthropicProvider.php';
+			require_once UGCIFY_PATH . 'includes/AI/OpenAIProvider.php';
+			require_once UGCIFY_PATH . 'includes/AI/GeminiProvider.php';
+			require_once UGCIFY_PATH . 'includes/AI/AIProviderFactory.php';
+			require_once UGCIFY_PATH . 'includes/AI/AnthropicClient.php';
+			require_once UGCIFY_PATH . 'includes/AI/ProductDescriptorService.php';
+			require_once UGCIFY_PATH . 'includes/AI/CandidateProductService.php';
+			require_once UGCIFY_PATH . 'includes/AI/HotspotSuggestionService.php';
+			require_once UGCIFY_PATH . 'includes/Admin/API/AIHotspotAPI.php';
+			$ai_hotspot_api = new API\AIHotspotAPI();
+			$ai_hotspot_api->register_routes();
 		}
 
 		// GROWTH: automation API (post-purchase email triggers).

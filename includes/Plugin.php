@@ -8,6 +8,7 @@
 namespace Ugcify;
 
 use Ugcify\Elementor\Integration as ElementorIntegration;
+use Ugcify\Bricks\Integration as BricksIntegration;
 use Ugcify\Helpers\FeatureGate;
 use Ugcify\License\Licensing;
 use Ugcify\License\LicenseHelper;
@@ -106,6 +107,7 @@ class Plugin {
 
 		// Load Gutenberg blocks.
 		require_once UGCIFY_PATH . 'includes/Blocks/ReviewsBlock.php';
+		require_once UGCIFY_PATH . 'includes/Bricks/Integration.php';
 
 
 		// Load form components.
@@ -155,6 +157,9 @@ class Plugin {
 
 		// Load Elementor integration.
 		new ElementorIntegration();
+
+		// Load Bricks integration.
+		new BricksIntegration();
 
 		// WooCommerce integration.
 		if ( class_exists( 'WooCommerce' ) ) {
@@ -328,19 +333,46 @@ class Plugin {
 		// Load WordPress editor scripts for TinyMCE (used by email settings).
 		wp_enqueue_editor();
 
-		$admin_app_path     = UGCIFY_PATH . 'assets/admin/app.js';
-		$admin_app_version  = file_exists( $admin_app_path ) ? (string) filemtime( $admin_app_path ) : UGCIFY_VERSION;
-		$admin_css_path     = UGCIFY_PATH . 'assets/admin/styles.css';
-		$admin_css_version  = file_exists( $admin_css_path ) ? (string) filemtime( $admin_css_path ) : UGCIFY_VERSION;
+		$admin_app_path   = UGCIFY_PATH . 'assets/admin/app.js';
+		$admin_asset_file = UGCIFY_PATH . 'assets/admin/app.asset.php';
+		$admin_asset      = array(
+			'dependencies' => array( 'wp-element', 'wp-i18n', 'wp-components', 'wp-data' ),
+			'version'      => file_exists( $admin_app_path ) ? (string) filemtime( $admin_app_path ) : UGCIFY_VERSION,
+		);
+		if ( file_exists( $admin_asset_file ) ) {
+			$loaded_asset = require $admin_asset_file;
+			if ( is_array( $loaded_asset ) ) {
+				$admin_asset = array_merge( $admin_asset, $loaded_asset );
+			}
+		}
+		$admin_asset['dependencies'] = array_values(
+			array_unique(
+				array_merge(
+					array( 'wp-element', 'wp-i18n', 'wp-components', 'wp-data' ),
+					isset( $admin_asset['dependencies'] ) && is_array( $admin_asset['dependencies'] ) ? $admin_asset['dependencies'] : array()
+				)
+			)
+		);
+		$admin_css_path  = UGCIFY_PATH . 'assets/admin/styles.css';
+		$admin_css_asset = array(
+			'version' => file_exists( $admin_css_path ) ? (string) filemtime( $admin_css_path ) : UGCIFY_VERSION,
+		);
+		$admin_css_asset_file = UGCIFY_PATH . 'assets/admin/styles.asset.php';
+		if ( file_exists( $admin_css_asset_file ) ) {
+			$loaded_asset = require $admin_css_asset_file;
+			if ( is_array( $loaded_asset ) ) {
+				$admin_css_asset = array_merge( $admin_css_asset, $loaded_asset );
+			}
+		}
 		$admin_app_css_path = UGCIFY_PATH . 'assets/admin/app.css';
-		$admin_app_css_ver  = file_exists( $admin_app_css_path ) ? (string) filemtime( $admin_app_css_path ) : UGCIFY_VERSION;
+		$admin_app_css_ver  = isset( $admin_asset['version'] ) ? (string) $admin_asset['version'] : ( file_exists( $admin_app_css_path ) ? (string) filemtime( $admin_app_css_path ) : UGCIFY_VERSION );
 
 		// Enqueue admin React app.
 		wp_enqueue_script(
 			'ugcify-admin',
 			UGCIFY_URL . 'assets/admin/app.js',
-			array( 'wp-element', 'wp-i18n', 'wp-components', 'wp-data' ),
-			$admin_app_version,
+			$admin_asset['dependencies'],
+			$admin_asset['version'],
 			true
 		);
 
@@ -356,7 +388,7 @@ class Plugin {
 			'ugcify-admin',
 			UGCIFY_URL . 'assets/admin/styles.css',
 			array(),
-			$admin_css_version
+			$admin_css_asset['version']
 		);
 
 		// Enqueue admin app styles (includes automation canvas styles).
@@ -415,6 +447,7 @@ class Plugin {
 
 		// Localize script with data.
 		require_once UGCIFY_PATH . 'includes/Admin/API/OnboardingTourAPI.php';
+		require_once UGCIFY_PATH . 'includes/Admin/API/RewardSettingsAPI.php';
 
 		wp_localize_script(
 			'ugcify-admin',
@@ -432,6 +465,7 @@ class Plugin {
 				'siteUrl'          => site_url(),
 				'siteLogo'         => $logo_url,
 				'siteFavicon'      => $favicon_url,
+				'socialShareEnabled' => \Ugcify\Admin\API\RewardSettingsAPI::is_social_share_enabled(),
 				'isMailMintActive' => defined( 'MAILMINT' ),
 				'wcReviewCount'    => $wc_review_count,
 				// License / plan data — values provided by ugcify-pro when active.
@@ -581,10 +615,15 @@ class Plugin {
 		if ( ! $this->should_load_ugcify_assets() ) {
 			return;
 		}
-		$frontend_asset_file = UGCIFY_PATH . 'assets/frontend/app.asset.php';
-		$frontend_asset      = array(
+		$frontend_asset_file       = UGCIFY_PATH . 'assets/frontend/app.asset.php';
+		$frontend_style_file       = UGCIFY_PATH . 'assets/frontend/styles.css';
+		$frontend_style_asset_file = UGCIFY_PATH . 'assets/frontend/styles.asset.php';
+		$frontend_asset            = array(
 			'dependencies' => array( 'jquery', 'wp-i18n' ),
 			'version'      => UGCIFY_VERSION,
+		);
+		$frontend_style_asset = array(
+			'version' => file_exists( $frontend_style_file ) ? (string) filemtime( $frontend_style_file ) : UGCIFY_VERSION,
 		);
 
 		if ( file_exists( $frontend_asset_file ) ) {
@@ -592,6 +631,15 @@ class Plugin {
 			if ( is_array( $loaded_asset ) ) {
 				$frontend_asset = array_merge( $frontend_asset, $loaded_asset );
 			}
+		}
+		if ( file_exists( $frontend_style_asset_file ) ) {
+			$loaded_asset = require $frontend_style_asset_file;
+			if ( is_array( $loaded_asset ) ) {
+				$frontend_style_asset = array_merge( $frontend_style_asset, $loaded_asset );
+			}
+		}
+		if ( file_exists( $frontend_style_file ) ) {
+			$frontend_style_asset['version'] = (string) filemtime( $frontend_style_file );
 		}
 
 		$frontend_asset['dependencies'] = array_values(
@@ -624,7 +672,7 @@ class Plugin {
 			'ugcify-frontend',
 			UGCIFY_URL . 'assets/frontend/styles.css',
 			array(),
-			UGCIFY_VERSION
+			$frontend_style_asset['version']
 		);
 		wp_add_inline_style(
 			'ugcify-frontend',
@@ -633,6 +681,10 @@ class Plugin {
 		wp_add_inline_style(
 			'ugcify-frontend',
 			'.woocommerce-tabs .ugcify-product-reviews-container.ugcify-reviews-wrapper .ugcify-main-title,.woocommerce-Tabs-panel .ugcify-product-reviews-container.ugcify-reviews-wrapper .ugcify-main-title{display:block!important}'
+		);
+		wp_add_inline_style(
+			'ugcify-frontend',
+			'body.wp-theme-blocksy .woocommerce-tabs .ugcify-product-reviews-container.ugcify-reviews-wrapper,body.wp-theme-blocksy .woocommerce-Tabs-panel .ugcify-product-reviews-container.ugcify-reviews-wrapper,body.theme-blocksy .woocommerce-tabs .ugcify-product-reviews-container.ugcify-reviews-wrapper,body.theme-blocksy .woocommerce-Tabs-panel .ugcify-product-reviews-container.ugcify-reviews-wrapper,body.ct-theme-blocksy .woocommerce-tabs .ugcify-product-reviews-container.ugcify-reviews-wrapper,body.ct-theme-blocksy .woocommerce-Tabs-panel .ugcify-product-reviews-container.ugcify-reviews-wrapper{width:min(100%,var(--theme-container-width,var(--theme-normal-container-max-width,1290px)))!important;max-width:var(--theme-normal-container-max-width,1290px)!important;margin-left:auto!important;margin-right:auto!important}'
 		);
 		wp_add_inline_style(
 			'ugcify-frontend',
@@ -698,6 +750,7 @@ class Plugin {
 				'gmtOffset'        => (float) get_option( 'gmt_offset', 0 ),
 				'wcCartRedirect'   => $wc_cart_redirect === 'yes',
 				'wcCartUrl'        => $wc_cart_url,
+				'isLoggedIn'       => is_user_logged_in(),
 				'rewardsEnabled'   => \Ugcify\Admin\API\RewardSettingsAPI::is_enabled(),
 				'socialShareEnabled' => \Ugcify\Admin\API\RewardSettingsAPI::is_social_share_enabled(),
 				'i18n'      => array(
@@ -712,11 +765,21 @@ class Plugin {
 					'readMore'             => __( 'Read More', 'ugcify' ),
 					'readLess'             => __( 'Read less', 'ugcify' ),
 					'shareDefaultText'     => __( 'Check out this review:', 'ugcify' ),
+					'helpful'              => __( 'Helpful', 'ugcify' ),
+					'notHelpful'           => __( 'Not helpful', 'ugcify' ),
+					'loginToVote'          => __( 'Log in to vote on this review.', 'ugcify' ),
+					'voteError'            => __( 'Could not save your vote. Please try again.', 'ugcify' ),
 					'shareCopiedLabel'     => __( 'Copied!', 'ugcify' ),
 					'shareCopyManualLabel' => __( 'Press Ctrl+C to copy', 'ugcify' ),
 					'shareErrorLabel'      => __( 'Could not create share link. Please try again.', 'ugcify' ),
 				),
 			)
+		);
+
+		wp_add_inline_script(
+			'ugcify-frontend',
+			"(function(){function all(){return Array.prototype.slice.call(document.querySelectorAll('.ugcify-share-modal-overlay'));}function closeAll(){all().forEach(function(modal){modal.setAttribute('hidden','');});document.body.classList.remove('ugcify-share-modal-open');}function dedupe(){var visible=all().filter(function(modal){return !modal.hasAttribute('hidden');});if(visible.length<2){return;}var keep=visible[visible.length-1];visible.forEach(function(modal){if(modal!==keep){modal.setAttribute('hidden','');}});}document.addEventListener('click',function(event){var target=event.target;if(!(target instanceof Element)){return;}var trigger=target.closest('.ugcify-share-trigger');if(trigger){setTimeout(dedupe,0);return;}var closeButton=target.closest('.ugcify-share-modal-close');var overlay=target.classList.contains('ugcify-share-modal-overlay')?target:null;if(!closeButton&&!overlay){return;}event.preventDefault();event.stopPropagation();if(event.stopImmediatePropagation){event.stopImmediatePropagation();}closeAll();},true);}());",
+			'after'
 		);
 	}
 
@@ -947,6 +1010,11 @@ class Plugin {
 			wp_send_json_error( __( 'You do not have permission to install plugins.', 'ugcify' ) );
 		}
 
+		if ( Licensing::is_pro_build_installed() ) {
+			Licensing::clear_pro_install_flags();
+			wp_send_json_success( array( 'message' => __( 'Pro build is already installed.', 'ugcify' ) ) );
+		}
+
 		$download_url = (string) get_option( 'ugcify_pro_download_url', '' );
 
 		if ( empty( $download_url ) ) {
@@ -988,9 +1056,7 @@ class Plugin {
 		}
 
 		// Belt-and-suspenders cleanup (on_upgrade_complete also fires via upgrader hook).
-		delete_option( 'ugcify_needs_pro_install' );
-		delete_option( 'ugcify_pro_download_url' );
-		delete_transient( 'ugcify_force_edd_install' );
+		Licensing::clear_pro_install_flags();
 
 		wp_send_json_success( array( 'message' => __( 'Pro build installed successfully.', 'ugcify' ) ) );
 	}
@@ -1054,9 +1120,7 @@ class Plugin {
 		}
 
 		// Clean up any pro-install bookkeeping that may still be set.
-		delete_option( 'ugcify_needs_pro_install' );
-		delete_option( 'ugcify_pro_download_url' );
-		delete_transient( 'ugcify_force_edd_install' );
+		Licensing::clear_pro_install_flags();
 
 		wp_send_json_success( array( 'message' => __( 'Free build restored successfully.', 'ugcify' ) ) );
 	}

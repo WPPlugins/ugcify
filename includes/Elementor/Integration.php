@@ -46,6 +46,39 @@ class Integration {
 	public function init_hooks() {
 		add_action( 'elementor/widgets/register', array( $this, 'register_widgets' ) );
 		add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'enqueue_editor_assets' ) );
+		add_action( 'wp', array( $this, 'maybe_mark_frontend_assets_needed' ) );
+	}
+
+	/**
+	 * Detect UGCify widgets stored in Elementor data before wp_head is rendered.
+	 *
+	 * Elementor widgets live in post meta rather than post_content, so the normal
+	 * shortcode scan cannot discover them in time to enqueue frontend assets.
+	 *
+	 * @return void
+	 */
+	public function maybe_mark_frontend_assets_needed() {
+		if ( is_admin() || ! is_singular() ) {
+			return;
+		}
+
+		$post_id = get_queried_object_id();
+		if ( ! $post_id ) {
+			return;
+		}
+
+		$elementor_data = get_post_meta( $post_id, '_elementor_data', true );
+		if ( is_array( $elementor_data ) ) {
+			$elementor_data = wp_json_encode( $elementor_data );
+		}
+
+		if ( ! is_string( $elementor_data ) || '' === $elementor_data ) {
+			return;
+		}
+
+		if ( false !== strpos( $elementor_data, 'ugcify_gallery' ) || false !== strpos( $elementor_data, 'ugcify_reviews' ) ) {
+			do_action( 'ugcify_assets_needed' );
+		}
 	}
 
 	/**

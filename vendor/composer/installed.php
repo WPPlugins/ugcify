@@ -3,7 +3,7 @@
         'name' => 'coderexltd/ugcify',
         'pretty_version' => 'dev-develop',
         'version' => 'dev-develop',
-        'reference' => '4ef78c1aaa00d568971b6fefadec15eea9bfbb64',
+        'reference' => '3285ad3f755419972671d910d1603a51561b671e',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'coderexltd/ugcify' => array(
             'pretty_version' => 'dev-develop',
             'version' => 'dev-develop',
-            'reference' => '4ef78c1aaa00d568971b6fefadec15eea9bfbb64',
+            'reference' => '3285ad3f755419972671d910d1603a51561b671e',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -31,7 +31,7 @@
         'linno/telemetry' => array(
             'pretty_version' => 'dev-update-for-onboarding',
             'version' => 'dev-update-for-onboarding',
-            'reference' => '6d1017f7b02e84f5c2e9e1366e97eeab11e84ebc',
+            'reference' => '6ed9e91a366b27f7906006f1a47761e7b4ebe260',
             'type' => 'library',
             'install_path' => __DIR__ . '/../linno/telemetry',
             'aliases' => array(),

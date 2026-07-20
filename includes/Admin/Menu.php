@@ -121,7 +121,7 @@ class Menu {
 			__( 'Settings', 'ugcify' ),
 			__( 'Settings', 'ugcify' ),
 			'manage_options',
-			'ugcify#/settings/fraud-management',
+			'ugcify#/settings/ai-hotspots',
 			array( $this, 'render_admin_page' )
 		);
 

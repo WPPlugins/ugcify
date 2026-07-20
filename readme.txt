@@ -5,7 +5,7 @@ Requires at least: 6.1
 Tested up to: 7.0
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -257,13 +257,14 @@ Plus, if you can get past customers to share photos with you personally, you can
 
 **PRO FEATURES**
 
+* AI Auto-Tagging <em>• New</em>
 * Reels Style layout (with stories and column control)
 * Amazon-style Carousel layout
 * Customize layout colors and content
 * Email automation workflows (via Mail Mint)
 * Influencer Content Portal
 * Instagram UGC import via hashtags
-* TikTok UGC import via hashtags
+* TikTok UGC import via URL
 * YouTube UGC import via URL
 * Points, Badges, and Discount Rewards System
 * A/B Testing UGC
@@ -407,7 +408,31 @@ Customer photos and videos remain in your WordPress media library. Your data is 
 9. **WooCommerce Migration** - Import all your existing WooCommerce reviews in one click
 10. **Setup Wizard** - Fully configured in under five minutes
 
+== Screenshots ==
+
+1. Review Section Transformation With Real Photos
+2. UGC & Review Submission Form
+3. Review Queue In UGCify
+4. UGC Layouts & Customization
+5. UGC Form Customization
+6. Social Posts Import As UGC
+7. Dashboard & Quick Analytics For UGC
+8. Product Tagging With Hotspot
+9. Automated Emails For Reviews
+10. Email automation workflows (via Mail Mint) (Pro)
+11. Rewards System (Pro)
+12. Fraud Management
+
 == Changelog ==
+
+= 1.0.4 (2026-07-17) =
+* Enhancement: Added a custom dashboard date picker for filtering.
+* Enhancement: Optimized assets across the plugin.
+* Fix: Added demo images to admin previews.
+* Fix: Corrected masonry widget layouts where available.
+* Fix: Improved theme compatibility.
+* Fix: Standardized colors, modals, and other UI elements across the plugin.
+* Compatibility: Compatible with the latest Pro features.
 
 = 1.0.3 (2026-06-08) =
 * Enhancement: Updated licence activation flow.
@@ -438,6 +463,9 @@ Customer photos and videos remain in your WordPress media library. Your data is 
 * Six-step setup wizard
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+Adds dashboard filtering, performance improvements, UI and compatibility fixes, and support for the latest Pro features.
 
 = 1.0.0 =
 Initial release. No upgrade steps needed.
