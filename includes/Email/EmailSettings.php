@@ -9,6 +9,8 @@
 
 namespace Ugcify\Email;
 
+use Ugcify\Helpers\FeatureGate;
+
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -32,6 +34,13 @@ class EmailSettings {
 	 * @var string
 	 */
 	const TYPES_OPTION = 'ugcify_email_types';
+
+	/**
+	 * Option key marking the saved order-complete body upgrade.
+	 *
+	 * @var string
+	 */
+	const ORDER_COMPLETE_REVIEW_BODY_UPGRADED_OPTION = 'ugcify_order_complete_review_body_upgraded';
 
 	/**
 	 * Get default global settings.
@@ -175,7 +184,7 @@ class EmailSettings {
 			'influencer_invitation' => array(
 				'title'     => __( 'Influencer Invitation Email', 'ugcify' ),
 				'recipient' => 'user',
-				'enabled'   => true,
+				'enabled'   => false,
 				'subject'   => __( 'You are invited to join the {site_name} creator portal', 'ugcify' ),
 				'body'      => self::get_default_influencer_invitation_body(),
 			),
@@ -191,6 +200,8 @@ class EmailSettings {
 		$defaults = self::get_default_email_types();
 		$saved    = get_option( self::TYPES_OPTION, array() );
 
+		self::maybe_upgrade_order_complete_saved_body( $saved, $defaults );
+
 		// Merge saved settings into defaults per email type.
 		foreach ( $defaults as $key => $default ) {
 			$overrides = self::get_saved_type_overrides( $key, $saved );
@@ -200,7 +211,44 @@ class EmailSettings {
 			}
 		}
 
+		// Influencer invitation email follows the influencer_portal feature gate.
+		// Force disabled when the feature is not active so downgraded accounts
+		// never send invitation emails they can no longer manage.
+		if ( ! FeatureGate::is_enabled( 'influencer_portal' ) ) {
+			$defaults['influencer_invitation']['enabled'] = false;
+		}
+
 		return $defaults;
+	}
+
+	/**
+	 * Replace saved generic order-complete body with the review request body once.
+	 *
+	 * @param array $saved    Saved email type settings.
+	 * @param array $defaults Default email type settings.
+	 * @return void
+	 */
+	private static function maybe_upgrade_order_complete_saved_body( array &$saved, array $defaults ) {
+		if ( ! function_exists( 'update_option' ) ) {
+			return;
+		}
+
+		if ( get_option( self::ORDER_COMPLETE_REVIEW_BODY_UPGRADED_OPTION, false ) ) {
+			return;
+		}
+
+		if ( empty( $defaults['order_complete']['body'] ) ) {
+			return;
+		}
+
+		if ( ! isset( $saved['order_complete'] ) || ! is_array( $saved['order_complete'] ) ) {
+			update_option( self::ORDER_COMPLETE_REVIEW_BODY_UPGRADED_OPTION, true, false );
+			return;
+		}
+
+		$saved['order_complete']['body'] = $defaults['order_complete']['body'];
+		update_option( self::TYPES_OPTION, $saved );
+		update_option( self::ORDER_COMPLETE_REVIEW_BODY_UPGRADED_OPTION, true, false );
 	}
 
 	private static function get_saved_type_overrides( string $key, array $saved ): array {
@@ -311,6 +359,9 @@ class EmailSettings {
 				'{order_id}'     => __( 'WooCommerce order ID', 'ugcify' ),
 				'{product_name}' => __( 'Product name', 'ugcify' ),
 				'{product_link}' => __( 'Product name with link', 'ugcify' ),
+				'{review_url}'   => __( 'Direct URL to submit a review for single-product orders', 'ugcify' ),
+				'{order_review_cta}' => __( 'Adaptive review CTA: button for one product, table for multiple products', 'ugcify' ),
+				'{order_products_review_table}' => __( 'Review request table for multi-product orders', 'ugcify' ),
 			),
 			'review_submit'  => array(
 				'{review_content}' => __( 'Review text content', 'ugcify' ),
@@ -403,11 +454,13 @@ class EmailSettings {
 	 * @return string
 	 */
 	private static function get_default_order_complete_body() {
-		return '<h2>' . __( 'Thank you for your order!', 'ugcify' ) . '</h2>'
+		return '<h2>' . __( 'How was your purchase?', 'ugcify' ) . '</h2>'
 			. '<p>' . __( 'Hi {user_name},', 'ugcify' ) . '</p>'
-			. '<p>' . __( 'Your order <strong>#{order_id}</strong> has been completed. We hope you enjoy your purchase of {product_link}.', 'ugcify' ) . '</p>'
-			. '<p>' . __( 'We would love to hear your feedback! Please consider leaving a review.', 'ugcify' ) . '</p>'
-			. '<p>' . __( 'Thank you for shopping with us!', 'ugcify' ) . '</p>';
+			. '<p>' . __( 'Your order <strong>#{order_id}</strong> is complete. We hope you are enjoying your purchase.', 'ugcify' ) . '</p>'
+			. '<p>' . __( 'Here are the product details from your completed order. Your feedback helps other shoppers make confident decisions, so please share your experience when you have a moment.', 'ugcify' ) . '</p>'
+			. '{order_review_cta}'
+			. '<p>' . __( 'Thank you for shopping with us!', 'ugcify' ) . '</p>'
+			. '<p>' . __( 'Best regards,', 'ugcify' ) . '<br>{site_name} ' . __( 'Team', 'ugcify' ) . '</p>';
 	}
 
 	/**

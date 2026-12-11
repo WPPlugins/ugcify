@@ -46,6 +46,7 @@ class MigrationRunner {
 			new CreateReviewMetaTable( $this->wpdb ),
 			new CreateReviewSyncMapTable( $this->wpdb ),
 			new CreateProductTagsTable( $this->wpdb ),
+			new CreateAIJobsTable( $this->wpdb ),
 			new CreatePointsTable( $this->wpdb ),
 			new CreateAutomationLogsTable( $this->wpdb ),
 			new CreateAnalyticsTable( $this->wpdb ),
@@ -61,6 +62,7 @@ class MigrationRunner {
 		$procedural_migrations = array(
 			new AddActionToPointsTable( $this->wpdb ),
 			new AlterPointsTableAddTransactionFields( $this->wpdb ),
+			new AlterProductTagsTableAddAIColumns( $this->wpdb ),
 		);
 
 		foreach ( $procedural_migrations as $migration ) {
