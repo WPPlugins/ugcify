@@ -3,7 +3,7 @@
  * Plugin Name: UGCify – UGC for WooCommerce
  * Plugin URI: https://rextheme.com/
  * Description: Automatically collect and display customer photos and videos on WooCommerce product pages. Self-hosted. No monthly fees. Real social proof.
- * Version: 1.0.4
+ * Version: 1.0.5
  * Requires at least: 6.1
  * Requires PHP: 7.4
  * Author: RexTheme
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants.
-define( 'UGCIFY_VERSION', '1.0.4' );
+define( 'UGCIFY_VERSION', '1.0.5' );
 define( 'UGCIFY_FILE', __FILE__ );
 define( 'UGCIFY_PATH', plugin_dir_path( __FILE__ ) );
 define( 'UGCIFY_URL', plugin_dir_url( __FILE__ ) );

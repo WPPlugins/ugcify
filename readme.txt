@@ -2,10 +2,10 @@
 Contributors: rextheme, coderexltd, coderexco
 Tags: woocommerce reviews, ugc, user generated content, woocommerce, customer photos, social proof, product reviews, visual reviews, customer videos, woocommerce gallery 
 Requires at least: 6.1
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -424,6 +424,10 @@ Customer photos and videos remain in your WordPress media library. Your data is 
 12. Fraud Management
 
 == Changelog ==
+
+= 1.0.5 (2026-12-02) =
+* Security: Enforced review form visibility, verified-buyer checks, reCAPTCHA verification, and field/meta allowlisting on the review submission REST endpoint.
+* Security: Restricted non-admin review updates to allowlisted public meta keys and enforced upload visibility permissions on presigned media URLs.
 
 = 1.0.4 (2026-07-17) =
 * Enhancement: Added a custom dashboard date picker for filtering.

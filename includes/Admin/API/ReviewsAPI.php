@@ -96,7 +96,7 @@ class ReviewsAPI extends WP_REST_Controller {
 				array(
 					'methods'             => WP_REST_Server::CREATABLE,
 					'callback'            => array( $this, 'create_item' ),
-					'permission_callback' => '__return_true', // Public: customers submit reviews from the frontend.
+					'permission_callback' => array( $this, 'check_create_permission' ),
 				),
 			)
 		);
@@ -201,12 +201,21 @@ class ReviewsAPI extends WP_REST_Controller {
 	}
 
 	/**
+	 * Check whether the current user has admin/moderator capabilities.
+	 *
+	 * @return bool
+	 */
+	private function is_admin_request() {
+		return current_user_can( 'manage_options' ) || current_user_can( 'manage_woocommerce' );
+	}
+
+	/**
 	 * Require manage_options or manage_woocommerce for admin-only endpoints.
 	 *
 	 * @return bool|\WP_Error
 	 */
 	public function check_admin_permission() {
-		if ( current_user_can( 'manage_options' ) || current_user_can( 'manage_woocommerce' ) ) {
+		if ( $this->is_admin_request() ) {
 			return true;
 		}
 		return new \WP_Error(
@@ -217,13 +226,58 @@ class ReviewsAPI extends WP_REST_Controller {
 	}
 
 	/**
+	 * Permission callback for review creation.
+	 *
+	 * Admins always have access. Public callers are gated by the review form's
+	 * formVisibility setting ('anyone', 'logged-in', or 'verified-buyers').
+	 *
+	 * @return bool|\WP_Error
+	 */
+	public function check_create_permission() {
+		if ( $this->is_admin_request() ) {
+			return true;
+		}
+
+		$settings   = get_option(
+			'ugcify_review_form_settings',
+			array(
+				'formVisibility' => 'logged-in',
+			)
+		);
+		$visibility = isset( $settings['formVisibility'] ) ? $settings['formVisibility'] : 'logged-in';
+
+		switch ( $visibility ) {
+			case 'anyone':
+				return true;
+
+			case 'logged-in':
+			case 'verified-buyers':
+				if ( ! is_user_logged_in() ) {
+					return new WP_Error(
+						'rest_forbidden',
+						__( 'You must be logged in to submit a review.', 'ugcify' ),
+						array( 'status' => 401 )
+					);
+				}
+				return true;
+
+			default:
+				return new WP_Error(
+					'rest_forbidden',
+					__( 'You are not allowed to submit reviews.', 'ugcify' ),
+					array( 'status' => 403 )
+				);
+		}
+	}
+
+	/**
 	 * Permission callback for review updates.
 	 * Admins can update any review; logged-in users can only update their own.
 	 *
 	 * @return bool|\WP_Error
 	 */
 	public function check_update_permission() {
-		if ( current_user_can( 'manage_options' ) || current_user_can( 'manage_woocommerce' ) ) {
+		if ( $this->is_admin_request() ) {
 			return true;
 		}
 
@@ -500,7 +554,7 @@ class ReviewsAPI extends WP_REST_Controller {
 	public function create_item( $request ) {
 		$data = $request->get_json_params();
 
-		if ( empty( $data ) ) {
+		if ( empty( $data ) || ! is_array( $data ) ) {
 			return new WP_Error(
 				'invalid_request',
 				__( 'Invalid JSON data.', 'ugcify' ),
@@ -508,8 +562,47 @@ class ReviewsAPI extends WP_REST_Controller {
 			);
 		}
 
+		$is_admin      = $this->is_admin_request();
+		$form_settings = get_option(
+			'ugcify_review_form_settings',
+			array(
+				'formVisibility' => 'logged-in',
+			)
+		);
+
 		// Remove points from input - will be calculated internally.
 		unset( $data['points'] );
+
+		if ( ! $is_admin ) {
+			// Verify reCAPTCHA when enabled.
+			$recaptcha_check = $this->verify_recaptcha( $data, $form_settings );
+			if ( is_wp_error( $recaptcha_check ) ) {
+				return $recaptcha_check;
+			}
+
+			// Strip moderator and internal fields from public requests.
+			unset(
+				$data['is_featured'],
+				$data['is_pinned'],
+				$data['points'],
+				$data['type'],
+				$data['id'],
+				$data['created_at'],
+				$data['updated_at'],
+				$data['recaptcha_token']
+			);
+
+			// Force pending status for non-admin submissions.
+			$data['status'] = 'pending';
+
+			// Never trust user_id from the request body.
+			if ( is_user_logged_in() ) {
+				$data['user_id'] = get_current_user_id();
+				unset( $data['guest_name'], $data['guest_email'] );
+			} else {
+				unset( $data['user_id'] );
+			}
+		}
 
 		// Validate review data.
 		$validation = $this->validator->validate( $data );
@@ -519,6 +612,17 @@ class ReviewsAPI extends WP_REST_Controller {
 				$validation->get_error_message(),
 				array( 'status' => 400 )
 			);
+		}
+
+		if ( ! $is_admin ) {
+			$visibility = isset( $form_settings['formVisibility'] ) ? $form_settings['formVisibility'] : 'logged-in';
+			if ( 'verified-buyers' === $visibility && ! $this->check_verified_purchase( $data ) ) {
+				return new WP_Error(
+					'not_verified_buyer',
+					__( 'Only verified buyers can submit reviews for this product.', 'ugcify' ),
+					array( 'status' => 403 )
+				);
+			}
 		}
 
 		// Set defaults.
@@ -532,7 +636,8 @@ class ReviewsAPI extends WP_REST_Controller {
 		}
 
 		// Extract meta if provided.
-		$meta = isset( $data['meta'] ) ? $data['meta'] : array();
+		$raw_meta = isset( $data['meta'] ) && is_array( $data['meta'] ) ? $data['meta'] : array();
+		$meta     = $is_admin ? $raw_meta : $this->sanitize_public_meta( $raw_meta );
 		unset( $data['meta'] );
 
 		// Check for spam before creating review.
@@ -589,6 +694,102 @@ class ReviewsAPI extends WP_REST_Controller {
 		}
 
 		return new WP_REST_Response( $response_data, 201 );
+	}
+
+	/**
+	 * Verify reCAPTCHA token when reCAPTCHA is enabled in form settings.
+	 *
+	 * @param array<string,mixed> $data     Request payload.
+	 * @param array<string,mixed> $settings Review form settings.
+	 * @return true|WP_Error
+	 */
+	private function verify_recaptcha( array $data, array $settings ) {
+		if ( empty( $settings['recaptchaEnabled'] ) || empty( $settings['recaptchaSecretKey'] ) ) {
+			return true;
+		}
+
+		$recaptcha_token = isset( $data['recaptcha_token'] ) && is_string( $data['recaptcha_token'] )
+			? trim( $data['recaptcha_token'] )
+			: '';
+
+		if ( '' === $recaptcha_token ) {
+			return new WP_Error(
+				'recaptcha_missing',
+				__( 'reCAPTCHA verification is required.', 'ugcify' ),
+				array( 'status' => 400 )
+			);
+		}
+
+		$verify_response = wp_remote_post(
+			'https://www.google.com/recaptcha/api/siteverify',
+			array(
+				'body' => array(
+					'secret'   => $settings['recaptchaSecretKey'],
+					'response' => $recaptcha_token,
+					'remoteip' => sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ?? '' ) ),
+				),
+			)
+		);
+
+		if ( is_wp_error( $verify_response ) ) {
+			return new WP_Error(
+				'recaptcha_verification_failed',
+				__( 'reCAPTCHA verification failed. Please try again.', 'ugcify' ),
+				array( 'status' => 500 )
+			);
+		}
+
+		$verify_result = json_decode( wp_remote_retrieve_body( $verify_response ), true );
+		if ( empty( $verify_result['success'] ) ) {
+			return new WP_Error(
+				'recaptcha_invalid',
+				__( 'reCAPTCHA verification failed. Please try again.', 'ugcify' ),
+				array( 'status' => 400 )
+			);
+		}
+
+		return true;
+	}
+
+	/**
+	 * Allowlist and sanitize review meta keys for non-admin requests.
+	 *
+	 * Only accepts `images`, `videos`, and `anonymous`. All URLs are sanitized
+	 * via esc_url_raw() restricted to http/https schemes.
+	 *
+	 * @param mixed $raw_meta         Incoming meta payload.
+	 * @param bool  $keep_empty_media Whether to keep empty images/videos arrays (useful for updates).
+	 * @return array<string,mixed>
+	 */
+	private function sanitize_public_meta( $raw_meta, $keep_empty_media = false ) {
+		if ( ! is_array( $raw_meta ) ) {
+			return array();
+		}
+
+		$sanitized = array();
+
+		foreach ( array( 'images', 'videos' ) as $media_key ) {
+			if ( isset( $raw_meta[ $media_key ] ) && is_array( $raw_meta[ $media_key ] ) ) {
+				$urls = array();
+				foreach ( $raw_meta[ $media_key ] as $url ) {
+					if ( is_string( $url ) ) {
+						$clean = esc_url_raw( trim( $url ), array( 'http', 'https' ) );
+						if ( '' !== $clean ) {
+							$urls[] = $clean;
+						}
+					}
+				}
+				if ( $keep_empty_media || ! empty( $urls ) ) {
+					$sanitized[ $media_key ] = $urls;
+				}
+			}
+		}
+
+		if ( array_key_exists( 'anonymous', $raw_meta ) ) {
+			$sanitized['anonymous'] = (bool) $raw_meta['anonymous'];
+		}
+
+		return $sanitized;
 	}
 
 	/**
@@ -925,6 +1126,9 @@ class ReviewsAPI extends WP_REST_Controller {
 
 		// Extract and handle meta separately.
 		$meta = isset( $data['meta'] ) ? $data['meta'] : null;
+		if ( ! $is_admin && null !== $meta ) {
+			$meta = $this->sanitize_public_meta( $meta, true );
+		}
 		unset( $data['meta'] );
 
 		// Remove points from update - managed internally.
